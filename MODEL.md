@@ -69,7 +69,7 @@ Each poll $j$ gets a weight built from three parts.
 **Recency.** A poll loses half its weight every $h$ days. For the live forecast $h = 7$.
 
 $$
-\text{recency}_j = 0.5^{\;\text{age}_j / h'}
+\text{recency}_j = 0.5^{\ \text{age}_j / h'}
 \qquad\text{where}\qquad
 h' = h \times \frac{\text{window actually used}}{45}
 $$
@@ -103,7 +103,7 @@ its say.
 For each party, the average is the weighted mean of the polls that report it.
 
 $$
-\hat p = \frac{\sum_j w_j \, v_{j}}{\sum_j w_j}
+\hat p = \frac{\sum_j w_j \  v_{j}}{\sum_j w_j}
 $$
 
 where $v_j$ is that party's share in poll $j$. A party is left out if the polls that report it carry less than a quarter
@@ -123,8 +123,10 @@ Three polls from the same firm finished 0, 7 and 14 days ago, each with 2000 res
 weights are 1, 0.5 and 0.25. If they show Labour on 28%, 30% and 26%, the average is
 
 $$
-\frac{1 \times 28 + 0.5 \times 30 + 0.25 \times 26}{1 + 0.5 + 0.25} = \frac{49.5}{1.75} = 28.3\%.
+\frac{1 \times 28 + 0.5 \times 30 + 0.25 \times 26}{1 + 0.5 + 0.25} = \frac{49.5}{1.75} = 28.3
 $$
+
+That is an average of 28.3%.
 
 (The size and firm parts are identical for all three here, so they cancel out. Had the polls come from three different
 firms, each would be divided by the square root of its own weight, giving weights of 1, 0.71 and 0.5 instead.)
@@ -157,7 +159,7 @@ Two things are learned.
 part of the way back. The expected result is
 
 $$
-m = q + \lambda(L)\,(y_{\text{prev}} - q),
+m = q + \lambda(L)\ (y_{\text{prev}} - q),
 \qquad
 \lambda(L) = c \cdot \frac{L}{L + 1}.
 $$
@@ -169,7 +171,7 @@ rises steadily, and levels off rather than growing for ever.
 **The size of the miss.** The typical error is
 
 $$
-\text{sd}(y) = \kappa(L)\,\sqrt{m\,(1 - m)},
+\text{sd}(y) = \kappa(L)\ \sqrt{m\ (1 - m)},
 \qquad
 \kappa(L)^2 = a^2 + b^2 L.
 $$
@@ -200,7 +202,7 @@ The three numbers are chosen to make the history as likely as possible (maximum 
 The quantity minimised is
 
 $$
--\sum_{\text{rows}} w \left[ -\log \text{sd} - \frac{8}{2}\log\!\left(1 + \frac{1}{7}\Big(\frac{y - m}{\text{sd}}\Big)^2\right) \right]
+-\sum_{\text{rows}} w \left[ -\log \text{sd} - \frac{8}{2}\log\left(1 + \frac{1}{7}\Big(\frac{y - m}{\text{sd}}\Big)^2\right) \right]
 + \text{prior penalties},
 $$
 
@@ -236,27 +238,27 @@ Errors between parties are linked. If Labour is 3 points higher than the polls s
 The covariance (how two parties' errors move together) is
 
 $$
-\Sigma = \kappa^2 \left(\operatorname{diag}(\mathbf p) - \mathbf p\,\mathbf p^{\top}\right).
+\Sigma = \kappa^2 \left(\mathrm{diag}(\mathbf p) - \mathbf p\ \mathbf p^{\top}\right).
 $$
 
 In words, each party's own variance is $\kappa^2 p(1-p)$ (step 2) and the covariance between two parties $p$ and $q$ is
-$-\kappa^2 p\,q$. That is negative, so when one party is up the others tend to be down, in proportion to their size.
+$-\kappa^2 p\ q$. That is negative, so when one party is up the others tend to be down, in proportion to their size.
 Each row of $\Sigma$ adds up to zero, which is exactly the condition that the shares still add up to 1.
 
 ### Step 3.1. How a draw is made
 
 1. Draw one standard normal number $z_k$ per party.
 2. Let $r_k = \sqrt{p_k}$. Remove the part of $\mathbf z$ that points along $\mathbf r$,
-   $\;\mathbf z \leftarrow \mathbf z - (\mathbf z \cdot \mathbf r)\,\mathbf r$.
+   $\ \mathbf z \leftarrow \mathbf z - (\mathbf z \cdot \mathbf r)\ \mathbf r$.
    Because $\sum_k r_k^2 = 1$, this is a projection. It is what makes the shares sum to 1 later.
 3. Draw a common scale $t = \sqrt{5/\chi^2_7}$, where $\chi^2_7$ is a chi-squared random number with 7 degrees of
    freedom. Multiplying a normal by this gives a Student-t with 7 degrees of freedom, scaled so its variance is still 1.
    The same $t$ is used for every party in a draw, so a "bad polling year" is bad for everyone at once.
-4. Set $x_k = p_k + \kappa\, t\, z_k\, r_k$.
-5. Keep every share above a small floor ($\min(0.15\,p_k,\ 0.002)$) and rescale so the shares add up to 1.
+4. Set $x_k = p_k + \kappa\  t\  z_k\  r_k$.
+5. Keep every share above a small floor ($\min(0.15\ p_k,\ 0.002)$) and rescale so the shares add up to 1.
 
 Steps 2 and 4 together give exactly the covariance $\Sigma$ above, since
-$\operatorname{diag}(\mathbf r)\,(I - \mathbf r \mathbf r^{\top})\,\operatorname{diag}(\mathbf r) = \operatorname{diag}(\mathbf p) - \mathbf p \mathbf p^{\top}$.
+$\mathrm{diag}(\mathbf r)\ (I - \mathbf r \mathbf r^{\top})\ \mathrm{diag}(\mathbf r) = \mathrm{diag}(\mathbf p) - \mathbf p \mathbf p^{\top}$.
 
 The centre of the draws is $m$ from step 2.2, so the 2029 view already includes the drift back towards 2024.
 
@@ -278,9 +280,9 @@ vector, scaled by the nation's share of GB voters.
 Each nation then gets its own draws around its own centre, with the same drift towards its previous result,
 
 $$
-\text{centre}_n = a_n + \lambda\,(y_{\text{prev},n} - a_n),
+\text{centre}_n = a_n + \lambda\ (y_{\text{prev},n} - a_n),
 \qquad
-\kappa_n^2 = 0.05^2 + (0.6\,b)^2 L,
+\kappa_n^2 = 0.05^2 + (0.6\ b)^2 L,
 $$
 
 where $a_n$ is the nation's poll average. 0.05 is roughly how far single-nation poll averages missed from 2015 to 2024.
@@ -306,7 +308,7 @@ to 1.
 With $w_n$ the share of GB votes cast in each nation (from 2024),
 
 $$
-\text{England}_{d} = \frac{G_d - w_{\text{Sco}}\,\text{Scotland}_d - w_{\text{Wal}}\,\text{Wales}_d}{w_{\text{Eng}}}.
+\text{England}_{d} = \frac{G_d - w_{\text{Sco}}\ \text{Scotland}_d - w_{\text{Wal}}\ \text{Wales}_d}{w_{\text{Eng}}}.
 $$
 
 The SNP and Plaid are set to zero in England, each share is kept above 0.2%, and the vector is rescaled. The GB draw is
@@ -367,12 +369,12 @@ For party $p$ in seat $i$ at training election $e$, the model is
 
 $$
 z_{i} =
-\underbrace{\beta_1\,\text{fall}_i + \beta_2\,\text{rise}_i}_{\text{proportional swing}}
-+ \underbrace{\beta_3\,\text{held}_i + \beta_4\,\text{second}_i}_{\text{incumbency}}
-+ \underbrace{\beta_5\,\frac{\text{bye}_i}{s_i}}_{\text{by-election}}
-+ \underbrace{\sum_{k=1}^{11} (B_k + b_{e,k})\,x_{ik}}_{\text{demographics}}
-+ \underbrace{r_{e,\,\text{region}(i)}}_{\text{region}}
-+ \underbrace{g_e\,c_i}_{\text{polarisation}}
+\underbrace{\beta_1\ \text{fall}_i + \beta_2\ \text{rise}_i}_{\text{proportional swing}}
++ \underbrace{\beta_3\ \text{held}_i + \beta_4\ \text{second}_i}_{\text{incumbency}}
++ \underbrace{\beta_5\ \frac{\text{bye}_i}{s_i}}_{\text{by-election}}
++ \underbrace{\sum_{k=1}^{11} (B_k + b_{e,k})\ x_{ik}}_{\text{demographics}}
++ \underbrace{r_{e,\ \text{region}(i)}}_{\text{region}}
++ \underbrace{g_e\ c_i}_{\text{polarisation}}
 + \varepsilon_i .
 $$
 
@@ -380,12 +382,12 @@ Each term in turn.
 
 **Proportional swing (fall, rise).** Under *proportional* swing a party that loses a quarter of its national vote loses
 a quarter of its vote everywhere, so it falls further where it was strong. The extra change compared with uniform swing
-is $(\delta/\bar y)(y_0 - \bar y)$. Dividing by $s$ gives $(\delta/\bar y)\,c$. So the predictor is
+is $(\delta/\bar y)(y_0 - \bar y)$. Dividing by $s$ gives $(\delta/\bar y)\ c$. So the predictor is
 
 $$
-\text{fall} = \max\!\left(\frac{\min(\delta, 0)}{\bar y},\ -1\right) c,
+\text{fall} = \max\left(\frac{\min(\delta, 0)}{\bar y},\ -1\right) c,
 \qquad
-\text{rise} = \min\!\left(\frac{\max(\delta, 0)}{\bar y},\ 1\right) c.
+\text{rise} = \min\left(\frac{\max(\delta, 0)}{\bar y},\ 1\right) c.
 $$
 
 A coefficient of 1 means fully proportional swing, and 0 means fully uniform. Falls and rises get separate coefficients
@@ -403,7 +405,7 @@ Its coefficient's prior mean is 0.25, meaning about a quarter of a by-election s
 home owners, social renters, routine occupations, students, Muslim, White British, log population density, and the
 estimated 2016 Leave vote. Each is standardised **within its nation** (mean 0, standard deviation 1), so a coefficient
 describes the difference between seats in the same nation. A coefficient of 0.02 means a seat one standard deviation
-above its nation's average departs by $0.02\,s$ from uniform swing.
+above its nation's average departs by $0.02\ s$ from uniform swing.
 
 Each demographic has two parts.
 
@@ -414,7 +416,7 @@ Each demographic has two parts.
 **Region.** $r_{e,\text{region}}$ lets a whole region (London, Scotland, the North East and so on) move together in
 election $e$.
 
-**Polarisation.** $g_e\,c_i$ lets a party gain more (or less) where it was already strong, by an amount that changes
+**Polarisation.** $g_e\ c_i$ lets a party gain more (or less) where it was already strong, by an amount that changes
 from election to election.
 
 **Leftover noise.** $\varepsilon_i \sim N(0, \sigma^2)$ is what none of the above explains.
@@ -493,7 +495,7 @@ has an exact formula.
 **Update the coefficients.** Given $\sigma^2$ and the $\tau^2$, the coefficients are normal,
 
 $$
-\boldsymbol\beta \mid \cdot \;\sim\; N\!\left(A^{-1}\Big(\frac{X^{\top}\mathbf z}{\sigma^2} + \Lambda_0 \boldsymbol\mu\Big),\ A^{-1}\right),
+\boldsymbol\beta \mid \cdot \ \sim\  N\left(A^{-1}\Big(\frac{X^{\top}\mathbf z}{\sigma^2} + \Lambda_0 \boldsymbol\mu\Big),\ A^{-1}\right),
 \qquad
 A = \frac{X^{\top}X}{\sigma^2} + \Lambda_0,
 $$
@@ -507,14 +509,14 @@ and to draw the random part, $\boldsymbol\beta = \text{mean} + (L^\top)^{-1}\mat
 over $n$ observations,
 
 $$
-\sigma^2 \mid \cdot \;\sim\; \text{Inverse-gamma}\!\left(10 + \tfrac{n}{2},\ \ 10 \times 0.075^2 + \tfrac{1}{2}\text{RSS}\right).
+\sigma^2 \mid \cdot \ \sim\  \text{Inverse-gamma}\left(10 + \tfrac{n}{2},\ \ 10 \times 0.075^2 + \tfrac{1}{2}\text{RSS}\right).
 $$
 
 **Update each group's spread.** For a group $G$ (long-run slopes, election slopes, regions or polarisation) with
 $m$ coefficients currently equal to $\mathbf v$,
 
 $$
-\tau_G^2 \mid \cdot \;\sim\; \text{Inverse-gamma}\!\left(3 + \tfrac{m}{2},\ \ 3 s_0^2 + \tfrac12 \mathbf v^\top \mathbf v\right).
+\tau_G^2 \mid \cdot \ \sim\  \text{Inverse-gamma}\left(3 + \tfrac{m}{2},\ \ 3 s_0^2 + \tfrac12 \mathbf v^\top \mathbf v\right).
 $$
 
 Demographic columns that are all zero (the census data do not reach back before 2005) are left out of this count,
@@ -545,20 +547,20 @@ These steps run for each of the $D$ simulations, and for each party separately.
 2. **Take one set of coefficients.** Pick one of the 1100 posterior samples at random.
 3. **Invent this election's surprises.** Draw fresh election-specific effects from that sample's spreads,
    $$
-   \text{slope}_k = B_k + \tau_b\,u_k,
+   \text{slope}_k = B_k + \tau_b\ u_k,
    \qquad
-   r_{\text{reg}} = \tau_r\,u_{\text{reg}},
+   r_{\text{reg}} = \tau_r\ u_{\text{reg}},
    \qquad
-   g = \tau_g\,u,
+   g = \tau_g\ u,
    $$
    where each $u$ is a new standard normal number.
 4. **Compute the structured part** $\mu_i$ for every seat using the formula of step 5.3, with $\delta_d$ in place of
    the real swing.
-5. **Add noise.** $\mu_i \leftarrow \mu_i + \sigma\,\varepsilon_i$, with $\varepsilon_i$ resampled from the stored
+5. **Add noise.** $\mu_i \leftarrow \mu_i + \sigma\ \varepsilon_i$, with $\varepsilon_i$ resampled from the stored
    leftovers.
 6. **Convert back to a share.**
    $$
-   y_{1,i} = \max\big(y_{0,i} + \delta_d + s_i\,\mu_i,\ 0.002\big)
+   y_{1,i} = \max\big(y_{0,i} + \delta_d + s_i\ \mu_i,\ 0.002\big)
    $$
    (0.004 for "others"). A party that is not standing in a seat gets 0. The SNP only stands in Scotland and Plaid
    only in Wales.
@@ -583,7 +585,7 @@ quite sum to 1. **Raking** fixes both by alternating two adjustments four times.
 2. **Each nation matches its target.** For nation $n$, party $p$ and draw $d$, compute the vote-weighted average share
    across its seats,
    $$
-   \text{current}_{dp} = \sum_{i \in n} \frac{V_i}{\sum_{i' \in n} V_{i'}}\, y_{1,dip},
+   \text{current}_{dp} = \sum_{i \in n} \frac{V_i}{\sum_{i' \in n} V_{i'}}\  y_{1,dip},
    $$
    where $V_i$ is the number of valid votes cast in seat $i$ in 2024. Multiply the party's share in every seat of that
    nation by $\text{target}_{dp} / \text{current}_{dp}$, kept between 0.2 and 5.
@@ -620,12 +622,12 @@ $1/(1 - \text{rb})$ so the model sees a normal party system.
 
 **After the model runs**, each draw goes through four steps.
 
-1. **National share.** $\text{nat}_d = \text{rb} \times (1 + 0.3\,u_d)$, at least 0.5%. The 30% spread reflects how
+1. **National share.** $\text{nat}_d = \text{rb} \times (1 + 0.3\ u_d)$, at least 0.5%. The 30% spread reflects how
    uncertain a new party's polling is.
 2. **Where its vote is.** Its local strength is assumed to look like Reform UK's, a bit flattened, with some random
    variation,
    $$
-   g_{di} = \max(\text{Ref}_{di},\ 0.02)^{0.7} \times e^{0.3\,u_{di}}.
+   g_{di} = \max(\text{Ref}_{di},\ 0.02)^{0.7} \times e^{0.3\ u_{di}}.
    $$
    The power 0.7 (below 1) makes the pattern less extreme than Reform's.
 3. **Scale to the national share.** $x_{di} = \text{nat}_d \cdot g_{di} \big/ \sum_{i'} \frac{V_{i'}}{\sum V} g_{di'}$,
@@ -646,15 +648,15 @@ of his vote comes from Reform's.
 GB polls do not cover Northern Ireland and its parties are different, so its 18 seats use a simple persistence model.
 
 $$
-x_{dip} = v_{ip} + \text{scale} \times \sqrt{\frac{\min(\max(v_{ip}, 0.02), 0.6)}{0.3}} \times \left(0.045\,u_{dp} + 0.055 \times 0.77\,t_{dip}\right)
+x_{dip} = v_{ip} + \text{scale} \times \sqrt{\frac{\min(\max(v_{ip}, 0.02), 0.6)}{0.3}} \times \left(0.045\ u_{dp} + 0.055 \times 0.77\ t_{dip}\right)
 $$
 
 Term by term.
 
 * $v_{ip}$ is party $p$'s 2024 share in seat $i$.
 * The square root factor makes small parties move less than big ones.
-* $0.045\,u_{dp}$ is a party-wide shift, the same in every seat in that draw ($u$ standard normal).
-* $0.055 \times 0.77\,t_{dip}$ is a seat-specific shift, with $t$ a Student-t with 5 degrees of freedom. The 0.77 scales a
+* $0.045\ u_{dp}$ is a party-wide shift, the same in every seat in that draw ($u$ standard normal).
+* $0.055 \times 0.77\ t_{dip}$ is a seat-specific shift, with $t$ a Student-t with 5 degrees of freedom. The 0.77 scales a
   $t_5$ to roughly unit standard deviation.
 * $\text{scale}$ is 0.6 for "if the vote were now" and 1 for the 2029 view.
 
