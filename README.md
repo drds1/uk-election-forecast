@@ -51,6 +51,8 @@ to `main` that changes `site/` republishes the page. Without the variable, pushe
 
 ## How the model works
 
+For every equation, explained step by step with worked examples, see **[MODEL.md](MODEL.md)**.
+
 1. **Poll average.** Newer and larger polls count more; prolific pollsters are damped. Scottish and Welsh polls set those nations' shares.
 2. **Polling error.** Fitted on elections from 1951: how far averages missed, how that grows with time to go, and how far opinion
    tends to drift back towards the last result. Draws are Student-t with multinomial-shaped covariance (`national.py`).
