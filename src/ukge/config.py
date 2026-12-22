@@ -55,3 +55,7 @@ SOURCES = {
     "boundaries.geojson": f"{_GH}/NathanielJames97/gennytracks/main/public/data/lab-releases/v1/"
                           "2024-boundaries.geojson",
 }
+# ONS 2024 constituency boundaries, generalised (20 m) and clipped to the coastline, all four nations.
+# Open Government Licence. Used only for the geographic maps (`ingest --map-only`), not by the model.
+ONS_BOUNDARIES = ("https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/"
+                  "Westminster_Parliamentary_Constituencies_July_2024_Boundaries_UK_BGC/FeatureServer/0/query")

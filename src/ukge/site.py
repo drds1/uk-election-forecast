@@ -1,10 +1,11 @@
-"""Turn outputs/ into the two JSON files the static dashboard (site/index.html) loads."""
+"""Turn outputs/ into the JSON files the static dashboard (site/index.html) loads, and build its map."""
 import json
 
 import pandas as pd
 
 from .config import DATA, OUT, ROOT
 from .forecast import ALL
+from .geo import build as build_map
 
 
 def build():
@@ -35,4 +36,5 @@ def build():
                               seats={e: {k: v[k] for k in ("actual", "median", "lo", "hi")} for e, v in bt["seats"].items()},
                               scores=[r for r in bt["scores"] if r["national"] == "polls"]))
     (site / "summary.json").write_text(json.dumps(pack, separators=(",", ":"), ensure_ascii=False) + "\n")
-    print("site:", len(out), "seats")
+    m = build_map(out)
+    print("site:", len(out), "seats,", len(m["seats"]), "map shapes,", (site / "map.json").stat().st_size // 1024, "KB map")

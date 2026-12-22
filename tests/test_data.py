@@ -46,3 +46,35 @@ def test_site_matches_outputs():
     s = json.loads((ROOT / "site/summary.json").read_text())
     assert len(seats) == 650 and s["forecasts"] == json.loads((OUT / "summary.json").read_text())["forecasts"]
     assert set(PARTIES) <= set(s["meta"]["names"])
+
+
+def test_map_has_exactly_one_shape_per_seat():
+    seats = json.loads((ROOT / "site/seats.json").read_text())
+    m = json.loads((ROOT / "site/map.json").read_text())
+    ids = [sid for sid, _ in m["seats"]]
+    assert len(ids) == len(set(ids)) == 650
+    assert sorted(ids) == sorted(s["id"] for s in seats)
+    assert all(d.startswith("M") and d.endswith("z") for _, d in m["seats"])
+    assert sorted(m["inset"]["ids"]) == sorted(s["id"] for s in seats if s["r"] == "London")
+
+
+def test_map_boundaries_are_complete_and_wound_for_d3():
+    from ukge.geo import MAP_SOURCE
+    g = json.loads(MAP_SOURCE.read_text())["features"]
+    seats = json.loads((ROOT / "site/seats.json").read_text())
+    assert sorted(f["id"] for f in g) == sorted(s["id"] for s in seats)
+    assert sum(f["id"].startswith("N") for f in g) == 18
+
+    def signed(r):
+        a = np.array(r)
+        return np.sum(a[:-1, 0] * a[1:, 1] - a[1:, 0] * a[:-1, 1])
+    for f in g:
+        for poly in f["geometry"]["coordinates"]:
+            assert signed(poly[0]) < 0, f["id"]               # outer rings clockwise, or d3-geo fills the globe
+            assert all(signed(r) > 0 for r in poly[1:]), f["id"]
+
+
+def test_british_national_grid_projection():
+    from ukge.geo import to_bng
+    e, n = to_bng(-0.124625, 51.500729)                        # Big Ben, published grid reference TQ 30268 79640
+    assert abs(e - 530268) < 15 and abs(n - 179640) < 15

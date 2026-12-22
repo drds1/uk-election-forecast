@@ -3,7 +3,7 @@
 UK general election forecast: polls + hierarchical constituency model -> `outputs/` -> two dashboards.
 
 ## Commands
-- `PYTHONPATH=src python -m ukge {ingest|forecast|backtest|site|all}` (or `pip install -e .`)
+- `PYTHONPATH=src python -m ukge {ingest|forecast|backtest|site|all}` (or `pip install -e .`). `ingest --map-only` rebuilds only the map boundaries
 - `python -m pytest -q` before every commit
 - `streamlit run app/streamlit_app.py`; `python -m http.server -d site`
 
@@ -12,6 +12,7 @@ UK general election forecast: polls + hierarchical constituency model -> `output
 - `ingest.py` downloads to `data/cache` (ignored), writes `data/processed` (committed)
 - `national.py` poll average, error model, nation split · `features.py` seat inputs · `hier.py` Gibbs sampler
 - `simulate.py` train + simulate · `forecast.py` live run · `backtest.py` · `ni.py` · `site.py` JSON for the static page
+- `geo.py` map geometry: British National Grid projection, shared-border simplification, writes `site/map.json`
 - `MODEL.md` explains every equation step by step. Update it with any modelling change
 - `data/manual/` hand-entered polls: add new Scottish and Welsh polls here, with real published figures only
 
@@ -24,6 +25,8 @@ UK general election forecast: polls + hierarchical constituency model -> `output
 - "Middle" seats are the median of simulations. Counting each seat's favourite gives a different, larger total for the leader. Do not mix them.
 - Judgements (Great Yarmouth, Speaker, assumed date) stay labelled as judgements in code, README and both dashboards.
 - Run `site` after `forecast` or `backtest`; a test checks they match. The README results tables are updated by hand.
+- Maps: simplify shared borders once (`geo.simplify`), never polygon by polygon, or gaps open between neighbours. GeoJSON for Plotly needs outer rings clockwise (a test checks). `boundaries_2024_map.geojson` (ONS) is for maps only; the model reads `boundaries_2024.geojson`, so do not swap them.
+- The static map is geographic by default with an "Equal seats" option; keep the note that big rural seats look more important than they are.
 - Stay neutral: describe parties identically, and make no recommendation on how to vote.
 
 ## Ideas, in order of likely value

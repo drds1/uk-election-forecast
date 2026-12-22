@@ -28,12 +28,30 @@ streamlit run app/streamlit_app.py            # processed data and outputs are c
 python -m ukge ingest --polls-only   # refresh polls and by-elections
 python -m ukge forecast              # about 1 minute
 python -m ukge backtest              # about 4 minutes
-python -m ukge site                  # rebuild the static dashboard's data
+python -m ukge site                  # rebuild the static dashboard's data and map
 python -m pytest
 python -m http.server -d site        # view the static dashboard at localhost:8000
 ```
 
-`python -m ukge ingest --refresh` rebuilds every input from its original source.
+`python -m ukge ingest --refresh` rebuilds every input from its original source. `python -m ukge ingest --map-only`
+rebuilds only the map boundaries (one download from the ONS, then cached).
+
+## The maps
+
+Both dashboards open on a **geographic map**: every constituency drawn to its 2024 boundary, coloured by the most
+likely winner, with closer contests paler. Northern Ireland, Orkney and Shetland are in their true positions.
+
+- **Projection.** British National Grid in the static site (a transverse Mercator on the Ordnance Survey's datum), and a
+  transverse Mercator centred on 2°W in Streamlit. Neither uses raw longitude and latitude, so Scotland is not stretched.
+- **Zoom.** In the static site, use the + / − / reset buttons, pinch with two fingers on a phone, or hold Ctrl (⌘ on a Mac)
+  and scroll. Drag to move once zoomed in. One finger still scrolls the page on a phone, and a plain scroll still
+  scrolls the page on a computer. London also has an enlarged inset.
+- **Equal seats.** A second view gives every seat the same-sized circle. Large rural seats look more important on a
+  geographic map than they are, since each elects one MP, so this is the fairer picture of the Commons.
+- **Boundaries.** From the ONS (generalised to 20 m, clipped to the coastline). `ingest --map-only` simplifies them into
+  `data/processed/boundaries_2024_map.geojson`, and `site` simplifies that again into `site/map.json` (about 450 KB).
+  Each stretch of border between two seats is simplified once and shared by both, so no gaps or overlaps open up.
+  The model itself still reads `boundaries_2024.geojson`, for Scottish population density and the equal-seats layout.
 
 ## Put it online
 
