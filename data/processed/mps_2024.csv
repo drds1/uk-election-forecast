@@ -1,0 +1,651 @@
+seat_id,seat,candidate
+W07000081,Aberafan Maesteg,Stephen Kinnock
+S14000060,Aberdeen North,Kirsty Blackman
+S14000061,Aberdeen South,Stephen Flynn
+S14000062,Aberdeenshire North and Moray East,Seamus Logan
+S14000063,Airdrie and Shotts,Kenneth Stevenson
+E14001063,Aldershot,Alex Baker
+E14001064,Aldridge-Brownhills,Wendy Morton
+S14000064,Alloa and Grangemouth,Brian Leishman
+E14001065,Altrincham and Sale West,Connor Rand
+W07000082,Alyn and Deeside,Mark Tami
+E14001066,Amber Valley,Linsey Farnsworth
+S14000065,Angus and Perthshire Glens,Dave Doogan
+S14000066,Arbroath and Broughty Ferry,Stephen Gethins
+S14000067,"Argyll, Bute and South Lochaber",Brendan O'Hara
+E14001067,Arundel and South Downs,Andrew Griffith
+E14001068,Ashfield,Lee Anderson
+E14001069,Ashford,Sojan Joseph
+E14001070,Ashton-under-Lyne,Angela Rayner
+E14001071,Aylesbury,Laura Kyrke-Smith
+S14000107,"Ayr, Carrick and Cumnock",Elaine Stewart
+E14001072,Banbury,Sean Woodcock
+W07000083,Bangor Aberconwy,Claire Hughes
+E14001073,Barking,Nesil Caliskan
+E14001074,Barnsley North,Dan Jarvis
+E14001075,Barnsley South,Stephanie Peacock
+E14001076,Barrow and Furness,Michelle Scrogham
+E14001077,Basildon and Billericay,Richard Holden
+E14001078,Basingstoke,Luke Murphy
+E14001079,Bassetlaw,Jo White
+E14001080,Bath,Wera Hobhouse
+S14000068,Bathgate and Linlithgow,Kirsteen Sullivan
+E14001081,Battersea,Marsha De Cordova
+E14001082,Beaconsfield,Joy Morrissey
+E14001083,Beckenham and Penge,Liam Conlon
+E14001084,Bedford,Mohammad Yasin
+N05000001,Belfast East,Gavin Robinson
+N05000002,Belfast North,John Finucane
+N05000003,Belfast South and Mid Down,Claire Hanna
+N05000004,Belfast West,Paul Maskey
+E14001085,Bermondsey and Old Southwark,Neil Coyle
+S14000108,"Berwickshire, Roxburgh and Selkirk",John Lamont
+E14001086,Bethnal Green and Stepney,Rushanara Ali
+E14001087,Beverley and Holderness,Graham Stuart
+E14001088,Bexhill and Battle,Kieran Mullan
+E14001089,Bexleyheath and Crayford,Daniel Francis
+E14001090,Bicester and Woodstock,Calum Miller
+E14001091,Birkenhead,Alison McGovern
+E14001092,Birmingham Edgbaston,Preet Gill
+E14001093,Birmingham Erdington,Paulette Hamilton
+E14001094,Birmingham Hall Green and Moseley,Tahir Ali
+E14001095,Birmingham Hodge Hill and Solihull North,Liam Byrne
+E14001096,Birmingham Ladywood,Shabana Mahmood
+E14001097,Birmingham Northfield,Laurence Turner
+E14001098,Birmingham Perry Barr,Ayoub Khan
+E14001099,Birmingham Selly Oak,Al Carns
+E14001100,Birmingham Yardley,Jess Phillips
+E14001101,Bishop Auckland,Sam Rushworth
+E14001102,Blackburn,Adnan Hussain
+E14001103,Blackley and Middleton South,Graham Stringer
+E14001104,Blackpool North and Fleetwood,Lorraine Beavers
+E14001105,Blackpool South,Chris Webb
+W07000084,Blaenau Gwent and Rhymney,Nick Smith
+E14001106,Blaydon and Consett,Liz Twist
+E14001107,Blyth and Ashington,Ian Lavery
+E14001108,Bognor Regis and Littlehampton,Alison Griffiths
+E14001109,Bolsover,Natalie Fleet
+E14001110,Bolton North East,Kirith Entwistle
+E14001111,Bolton South and Walkden,Yasmin Qureshi
+E14001112,Bolton West,Phil Brickell
+E14001113,Bootle,Peter Dowd
+E14001114,Boston and Skegness,Richard Tice
+E14001115,Bournemouth East,Tom Hayes
+E14001116,Bournemouth West,Jessica Toale
+E14001117,Bracknell,Peter Swallow
+E14001118,Bradford East,Imran Hussain
+E14001119,Bradford South,Judith Cummins
+E14001120,Bradford West,Naz Shah
+E14001121,Braintree,James Cleverly
+W07000085,"Brecon, Radnor and Cwm Tawe",David Chadwick
+E14001122,Brent East,Dawn Butler
+E14001123,Brent West,Barry Gardiner
+E14001124,Brentford and Isleworth,Ruth Cadbury
+E14001125,Brentwood and Ongar,Alex Burghart
+W07000086,Bridgend,Chris Elmore
+E14001126,Bridgwater,Ashley Fox
+E14001127,Bridlington and The Wolds,Charlie Dewhirst
+E14001128,Brigg and Immingham,Martin Vickers
+E14001129,Brighton Kemptown and Peacehaven,Chris Ward
+E14001130,Brighton Pavilion,Siân Berry
+E14001131,Bristol Central,Carla Denyer
+E14001132,Bristol East,Kerry McCarthy
+E14001133,Bristol North East,Damien Egan
+E14001134,Bristol North West,Darren Jones
+E14001135,Bristol South,Karin Smyth
+E14001136,Broadland and Fakenham,Jerome Mayhew
+E14001137,Bromley and Biggin Hill,Peter Fortune
+E14001138,Bromsgrove,Bradley Thomas
+E14001139,Broxbourne,Lewis Cocking
+E14001140,Broxtowe,Juliet Campbell
+E14001141,Buckingham and Bletchley,Callum Anderson
+E14001142,Burnley,Oliver Ryan
+E14001143,Burton and Uttoxeter,Jacob Collier
+E14001144,Bury North,James Frith
+E14001145,Bury South,Christian Wakeford
+E14001146,Bury St Edmunds and Stowmarket,Peter Prinsley
+W07000087,Caerfyrddin,Ann Davies
+W07000088,Caerphilly,Chris Evans
+S14000069,"Caithness, Sutherland and Easter Ross",Jamie Stone
+E14001147,Calder Valley,Josh Fenton-Glynn
+E14001148,Camborne and Redruth,Perran Moon
+E14001149,Cambridge,Daniel Zeichner
+E14001150,Cannock Chase,Josh Newbury
+E14001151,Canterbury,Rosie Duffield
+W07000089,Cardiff East,Jo Stevens
+W07000090,Cardiff North,Anna McMorrin
+W07000091,Cardiff South and Penarth,Stephen Doughty
+W07000092,Cardiff West,Alex Barros-Curtis
+E14001152,Carlisle,Julie Minns
+E14001153,Carshalton and Wallington,Bobby Dean
+E14001154,Castle Point,Rebecca Harris
+S14000109,Central Ayrshire,Alan Gemmell
+E14001155,Central Devon,Mel Stride
+E14001156,Central Suffolk and North Ipswich,Patrick Spencer
+W07000093,Ceredigion Preseli,Ben Lake
+E14001157,Chatham and Aylesford,Tristan Osborne
+E14001158,Cheadle,Tom Morrison
+E14001159,Chelmsford,Marie Goldman
+E14001160,Chelsea and Fulham,Ben Coleman
+E14001161,Cheltenham,Max Wilkinson
+E14001162,Chesham and Amersham,Sarah Green
+E14001163,Chester North and Neston,Samantha Dixon
+E14001164,Chester South and Eddisbury,Aphra Brandreth
+E14001165,Chesterfield,Toby Perkins
+E14001166,Chichester,Jess Brown-Fuller
+E14001167,Chingford and Woodford Green,Iain Duncan Smith
+E14001168,Chippenham,Sarah Gibson
+E14001169,Chipping Barnet,Dan Tomlinson
+E14001170,Chorley,Lindsay Hoyle
+E14001171,Christchurch,Christopher Chope
+E14001172,Cities of London and Westminster,Rachel Blake
+E14001173,City of Durham,Mary Foy
+E14001174,Clacton,Nigel Farage
+E14001175,Clapham and Brixton Hill,Bell Ribeiro-Addy
+W07000094,Clwyd East,Becky Gittins
+W07000095,Clwyd North,Gill German
+S14000070,Coatbridge and Bellshill,Frank McNally
+E14001176,Colchester,Pam Cox
+E14001177,Colne Valley,Paul Davies
+E14001178,Congleton,Sarah Russell
+E14001179,Corby and East Northamptonshire,Lee Barron
+E14001180,Coventry East,Mary Creagh
+E14001181,Coventry North West,Taiwo Owatemi
+E14001182,Coventry South,Zarah Sultana
+S14000071,Cowdenbeath and Kirkcaldy,Melanie Ward
+E14001183,Cramlington and Killingworth,Emma Foody
+E14001184,Crawley,Peter Lamb
+E14001185,Crewe and Nantwich,Connor Naismith
+E14001186,Croydon East,Natasha Irons
+E14001187,Croydon South,Chris Philp
+E14001188,Croydon West,Sarah Jones
+S14000072,Cumbernauld and Kirkintilloch,Katrina Murray
+E14001189,Dagenham and Rainham,Margaret Mullane
+E14001190,Darlington,Lola McEvoy
+E14001191,Dartford,Jim Dickson
+E14001192,Daventry,Stuart Andrew
+E14001193,Derby North,Catherine Atkinson
+E14001194,Derby South,Baggy Shanker
+E14001195,Derbyshire Dales,John Whitby
+E14001196,Dewsbury and Batley,Iqbal Mohamed
+E14001197,Didcot and Wantage,Olly Glover
+E14001198,Doncaster Central,Sally Jameson
+E14001199,Doncaster East and the Isle of Axholme,Lee Pitcher
+E14001200,Doncaster North,Ed Miliband
+E14001201,Dorking and Horley,Chris Coghlan
+E14001202,Dover and Deal,Mike Tapp
+E14001203,Droitwich and Evesham,Nigel Huddleston
+E14001204,Dudley,Sonia Kumar
+E14001205,Dulwich and West Norwood,Helen Hayes
+S14000073,Dumfries and Galloway,John Cooper
+S14000074,"Dumfriesshire, Clydesdale and Tweeddale",David Mundell
+S14000075,Dundee Central,Chris Law
+S14000076,Dunfermline and Dollar,Graeme Downie
+E14001206,Dunstable and Leighton Buzzard,Alex Mayer
+W07000096,Dwyfor Meirionnydd,Liz Saville Roberts
+E14001207,Ealing Central and Acton,Rupa Huq
+E14001208,Ealing North,James Murray
+E14001209,Ealing Southall,Deirdre Costigan
+E14001210,Earley and Woodley,Yuan Yang
+E14001211,Easington,Grahame Morris
+N05000005,East Antrim,Sammy Wilson
+E14001212,East Grinstead and Uckfield,Mims Davies
+E14001213,East Ham,Stephen Timms
+E14001214,East Hampshire,Damian Hinds
+S14000077,East Kilbride and Strathaven,Joani Reid
+N05000006,East Londonderry,Gregory Campbell
+S14000021,East Renfrewshire,Blair McDougall
+E14001215,East Surrey,Claire Coutinho
+E14001216,East Thanet,Polly Billington
+E14001217,East Wiltshire,Danny Kruger
+E14001218,East Worthing and Shoreham,Tom Rutland
+E14001219,Eastbourne,Josh Babarinde
+E14001220,Eastleigh,Liz Jarvis
+S14000078,Edinburgh East and Musselburgh,Chris Murray
+S14000079,Edinburgh North and Leith,Tracy Gilbert
+S14000080,Edinburgh South,Ian Murray
+S14000081,Edinburgh South West,Scott Arthur
+S14000082,Edinburgh West,Christine Jardine
+E14001221,Edmonton and Winchmore Hill,Kate Osamor
+E14001222,Ellesmere Port and Bromborough,Justin Madders
+E14001223,Eltham and Chislehurst,Clive Efford
+E14001224,Ely and East Cambridgeshire,Charlotte Cane
+E14001225,Enfield North,Feryal Clark
+E14001226,Epping Forest,Neil Hudson
+E14001227,Epsom and Ewell,Helen Maguire
+E14001228,Erewash,Adam Thompson
+E14001229,Erith and Thamesmead,Abena Oppong-Asare
+E14001230,Esher and Walton,Monica Harding
+E14001231,Exeter,Steve Race
+E14001232,Exmouth and Exeter East,David Reed
+S14000083,Falkirk,Euan Stainbank
+E14001233,Fareham and Waterlooville,Suella Braverman
+E14001234,Farnham and Bordon,Greg Stafford
+E14001235,Faversham and Mid Kent,Helen Whately
+E14001236,Feltham and Heston,Seema Malhotra
+N05000007,Fermanagh and South Tyrone,Pat Cullen
+E14001237,Filton and Bradley Stoke,Claire Hazelgrove
+E14001238,Finchley and Golders Green,Sarah Sackman
+E14001239,Folkestone and Hythe,Tony Vaughan
+E14001240,Forest of Dean,Matt Bishop
+N05000008,Foyle,Colum Eastwood
+E14001241,Frome and East Somerset,Anna Sabine
+E14001242,Fylde,Andrew Snowden
+E14001243,Gainsborough,Edward Leigh
+E14001244,Gateshead Central and Whickham,Mark Ferguson
+E14001245,Gedling,Michael Payne
+E14001246,Gillingham and Rainham,Naushabah Khan
+S14000084,Glasgow East,John Grady
+S14000085,Glasgow North,Martin Rhodes
+S14000086,Glasgow North East,Maureen Burke
+S14000087,Glasgow South,Gordon McKee
+S14000088,Glasgow South West,Zubir Ahmed
+S14000089,Glasgow West,Patricia Ferguson
+E14001247,Glastonbury and Somerton,Sarah Dyke
+S14000090,Glenrothes and Mid Fife,Richard Baker
+E14001248,Gloucester,Alex McIntyre
+E14001249,Godalming and Ash,Jeremy Hunt
+E14001250,Goole and Pocklington,David Davis
+S14000091,Gordon and Buchan,Harriet Cross
+E14001251,Gorton and Denton,Andrew Gwynne
+E14001252,Gosport,Caroline Dinenage
+W07000097,Gower,Tonia Antoniazzi
+E14001253,Grantham and Bourne,Gareth Davies
+E14001254,Gravesham,Lauren Sullivan
+E14001255,Great Grimsby and Cleethorpes,Melanie Onn
+E14001256,Great Yarmouth,Rupert Lowe
+E14001257,Greenwich and Woolwich,Matthew Pennycook
+E14001258,Guildford,Zöe Franklin
+E14001259,Hackney North and Stoke Newington,Diane Abbott
+E14001260,Hackney South and Shoreditch,Meg Hillier
+E14001261,Halesowen,Alex Ballinger
+E14001262,Halifax,Kate Dearden
+E14001263,Hamble Valley,Paul Holmes
+S14000092,Hamilton and Clyde Valley,Imogen Walker
+E14001264,Hammersmith and Chiswick,Andy Slaughter
+E14001265,Hampstead and Highgate,Tulip Siddiq
+E14001266,"Harborough, Oadby and Wigston",Neil O'Brien
+E14001267,Harlow,Chris Vince
+E14001268,Harpenden and Berkhamsted,Victoria Collins
+E14001269,Harrogate and Knaresborough,Tom Gordon
+E14001270,Harrow East,Bob Blackman
+E14001271,Harrow West,Gareth Thomas
+E14001272,Hartlepool,Jonathan Brash
+E14001273,Harwich and North Essex,Bernard Jenkin
+E14001274,Hastings and Rye,Helena Dollimore
+E14001275,Havant,Alan Mak
+E14001276,Hayes and Harlington,John McDonnell
+E14001277,Hazel Grove,Lisa Smart
+E14001278,Hemel Hempstead,David Taylor
+E14001279,Hendon,David Pinto-Duschinsky
+E14001280,Henley and Thame,Freddie Van Mierlo
+E14001281,Hereford and South Herefordshire,Jesse Norman
+E14001282,Herne Bay and Sandwich,Roger Gale
+E14001283,Hertford and Stortford,Joshua Robert Abraham Dean
+E14001284,Hertsmere,Oliver Dowden
+E14001285,Hexham,Joe Morris
+E14001286,Heywood and Middleton North,Elsie Blundell
+E14001287,High Peak,Jon Pearce
+E14001288,Hinckley and Bosworth,Luke Evans
+E14001289,Hitchin,Alistair Strathern
+E14001290,Holborn and St Pancras,Keir Starmer
+E14001291,Honiton and Sidmouth,Richard Foord
+E14001292,Hornchurch and Upminster,Julia Lopez
+E14001293,Hornsey and Friern Barnet,Catherine West
+E14001294,Horsham,John Milne
+E14001295,Houghton and Sunderland South,Bridget Phillipson
+E14001296,Hove and Portslade,Peter Kyle
+E14001297,Huddersfield,Harpreet Uppal
+E14001298,Huntingdon,Ben Obese-Jecty
+E14001299,Hyndburn,Sarah Smith
+E14001300,Ilford North,Wes Streeting
+E14001301,Ilford South,Jas Athwal
+S14000093,Inverclyde and Renfrewshire West,Martin McCluskey
+S14000094,"Inverness, Skye and West Ross-shire",Angus MacDonald
+E14001302,Ipswich,Jack Abbott
+E14001303,Isle of Wight East,Joe Robertson
+E14001304,Isle of Wight West,Richard Quigley
+E14001305,Islington North,Jeremy Corbyn
+E14001306,Islington South and Finsbury,Emily Thornberry
+E14001307,Jarrow and Gateshead East,Kate Osborne
+E14001308,Keighley and Ilkley,Robbie Moore
+E14001309,Kenilworth and Southam,Jeremy Wright
+E14001310,Kensington and Bayswater,Joe Powell
+E14001311,Kettering,Rosie Wrighting
+S14000110,Kilmarnock and Loudoun,Lillian Jones
+E14001312,Kingston and Surbiton,Ed Davey
+E14001313,Kingston upon Hull East,Karl Turner
+E14001314,Kingston upon Hull North and Cottingham,Diana Johnson
+E14001315,Kingston upon Hull West and Haltemprice,Emma Hardy
+E14001316,Kingswinford and South Staffordshire,Mike Wood
+E14001317,Knowsley,Anneliese Midgley
+N05000009,Lagan Valley,Sorcha-Lucy Eastwood
+E14001318,Lancaster and Wyre,Cat Smith
+E14001319,Leeds Central and Headingley,Alex Sobel
+E14001320,Leeds East,Richard Burgon
+E14001321,Leeds North East,Fabian Hamilton
+E14001322,Leeds North West,Katie White
+E14001323,Leeds South,Hilary Benn
+E14001324,Leeds South West and Morley,Mark Sewards
+E14001325,Leeds West and Pudsey,Rachel Reeves
+E14001326,Leicester East,Shivani Raja
+E14001327,Leicester South,Shockat Adam
+E14001328,Leicester West,Liz Kendall
+E14001329,Leigh and Atherton,Jo Platt
+E14001330,Lewes,James MacCleary
+E14001331,Lewisham East,Janet Daby
+E14001332,Lewisham North,Vicky Foxcroft
+E14001333,Lewisham West and East Dulwich,Ellie Reeves
+E14001334,Leyton and Wanstead,Calvin Bailey
+E14001335,Lichfield,Dave Robertson
+E14001336,Lincoln,Hamish Falconer
+E14001337,Liverpool Garston,Maria Eagle
+E14001338,Liverpool Riverside,Kim Johnson
+E14001339,Liverpool Walton,Dan Carden
+E14001340,Liverpool Wavertree,Paula Barker
+E14001341,Liverpool West Derby,Ian Byrne
+S14000095,Livingston,Gregor Poynton
+W07000098,Llanelli,Nia Griffith
+S14000096,Lothian East,Douglas Alexander
+E14001342,Loughborough,Jeevun Sandher
+E14001343,Louth and Horncastle,Victoria Atkins
+E14001344,Lowestoft,Jess Asato
+E14001345,Luton North,Sarah Owen
+E14001346,Luton South and South Bedfordshire,Rachel Hopkins
+E14001347,Macclesfield,Tim Roca
+E14001348,Maidenhead,Joshua Reynolds
+E14001349,Maidstone and Malling,Helen Grant
+E14001350,Makerfield,Josh Simons
+E14001351,Maldon,John Whittingdale
+E14001352,Manchester Central,Lucy Powell
+E14001353,Manchester Rusholme,Afzal Khan
+E14001354,Manchester Withington,Jeff Smith
+E14001355,Mansfield,Steve Yemm
+E14001356,Melksham and Devizes,Brian Mathew
+E14001357,Melton and Syston,Edward Argar
+E14001358,Meriden and Solihull East,Saqib Bhatti
+W07000099,Merthyr Tydfil and Aberdare,Gerald Jones
+W07000100,Mid and South Pembrokeshire,Henry Tufnell
+E14001359,Mid Bedfordshire,Blake Stephenson
+E14001360,Mid Buckinghamshire,Greg Smith
+E14001361,Mid Cheshire,Andrew Cooper
+E14001362,Mid Derbyshire,Jonathan Davies
+E14001363,Mid Dorset and North Poole,Vikki Slade
+S14000097,Mid Dunbartonshire,Susan Murray
+E14001364,Mid Leicestershire,Peter Bedford
+E14001365,Mid Norfolk,George Freeman
+E14001366,Mid Sussex,Alison Bennett
+N05000010,Mid Ulster,Cathal Mallaghan
+E14001367,Middlesbrough and Thornaby East,Andy McDonald
+E14001368,Middlesbrough South and East Cleveland,Luke Myer
+S14000045,Midlothian,Kirsty McNeill
+E14001369,Milton Keynes Central,Emily Darlington
+E14001370,Milton Keynes North,Chris Curtis
+E14001371,Mitcham and Morden,Siobhain McDonagh
+W07000101,Monmouthshire,Catherine Fookes
+W07000102,Montgomeryshire and Glyndŵr,Steve Witherden
+S14000098,"Moray West, Nairn and Strathspey",Graham Leadbitter
+E14001372,Morecambe and Lunesdale,Lizzi Collinge
+S14000099,"Motherwell, Wishaw and Carluke",Pamela Nash
+S14000027,Na h-Eileanan an Iar,Torcuil Crichton
+W07000103,Neath and Swansea East,Carolyn Harris
+E14001373,New Forest East,Julian Lewis
+E14001374,New Forest West,Desmond Swayne
+E14001375,Newark,Robert Jenrick
+E14001376,Newbury,Lee Dillon
+E14001377,Newcastle upon Tyne Central and West,Chi Onwurah
+E14001378,Newcastle upon Tyne East and Wallsend,Mary Glindon
+E14001379,Newcastle upon Tyne North,Catherine McKinnell
+E14001380,Newcastle-under-Lyme,Adam Jogee
+W07000104,Newport East,Jessica Morden
+W07000105,Newport West and Islwyn,Ruth Jones
+N05000011,Newry and Armagh,Dáire Hughes
+E14001381,Newton Abbot,Martin Wrigley
+E14001382,Newton Aycliffe and Spennymoor,Alan Strickland
+E14001383,Normanton and Hemsworth,Jon Trickett
+N05000012,North Antrim,Jim Allister
+S14000048,North Ayrshire and Arran,Irene Campbell
+E14001384,North Bedfordshire,Richard Fuller
+E14001385,North Cornwall,Ben Maguire
+E14001386,North Cotswolds,Geoffrey Clifton-Brown
+E14001387,North Devon,Ian Roome
+E14001388,North Dorset,Simon Hoare
+N05000013,North Down,Alex Easton
+E14001389,North Durham,Luke Akehurst
+E14001390,North East Cambridgeshire,Steve Barclay
+E14001391,North East Derbyshire,Louise Jones
+S14000100,North East Fife,Wendy Chamberlain
+E14001392,North East Hampshire,Alex Brewer
+E14001393,North East Hertfordshire,Chris Hinchliff
+E14001394,North East Somerset and Hanham,Dan Norris
+E14001395,North Herefordshire,Ellie Chowns
+E14001396,North Norfolk,Steffan Aquarone
+E14001397,North Northumberland,David Smith
+E14001398,North Shropshire,Helen Morgan
+E14001399,North Somerset,Sadik Al-Hassan
+E14001400,North Warwickshire and Bedworth,Rachel Taylor
+E14001401,North West Cambridgeshire,Sam Carling
+E14001402,North West Essex,Kemi Badenoch
+E14001403,North West Hampshire,Kit Malthouse
+E14001404,North West Leicestershire,Amanda Hack
+E14001405,North West Norfolk,James Wild
+E14001406,Northampton North,Lucy Rigby
+E14001407,Northampton South,Mike Reader
+E14001408,Norwich North,Alice Macdonald
+E14001409,Norwich South,Clive Lewis
+E14001410,Nottingham East,Nadia Whittome
+E14001411,Nottingham North and Kimberley,Alex Norris
+E14001412,Nottingham South,Lilian Greenwood
+E14001413,Nuneaton,Jodie Gosling
+E14001414,Old Bexley and Sidcup,Louie French
+E14001415,Oldham East and Saddleworth,Debbie Abrahams
+E14001416,"Oldham West, Chadderton and Royton",Jim McMahon
+S14000051,Orkney and Shetland,Alistair Carmichael
+E14001417,Orpington,Gareth Bacon
+E14001418,Ossett and Denby Dale,Jade Botterill
+E14001419,Oxford East,Anneliese Dodds
+E14001420,Oxford West and Abingdon,Layla Moran
+S14000101,Paisley and Renfrewshire North,Alison Taylor
+S14000102,Paisley and Renfrewshire South,Johanna Baxter
+E14001421,Peckham,Miatta Fahnbulleh
+E14001422,Pendle and Clitheroe,Jonathan Hinder
+E14001423,Penistone and Stocksbridge,Marie Tidball
+E14001424,Penrith and Solway,Markus Campbell-Savours
+S14000103,Perth and Kinross-shire,Pete Wishart
+E14001425,Peterborough,Andrew Pakes
+E14001426,Plymouth Moor View,Fred Thomas
+E14001427,Plymouth Sutton and Devonport,Luke Pollard
+E14001428,"Pontefract, Castleford and Knottingley",Yvette Cooper
+W07000106,Pontypridd,Alex Davies-Jones
+E14001429,Poole,Neil Duncan-Jordan
+E14001430,Poplar and Limehouse,Apsana Begum
+E14001431,Portsmouth North,Amanda Martin
+E14001432,Portsmouth South,Stephen Morgan
+E14001433,Preston,Mark Hendrick
+E14001434,Putney,Fleur Anderson
+E14001435,Queen's Park and Maida Vale,Georgia Gould
+E14001436,Rawmarsh and Conisbrough,John Healey
+E14001437,Rayleigh and Wickford,Mark Francois
+E14001438,Reading Central,Matt Rodda
+E14001439,Reading West and Mid Berkshire,Olivia Bailey
+E14001440,Redcar,Anna Turley
+E14001441,Redditch,Chris Bloore
+E14001442,Reigate,Rebecca Paul
+W07000107,Rhondda and Ogmore,Chris Bryant
+E14001443,Ribble Valley,Maya Ellis
+E14001444,Richmond and Northallerton,Rishi Sunak
+E14001445,Richmond Park,Sarah Olney
+E14001446,Rochdale,Paul Waugh
+E14001447,Rochester and Strood,Lauren Edwards
+E14001448,Romford,Andrew Rosindell
+E14001449,Romsey and Southampton North,Caroline Nokes
+E14001450,Rossendale and Darwen,Andy MacNae
+E14001451,Rother Valley,Jake Richards
+E14001452,Rotherham,Sarah Champion
+E14001453,Rugby,John Slinger
+E14001454,"Ruislip, Northwood and Pinner",David Simmonds
+E14001455,Runcorn and Helsby,Mike Amesbury
+E14001456,Runnymede and Weybridge,Ben Spencer
+E14001457,Rushcliffe,James Naish
+S14000104,Rutherglen,Michael Shanks
+E14001458,Rutland and Stamford,Alicia Kearns
+E14001459,Salford,Rebecca Long-Bailey
+E14001460,Salisbury,John Glen
+E14001461,Scarborough and Whitby,Alison Hume
+E14001462,Scunthorpe,Nicholas Dakin
+E14001463,Sefton Central,Bill Esterson
+E14001464,Selby,Keir Mather
+E14001465,Sevenoaks,Laura Trott
+E14001466,Sheffield Brightside and Hillsborough,Gill Furniss
+E14001467,Sheffield Central,Abtisam Mohamed
+E14001468,Sheffield Hallam,Olivia Blake
+E14001469,Sheffield Heeley,Louise Haigh
+E14001470,Sheffield South East,Clive Betts
+E14001471,Sherwood Forest,Michelle Welsh
+E14001472,Shipley,Anna Dixon
+E14001473,Shrewsbury,Julia Buckley
+E14001474,Sittingbourne and Sheppey,Kevin McKenna
+E14001475,Skipton and Ripon,Julian Smith
+E14001476,Sleaford and North Hykeham,Caroline Johnson
+E14001477,Slough,Tan Dhesi
+E14001478,Smethwick,Gurinder Josan
+E14001479,Solihull West and Shirley,Neil Shastri-Hurst
+N05000014,South Antrim,Robin Swann
+E14001480,South Basildon and East Thurrock,James McMurdock
+E14001481,South Cambridgeshire,Pippa Heylings
+E14001482,South Cotswolds,Roz Savage
+E14001483,South Derbyshire,Samantha Niblett
+E14001484,South Devon,Caroline Voaden
+E14001485,South Dorset,Lloyd Hatton
+N05000015,South Down,Chris Hazzard
+E14001486,South East Cornwall,Anna Gelderd
+E14001487,South Holland and The Deepings,John Hayes
+E14001488,South Leicestershire,Alberto Costa
+E14001489,South Norfolk,Ben Goldsborough
+E14001490,South Northamptonshire,Sarah Bool
+E14001491,South Ribble,Paul Foster
+E14001492,South Shields,Emma Lewell-Buck
+E14001493,South Shropshire,Stuart Anderson
+E14001494,South Suffolk,James Cartlidge
+E14001495,South West Devon,Rebecca Smith
+E14001496,South West Hertfordshire,Gagan Mohindra
+E14001497,South West Norfolk,Terry Jermy
+E14001498,South West Wiltshire,Andrew Murrison
+E14001499,Southampton Itchen,Darren Paffey
+E14001500,Southampton Test,Satvir Kaur
+E14001501,Southend East and Rochford,Bayo Alaba
+E14001502,Southend West and Leigh,David Burton-Sampson
+E14001503,Southgate and Wood Green,Bambos Charalambous
+E14001504,Southport,Patrick Hurley
+E14001505,Spelthorne,Lincoln Jopp
+E14001506,Spen Valley,Kim Leadbeater
+E14001507,St Albans,Daisy Cooper
+E14001508,St Austell and Newquay,Noah Law
+E14001509,St Helens North,David Baines
+E14001510,St Helens South and Whiston,Marie Rimmer
+E14001511,St Ives,Andrew George
+E14001512,St Neots and Mid Cambridgeshire,Ian Sollom
+E14001513,Stafford,Leigh Ingham
+E14001514,Staffordshire Moorlands,Karen Bradley
+E14001515,Stalybridge and Hyde,Jonathan Reynolds
+E14001516,Stevenage,Kevin Bonavia
+S14000105,Stirling and Strathallan,Chris Kane
+E14001517,Stockport,Navendu Mishra
+E14001518,Stockton North,Chris McDonald
+E14001519,Stockton West,Matt Vickers
+E14001520,Stoke-on-Trent Central,Gareth Snell
+E14001521,Stoke-on-Trent North,David Williams
+E14001522,Stoke-on-Trent South,Allison Gardner
+E14001523,"Stone, Great Wyrley and Penkridge",Gavin Williamson
+E14001524,Stourbridge,Cat Eccles
+N05000016,Strangford,Jim Shannon
+E14001525,Stratford and Bow,Uma Kumaran
+E14001526,Stratford-on-Avon,Manuela Perteghella
+E14001527,Streatham and Croydon North,Steve Reed
+E14001528,Stretford and Urmston,Andrew Western
+E14001529,Stroud,Simon Opher
+E14001530,Suffolk Coastal,Jenny Riddell-Carpenter
+E14001531,Sunderland Central,Lewis Atkinson
+E14001532,Surrey Heath,Al Pinkerton
+E14001533,Sussex Weald,Nus Ghani
+E14001534,Sutton and Cheam,Luke Taylor
+E14001535,Sutton Coldfield,Andrew Mitchell
+W07000108,Swansea West,Torsten Bell
+E14001536,Swindon North,Will Stone
+E14001537,Swindon South,Heidi Alexander
+E14001538,Tamworth,Sarah Edwards
+E14001539,Tatton,Esther McVey
+E14001540,Taunton and Wellington,Gideon Amos
+E14001541,Telford,Shaun Davies
+E14001542,Tewkesbury,Cameron Thomas
+E14001543,The Wrekin,Mark Pritchard
+E14001544,Thirsk and Malton,Kevin Hollinrake
+E14001545,Thornbury and Yate,Claire Young
+E14001546,Thurrock,Jen Craft
+E14001547,Tipton and Wednesbury,Antonia Bance
+E14001548,Tiverton and Minehead,Rachel Gilmour
+E14001549,Tonbridge,Tom Tugendhat
+E14001550,Tooting,Rosena Allin-Khan
+E14001551,Torbay,Steve Darling
+W07000109,Torfaen,Nick Thomas-Symonds
+E14001552,Torridge and Tavistock,Geoffrey Cox
+E14001553,Tottenham,David Lammy
+E14001554,Truro and Falmouth,Jayne Kirkham
+E14001555,Tunbridge Wells,Mike Martin
+E14001556,Twickenham,Munira Wilson
+E14001557,Tynemouth,Alan Campbell
+N05000017,Upper Bann,Carla Lockhart
+E14001558,Uxbridge and South Ruislip,Danny Beales
+W07000110,Vale of Glamorgan,Kanishka Narayan
+E14001559,Vauxhall and Camberwell Green,Florence Eshalomi
+E14001560,Wakefield and Rothwell,Simon Lightwood
+E14001561,Wallasey,Angela Eagle
+E14001562,Walsall and Bloxwich,Valerie Vaz
+E14001563,Walthamstow,Stella Creasy
+E14001564,Warrington North,Charlotte Nichols
+E14001565,Warrington South,Sarah Hall
+E14001566,Warwick and Leamington,Matt Western
+E14001567,Washington and Gateshead South,Sharon Hodgson
+E14001568,Watford,Matt Turmaine
+E14001569,Waveney Valley,Adrian Ramsay
+E14001570,Weald of Kent,Katie Lam
+E14001571,Wellingborough and Rushden,Gen Kitchen
+E14001572,Wells and Mendip Hills,Tessa Munt
+E14001573,Welwyn Hatfield,Andrew Lewin
+S14000111,West Aberdeenshire and Kincardine,Andrew Bowie
+E14001574,West Bromwich,Sarah Coombes
+E14001575,West Dorset,Edward Morello
+S14000106,West Dunbartonshire,Douglas McAllister
+E14001576,West Ham and Beckton,James Asser
+E14001577,West Lancashire,Ashley Dalton
+E14001578,West Suffolk,Nick Timothy
+N05000018,West Tyrone,Órfhlaith Begley
+E14001579,West Worcestershire,Harriett Baldwin
+E14001580,Westmorland and Lonsdale,Tim Farron
+E14001581,Weston-super-Mare,Daniel Aldridge
+E14001582,Wetherby and Easingwold,Alec Shelbrooke
+E14001583,Whitehaven and Workington,Josh MacAlister
+E14001584,Widnes and Halewood,Derek Twigg
+E14001585,Wigan,Lisa Nandy
+E14001586,Wimbledon,Paul Kohler
+E14001587,Winchester,Danny Chambers
+E14001588,Windsor,Jack Rankin
+E14001589,Wirral West,Matthew Patrick
+E14001590,Witham,Priti Patel
+E14001591,Witney,Charles Maynard
+E14001592,Woking,Will Forster
+E14001593,Wokingham,Clive Jones
+E14001594,Wolverhampton North East,Sureena Brackenridge
+E14001595,Wolverhampton South East,Pat McFadden
+E14001596,Wolverhampton West,Warinder Juss
+E14001597,Worcester,Tom Collins
+E14001598,Worsley and Eccles,Michael Wheeler
+E14001599,Worthing West,Beccy Cooper
+W07000111,Wrexham,Andrew Ranger
+E14001600,Wycombe,Emma Reynolds
+E14001601,Wyre Forest,Mark Garnier
+E14001602,Wythenshawe and Sale East,Mike Kane
+E14001603,Yeovil,Adam Dance
+W07000112,Ynys Môn,Llinos Medi
+E14001604,York Central,Rachael Maskell
+E14001605,York Outer,Luke Charters

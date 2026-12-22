@@ -1,0 +1,51 @@
+nation,end,pollster,n,Con,Lab,Nat,LD,Ref,Grn,Oth
+Scotland,2015-04-23,Panelbase,1044,16,27,48,4,3,2,0
+Scotland,2015-04-27,Ipsos,1071,17,20,54,5,1,2,1
+Scotland,2015-04-27,Survation,1015,14,26,51,5,2,1,0
+Scotland,2015-05-01,YouGov,1162,15,26,49,7,2,1,0
+Scotland,2015-05-06,Survation,1660,16,26,46,7,2,3,1
+Scotland,2015-05-06,Panelbase,1013,14,26,48,5,3,2,2
+Scotland,2015-05-06,YouGov,1351,14,28,48,7,1,1,1
+Wales,2015-04-15,YouGov,1143,26,40,12,6,13,4,0
+Wales,2015-04-30,YouGov,1146,26,39,13,6,12,3,2
+Wales,2015-05-06,YouGov,1202,25,39,13,8,12,2,2
+Scotland,2017-05-27,Ipsos,1016,25,25,43,5,2,,
+Scotland,2017-05-31,Panelbase,1021,30,20,42,5,2,1,
+Scotland,2017-06-02,Survation,1024,27,25,40,6,2,,
+Scotland,2017-06-05,YouGov,1093,26,25,41,6,,1,2
+Scotland,2017-06-07,Survation,1001,26,29,39,6,,,
+Scotland,2017-06-07,Panelbase,1106,30,22,41,5,,2,
+Wales,2017-05-21,YouGov,1025,34,44,9,6,5,1,1
+Wales,2017-05-31,YouGov,1014,35,46,8,5,5,0,0
+Wales,2017-06-07,YouGov,1074,34,46,9,5,5,1,
+Scotland,2019-11-25,Ipsos,1046,26,16,44,11,,2,
+Scotland,2019-12-03,YouGov,1002,28,15,44,12,0,1,0
+Scotland,2019-12-06,Panelbase,1020,29,21,39,10,0,1,0
+Scotland,2019-12-11,Survation,1012,28,20,43,7,1,1,
+Wales,2019-11-25,YouGov,1116,32,38,11,9,8,1,1
+Wales,2019-12-09,YouGov,1020,37,40,10,6,5,1,1
+Scotland,2024-06-25,Survation,1022,14,37,31,7,8,3,1
+Scotland,2024-06-25,YouGov,1059,11,35,29,11,8,5,1
+Scotland,2024-06-26,Norstat,1000,13,35,31,8,8,3,2
+Scotland,2024-06-27,Redfield & Wilton,1200,11,38,32,7,8,3,1
+Scotland,2024-06-28,More in Common,1008,16,35,30,9,7,2,1
+Scotland,2024-07-02,Savanta,1083,15,31,34,9,6,3,2
+Wales,2024-06-18,Savanta,1026,19,49,12,5,12,3,
+Wales,2024-06-20,Redfield & Wilton,930,15,46,10,7,17,4,1
+Wales,2024-06-28,More in Common,848,22,42,9,4,14,5,4
+Wales,2024-07-01,YouGov,1072,16,40,14,7,16,5,2
+Scotland,2026-08-24,Survation,2036,11,19,34,8,18,5,5
+Scotland,2026-10-12,Survation,2039,12,20,34,8,18,6,3
+Scotland,2026-10-15,More in Common,1035,13,24,30,8,16,3,5
+Scotland,2026-10-25,Norstat,1000,13,21,32,6,15,7,4
+Scotland,2026-11-25,Ipsos,1079,16,24,33,5,13,6,4
+Scotland,2026-12-18,Survation,1002,12,19,32,8,18,6,4
+Wales,2026-08-24,Survation,1023,13,19,21,5,31,9,2
+Wales,2026-09-15,YouGov,845,16,18,27,5,19,8,7
+Wales,2026-09-30,More in Common,1000,16,22,18,5,27,9,3
+Wales,2026-12-15,YouGov,1065,15,20,24,5,21,8,6
+Scotland,2026-03-31,Ipsos,1030,11,16,37,8,16,9,2
+Scotland,2026-04-21,Survation,1008,10,19,31,8,21,7,2
+Scotland,2026-05-31,Norstat,1002,10,16,34,9,17,10,4
+Scotland,2026-08-10,Find Out Now,1020,10,18,29,10,17,10,6
+Wales,2026-03-25,YouGov,1082,12,12,29,5,24,14,4

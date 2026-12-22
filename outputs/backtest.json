@@ -1,0 +1,2965 @@
+{
+ "average": [
+  {
+   "national": "polls",
+   "method": "gbm",
+   "correct": 90.2622,
+   "seat_error": 38.5,
+   "share_mae": 3.4533,
+   "brier": 0.1948,
+   "logloss": 0.6727,
+   "covered": 5,
+   "of": 58
+  },
+  {
+   "national": "polls",
+   "method": "model",
+   "correct": 90.8161,
+   "seat_error": 34.5,
+   "share_mae": 3.3819,
+   "brier": 0.136,
+   "logloss": 0.2407,
+   "covered": 47,
+   "of": 57
+  },
+  {
+   "national": "polls",
+   "method": "uns",
+   "correct": 90.3052,
+   "seat_error": 38.1667,
+   "share_mae": 3.5007,
+   "brier": 0.1483,
+   "logloss": 0.2831,
+   "covered": 41,
+   "of": 58
+  },
+  {
+   "national": "polls 180d before",
+   "method": "model",
+   "correct": 86.5894,
+   "seat_error": 57.0,
+   "share_mae": 4.684,
+   "brier": 0.2006,
+   "logloss": 0.3891,
+   "covered": 41,
+   "of": 51
+  },
+  {
+   "national": "polls 365d before",
+   "method": "model",
+   "correct": 89.1491,
+   "seat_error": 46.2812,
+   "share_mae": 4.3553,
+   "brier": 0.1647,
+   "logloss": 0.309,
+   "covered": 38,
+   "of": 49
+  },
+  {
+   "national": "polls 730d before",
+   "method": "model",
+   "correct": 87.5995,
+   "seat_error": 63.7143,
+   "share_mae": 4.4145,
+   "brier": 0.1801,
+   "logloss": 0.3233,
+   "covered": 34,
+   "of": 42
+  },
+  {
+   "national": "truth",
+   "method": "gbm",
+   "correct": 91.3782,
+   "seat_error": 28.2778,
+   "share_mae": 2.6934,
+   "brier": 0.1724,
+   "logloss": 0.5956,
+   "covered": 3,
+   "of": 57
+  },
+  {
+   "national": "truth",
+   "method": "model",
+   "correct": 91.5019,
+   "seat_error": 23.9722,
+   "share_mae": 2.6074,
+   "brier": 0.126,
+   "logloss": 0.2275,
+   "covered": 42,
+   "of": 56
+  },
+  {
+   "national": "truth",
+   "method": "uns",
+   "correct": 91.1964,
+   "seat_error": 27.0556,
+   "share_mae": 2.7636,
+   "brier": 0.1761,
+   "logloss": 0.6081,
+   "covered": 7,
+   "of": 57
+  }
+ ],
+ "scores": [
+  {
+   "national": "polls",
+   "method": "model",
+   "election": "1987",
+   "seats": 633,
+   "correct": 92.4171,
+   "seat_error": 17.0,
+   "largest_error": 17.0,
+   "covered": 5,
+   "of": 5,
+   "share_mae": 2.8782,
+   "brier": 0.1055,
+   "logloss": 0.1839
+  },
+  {
+   "national": "polls",
+   "method": "uns",
+   "election": "1987",
+   "seats": 633,
+   "correct": 92.2591,
+   "seat_error": 22.5,
+   "largest_error": 22.0,
+   "covered": 5,
+   "of": 5,
+   "share_mae": 3.0423,
+   "brier": 0.1085,
+   "logloss": 0.1928
+  },
+  {
+   "national": "polls",
+   "method": "gbm",
+   "election": "1987",
+   "seats": 633,
+   "correct": 92.891,
+   "seat_error": 17.0,
+   "largest_error": 17.0,
+   "covered": 0,
+   "of": 5,
+   "share_mae": 3.0361,
+   "brier": 0.1422,
+   "logloss": 0.4911
+  },
+  {
+   "national": "truth",
+   "method": "model",
+   "election": "1987",
+   "seats": 633,
+   "correct": 94.7867,
+   "seat_error": 3.5,
+   "largest_error": 3.0,
+   "covered": 5,
+   "of": 5,
+   "share_mae": 2.3658,
+   "brier": 0.078,
+   "logloss": 0.1495
+  },
+  {
+   "national": "truth",
+   "method": "uns",
+   "election": "1987",
+   "seats": 633,
+   "correct": 95.5766,
+   "seat_error": 4.0,
+   "largest_error": 3.0,
+   "covered": 1,
+   "of": 5,
+   "share_mae": 2.5371,
+   "brier": 0.0885,
+   "logloss": 0.3056
+  },
+  {
+   "national": "truth",
+   "method": "gbm",
+   "election": "1987",
+   "seats": 633,
+   "correct": 94.6288,
+   "seat_error": 9.0,
+   "largest_error": 9.0,
+   "covered": 0,
+   "of": 5,
+   "share_mae": 2.5079,
+   "brier": 0.1074,
+   "logloss": 0.371
+  },
+  {
+   "national": "polls 180d before",
+   "method": "model",
+   "election": "1987",
+   "seats": 633,
+   "correct": 90.0474,
+   "seat_error": 42.0,
+   "largest_error": 42.0,
+   "covered": 5,
+   "of": 5,
+   "share_mae": 3.5725,
+   "brier": 0.1384,
+   "logloss": 0.2312
+  },
+  {
+   "national": "polls 365d before",
+   "method": "model",
+   "election": "1987",
+   "seats": 633,
+   "correct": 86.0979,
+   "seat_error": 81.0,
+   "largest_error": 83.0,
+   "covered": 4,
+   "of": 5,
+   "share_mae": 4.9814,
+   "brier": 0.1952,
+   "logloss": 0.33
+  },
+  {
+   "national": "polls 730d before",
+   "method": "model",
+   "election": "1987",
+   "seats": 633,
+   "correct": 89.7314,
+   "seat_error": 57.5,
+   "largest_error": 60.0,
+   "covered": 5,
+   "of": 5,
+   "share_mae": 4.3743,
+   "brier": 0.1537,
+   "logloss": 0.2724
+  },
+  {
+   "national": "polls",
+   "method": "model",
+   "election": "1992",
+   "seats": 632,
+   "correct": 91.2975,
+   "seat_error": 45.5,
+   "largest_error": 45.0,
+   "covered": 4,
+   "of": 5,
+   "share_mae": 3.6168,
+   "brier": 0.1268,
+   "logloss": 0.2052
+  },
+  {
+   "national": "polls",
+   "method": "uns",
+   "election": "1992",
+   "seats": 632,
+   "correct": 92.5633,
+   "seat_error": 39.0,
+   "largest_error": 39.0,
+   "covered": 4,
+   "of": 5,
+   "share_mae": 3.6631,
+   "brier": 0.1211,
+   "logloss": 0.2118
+  },
+  {
+   "national": "polls",
+   "method": "gbm",
+   "election": "1992",
+   "seats": 632,
+   "correct": 91.6139,
+   "seat_error": 43.0,
+   "largest_error": 43.0,
+   "covered": 1,
+   "of": 5,
+   "share_mae": 3.6452,
+   "brier": 0.1677,
+   "logloss": 0.5793
+  },
+  {
+   "national": "truth",
+   "method": "model",
+   "election": "1992",
+   "seats": 632,
+   "correct": 93.6709,
+   "seat_error": 16.5,
+   "largest_error": 15.0,
+   "covered": 4,
+   "of": 5,
+   "share_mae": 2.2915,
+   "brier": 0.0872,
+   "logloss": 0.1411
+  },
+  {
+   "national": "truth",
+   "method": "uns",
+   "election": "1992",
+   "seats": 632,
+   "correct": 93.6709,
+   "seat_error": 21.0,
+   "largest_error": 20.0,
+   "covered": 0,
+   "of": 5,
+   "share_mae": 2.336,
+   "brier": 0.1266,
+   "logloss": 0.4372
+  },
+  {
+   "national": "truth",
+   "method": "gbm",
+   "election": "1992",
+   "seats": 632,
+   "correct": 93.038,
+   "seat_error": 23.0,
+   "largest_error": 22.0,
+   "covered": 0,
+   "of": 5,
+   "share_mae": 2.3947,
+   "brier": 0.1392,
+   "logloss": 0.4809
+  },
+  {
+   "national": "polls 180d before",
+   "method": "model",
+   "election": "1992",
+   "seats": 632,
+   "correct": 93.9873,
+   "seat_error": 21.5,
+   "largest_error": 21.0,
+   "covered": 4,
+   "of": 5,
+   "share_mae": 2.87,
+   "brier": 0.0932,
+   "logloss": 0.1565
+  },
+  {
+   "national": "polls 365d before",
+   "method": "model",
+   "election": "1992",
+   "seats": 632,
+   "correct": 93.6709,
+   "seat_error": 8.5,
+   "largest_error": 9.0,
+   "covered": 4,
+   "of": 5,
+   "share_mae": 2.5677,
+   "brier": 0.0865,
+   "logloss": 0.1509
+  },
+  {
+   "national": "polls 730d before",
+   "method": "model",
+   "election": "1992",
+   "seats": 632,
+   "correct": 87.9747,
+   "seat_error": 70.75,
+   "largest_error": 70.5,
+   "covered": 4,
+   "of": 5,
+   "share_mae": 4.761,
+   "brier": 0.1689,
+   "logloss": 0.2632
+  },
+  {
+   "national": "polls",
+   "method": "model",
+   "election": "2001",
+   "seats": 641,
+   "correct": 95.0078,
+   "seat_error": 19.0,
+   "largest_error": 17.0,
+   "covered": 6,
+   "of": 6,
+   "share_mae": 3.5734,
+   "brier": 0.0813,
+   "logloss": 0.1617
+  },
+  {
+   "national": "polls",
+   "method": "uns",
+   "election": "2001",
+   "seats": 641,
+   "correct": 93.9158,
+   "seat_error": 22.0,
+   "largest_error": 20.0,
+   "covered": 6,
+   "of": 6,
+   "share_mae": 3.5998,
+   "brier": 0.0888,
+   "logloss": 0.1836
+  },
+  {
+   "national": "polls",
+   "method": "gbm",
+   "election": "2001",
+   "seats": 641,
+   "correct": 95.0078,
+   "seat_error": 18.0,
+   "largest_error": 16.0,
+   "covered": 2,
+   "of": 6,
+   "share_mae": 3.5672,
+   "brier": 0.0998,
+   "logloss": 0.3448
+  },
+  {
+   "national": "truth",
+   "method": "model",
+   "election": "2001",
+   "seats": 641,
+   "correct": 95.0078,
+   "seat_error": 16.0,
+   "largest_error": 16.0,
+   "covered": 4,
+   "of": 6,
+   "share_mae": 2.7348,
+   "brier": 0.0763,
+   "logloss": 0.1537
+  },
+  {
+   "national": "truth",
+   "method": "uns",
+   "election": "2001",
+   "seats": 641,
+   "correct": 94.8518,
+   "seat_error": 18.0,
+   "largest_error": 15.0,
+   "covered": 1,
+   "of": 6,
+   "share_mae": 2.8029,
+   "brier": 0.103,
+   "logloss": 0.3556
+  },
+  {
+   "national": "truth",
+   "method": "gbm",
+   "election": "2001",
+   "seats": 641,
+   "correct": 95.3198,
+   "seat_error": 7.0,
+   "largest_error": 4.0,
+   "covered": 1,
+   "of": 6,
+   "share_mae": 2.7716,
+   "brier": 0.0936,
+   "logloss": 0.3233
+  },
+  {
+   "national": "polls 180d before",
+   "method": "model",
+   "election": "2001",
+   "seats": 641,
+   "correct": 95.3198,
+   "seat_error": 20.5,
+   "largest_error": 19.0,
+   "covered": 6,
+   "of": 6,
+   "share_mae": 3.0991,
+   "brier": 0.0832,
+   "logloss": 0.1674
+  },
+  {
+   "national": "polls 365d before",
+   "method": "model",
+   "election": "2001",
+   "seats": 641,
+   "correct": 96.4119,
+   "seat_error": 9.0,
+   "largest_error": 7.0,
+   "covered": 6,
+   "of": 6,
+   "share_mae": 3.3672,
+   "brier": 0.0781,
+   "logloss": 0.1598
+  },
+  {
+   "national": "polls 730d before",
+   "method": "model",
+   "election": "2001",
+   "seats": 641,
+   "correct": 93.6037,
+   "seat_error": 29.75,
+   "largest_error": 28.5,
+   "covered": 6,
+   "of": 6,
+   "share_mae": 3.9289,
+   "brier": 0.1011,
+   "logloss": 0.1868
+  },
+  {
+   "national": "polls",
+   "method": "model",
+   "election": "2005",
+   "seats": 568,
+   "correct": 91.7254,
+   "seat_error": 25.5,
+   "largest_error": 24.0,
+   "covered": 4,
+   "of": 5,
+   "share_mae": 2.906,
+   "brier": 0.1207,
+   "logloss": 0.2212
+  },
+  {
+   "national": "polls",
+   "method": "uns",
+   "election": "2005",
+   "seats": 568,
+   "correct": 91.5493,
+   "seat_error": 32.0,
+   "largest_error": 30.0,
+   "covered": 4,
+   "of": 5,
+   "share_mae": 2.9033,
+   "brier": 0.124,
+   "logloss": 0.2397
+  },
+  {
+   "national": "polls",
+   "method": "gbm",
+   "election": "2005",
+   "seats": 568,
+   "correct": 91.0211,
+   "seat_error": 41.0,
+   "largest_error": 40.0,
+   "covered": 0,
+   "of": 5,
+   "share_mae": 2.8739,
+   "brier": 0.1796,
+   "logloss": 0.6202
+  },
+  {
+   "national": "truth",
+   "method": "model",
+   "election": "2005",
+   "seats": 568,
+   "correct": 93.3099,
+   "seat_error": 7.5,
+   "largest_error": 6.0,
+   "covered": 4,
+   "of": 5,
+   "share_mae": 2.6129,
+   "brier": 0.1076,
+   "logloss": 0.2032
+  },
+  {
+   "national": "truth",
+   "method": "uns",
+   "election": "2005",
+   "seats": 568,
+   "correct": 92.7817,
+   "seat_error": 16.0,
+   "largest_error": 14.0,
+   "covered": 0,
+   "of": 5,
+   "share_mae": 2.6469,
+   "brier": 0.1444,
+   "logloss": 0.4986
+  },
+  {
+   "national": "truth",
+   "method": "gbm",
+   "election": "2005",
+   "seats": 568,
+   "correct": 93.3099,
+   "seat_error": 20.0,
+   "largest_error": 19.0,
+   "covered": 0,
+   "of": 5,
+   "share_mae": 2.5778,
+   "brier": 0.1338,
+   "logloss": 0.4621
+  },
+  {
+   "national": "polls 180d before",
+   "method": "model",
+   "election": "2005",
+   "seats": 568,
+   "correct": 91.5493,
+   "seat_error": 26.5,
+   "largest_error": 25.0,
+   "covered": 5,
+   "of": 5,
+   "share_mae": 2.8282,
+   "brier": 0.1221,
+   "logloss": 0.2237
+  },
+  {
+   "national": "polls 365d before",
+   "method": "model",
+   "election": "2005",
+   "seats": 568,
+   "correct": 93.1338,
+   "seat_error": 13.5,
+   "largest_error": 12.0,
+   "covered": 4,
+   "of": 5,
+   "share_mae": 3.0688,
+   "brier": 0.1124,
+   "logloss": 0.2169
+  },
+  {
+   "national": "polls 730d before",
+   "method": "model",
+   "election": "2005",
+   "seats": 568,
+   "correct": 91.1972,
+   "seat_error": 36.5,
+   "largest_error": 37.0,
+   "covered": 4,
+   "of": 5,
+   "share_mae": 3.6615,
+   "brier": 0.1333,
+   "logloss": 0.2456
+  },
+  {
+   "national": "polls",
+   "method": "model",
+   "election": "2010",
+   "seats": 631,
+   "correct": 88.748,
+   "seat_error": 55.0,
+   "largest_error": 48.0,
+   "covered": 4,
+   "of": 7,
+   "share_mae": 3.8886,
+   "brier": 0.1903,
+   "logloss": 0.3559
+  },
+  {
+   "national": "polls",
+   "method": "uns",
+   "election": "2010",
+   "seats": 631,
+   "correct": 88.748,
+   "seat_error": 36.0,
+   "largest_error": 31.0,
+   "covered": 4,
+   "of": 7,
+   "share_mae": 3.8487,
+   "brier": 0.1826,
+   "logloss": 0.378
+  },
+  {
+   "national": "polls",
+   "method": "gbm",
+   "election": "2010",
+   "seats": 631,
+   "correct": 89.2235,
+   "seat_error": 32.5,
+   "largest_error": 26.0,
+   "covered": 1,
+   "of": 7,
+   "share_mae": 3.9129,
+   "brier": 0.2155,
+   "logloss": 0.7444
+  },
+  {
+   "national": "truth",
+   "method": "model",
+   "election": "2010",
+   "seats": 631,
+   "correct": 90.4913,
+   "seat_error": 22.0,
+   "largest_error": 18.0,
+   "covered": 5,
+   "of": 8,
+   "share_mae": 2.452,
+   "brier": 0.146,
+   "logloss": 0.2705
+  },
+  {
+   "national": "truth",
+   "method": "uns",
+   "election": "2010",
+   "seats": 631,
+   "correct": 90.3328,
+   "seat_error": 13.5,
+   "largest_error": 12.0,
+   "covered": 1,
+   "of": 8,
+   "share_mae": 2.4505,
+   "brier": 0.1933,
+   "logloss": 0.6678
+  },
+  {
+   "national": "truth",
+   "method": "gbm",
+   "election": "2010",
+   "seats": 631,
+   "correct": 90.8082,
+   "seat_error": 16.5,
+   "largest_error": 11.0,
+   "covered": 0,
+   "of": 8,
+   "share_mae": 2.4732,
+   "brier": 0.1838,
+   "logloss": 0.6349
+  },
+  {
+   "national": "polls 180d before",
+   "method": "model",
+   "election": "2010",
+   "seats": 631,
+   "correct": 89.8574,
+   "seat_error": 20.5,
+   "largest_error": 15.0,
+   "covered": 5,
+   "of": 7,
+   "share_mae": 4.1191,
+   "brier": 0.1554,
+   "logloss": 0.2783
+  },
+  {
+   "national": "polls 365d before",
+   "method": "model",
+   "election": "2010",
+   "seats": 631,
+   "correct": 89.3819,
+   "seat_error": 7.0,
+   "largest_error": 6.0,
+   "covered": 5,
+   "of": 7,
+   "share_mae": 3.8178,
+   "brier": 0.155,
+   "logloss": 0.2747
+  },
+  {
+   "national": "polls 730d before",
+   "method": "model",
+   "election": "2010",
+   "seats": 631,
+   "correct": 86.6878,
+   "seat_error": 46.5,
+   "largest_error": 45.0,
+   "covered": 5,
+   "of": 7,
+   "share_mae": 3.8893,
+   "brier": 0.1859,
+   "logloss": 0.3091
+  },
+  {
+   "national": "polls",
+   "method": "model",
+   "election": "2015",
+   "seats": 631,
+   "correct": 89.2235,
+   "seat_error": 60.0,
+   "largest_error": 58.0,
+   "covered": 6,
+   "of": 8,
+   "share_mae": 3.5607,
+   "brier": 0.154,
+   "logloss": 0.2336
+  },
+  {
+   "national": "polls",
+   "method": "uns",
+   "election": "2015",
+   "seats": 631,
+   "correct": 88.9065,
+   "seat_error": 61.5,
+   "largest_error": 58.0,
+   "covered": 4,
+   "of": 8,
+   "share_mae": 3.8314,
+   "brier": 0.1764,
+   "logloss": 0.2966
+  },
+  {
+   "national": "polls",
+   "method": "gbm",
+   "election": "2015",
+   "seats": 631,
+   "correct": 89.5404,
+   "seat_error": 55.0,
+   "largest_error": 53.0,
+   "covered": 1,
+   "of": 8,
+   "share_mae": 3.6045,
+   "brier": 0.2092,
+   "logloss": 0.7225
+  },
+  {
+   "national": "truth",
+   "method": "model",
+   "election": "2015",
+   "seats": 631,
+   "correct": 94.1363,
+   "seat_error": 18.0,
+   "largest_error": 17.0,
+   "covered": 7,
+   "of": 7,
+   "share_mae": 2.3766,
+   "brier": 0.0824,
+   "logloss": 0.1329
+  },
+  {
+   "national": "truth",
+   "method": "uns",
+   "election": "2015",
+   "seats": 631,
+   "correct": 94.1363,
+   "seat_error": 13.0,
+   "largest_error": 12.0,
+   "covered": 2,
+   "of": 7,
+   "share_mae": 2.7697,
+   "brier": 0.1173,
+   "logloss": 0.4051
+  },
+  {
+   "national": "truth",
+   "method": "gbm",
+   "election": "2015",
+   "seats": 631,
+   "correct": 95.0872,
+   "seat_error": 18.0,
+   "largest_error": 15.0,
+   "covered": 1,
+   "of": 7,
+   "share_mae": 2.4727,
+   "brier": 0.0983,
+   "logloss": 0.3394
+  },
+  {
+   "national": "polls 180d before",
+   "method": "model",
+   "election": "2015",
+   "seats": 631,
+   "correct": 82.4089,
+   "seat_error": 104.0,
+   "largest_error": 83.0,
+   "covered": 6,
+   "of": 8,
+   "share_mae": 4.6571,
+   "brier": 0.2758,
+   "logloss": 0.6298
+  },
+  {
+   "national": "polls 365d before",
+   "method": "model",
+   "election": "2015",
+   "seats": 631,
+   "correct": 80.8241,
+   "seat_error": 109.5,
+   "largest_error": 80.0,
+   "covered": 5,
+   "of": 8,
+   "share_mae": 5.1227,
+   "brier": 0.2869,
+   "logloss": 0.6369
+  },
+  {
+   "national": "polls 730d before",
+   "method": "model",
+   "election": "2015",
+   "seats": 631,
+   "correct": 78.7639,
+   "seat_error": 123.0,
+   "largest_error": 85.0,
+   "covered": 5,
+   "of": 8,
+   "share_mae": 5.91,
+   "brier": 0.3159,
+   "logloss": 0.6738
+  },
+  {
+   "national": "polls",
+   "method": "model",
+   "election": "2017",
+   "seats": 631,
+   "correct": 90.8082,
+   "seat_error": 22.5,
+   "largest_error": 17.0,
+   "covered": 6,
+   "of": 7,
+   "share_mae": 3.2772,
+   "brier": 0.1336,
+   "logloss": 0.2136
+  },
+  {
+   "national": "polls",
+   "method": "uns",
+   "election": "2017",
+   "seats": 631,
+   "correct": 90.6498,
+   "seat_error": 31.5,
+   "largest_error": 25.0,
+   "covered": 5,
+   "of": 7,
+   "share_mae": 3.4216,
+   "brier": 0.1529,
+   "logloss": 0.2933
+  },
+  {
+   "national": "polls",
+   "method": "gbm",
+   "election": "2017",
+   "seats": 631,
+   "correct": 90.1743,
+   "seat_error": 32.0,
+   "largest_error": 23.0,
+   "covered": 0,
+   "of": 7,
+   "share_mae": 3.3181,
+   "brier": 0.1965,
+   "logloss": 0.6787
+  },
+  {
+   "national": "truth",
+   "method": "model",
+   "election": "2017",
+   "seats": 631,
+   "correct": 91.2837,
+   "seat_error": 12.5,
+   "largest_error": 12.0,
+   "covered": 5,
+   "of": 6,
+   "share_mae": 2.3309,
+   "brier": 0.1262,
+   "logloss": 0.2069
+  },
+  {
+   "national": "truth",
+   "method": "uns",
+   "election": "2017",
+   "seats": 631,
+   "correct": 92.0761,
+   "seat_error": 8.0,
+   "largest_error": 5.0,
+   "covered": 1,
+   "of": 6,
+   "share_mae": 2.4485,
+   "brier": 0.1585,
+   "logloss": 0.5474
+  },
+  {
+   "national": "truth",
+   "method": "gbm",
+   "election": "2017",
+   "seats": 631,
+   "correct": 91.7591,
+   "seat_error": 10.0,
+   "largest_error": 8.0,
+   "covered": 0,
+   "of": 6,
+   "share_mae": 2.26,
+   "brier": 0.1648,
+   "logloss": 0.5693
+  },
+  {
+   "national": "polls 180d before",
+   "method": "model",
+   "election": "2017",
+   "seats": 631,
+   "correct": 86.6878,
+   "seat_error": 58.0,
+   "largest_error": 58.0,
+   "covered": 4,
+   "of": 7,
+   "share_mae": 7.3134,
+   "brier": 0.2043,
+   "logloss": 0.3689
+  },
+  {
+   "national": "polls 365d before",
+   "method": "model",
+   "election": "2017",
+   "seats": 631,
+   "correct": 86.6878,
+   "seat_error": 60.75,
+   "largest_error": 40.0,
+   "covered": 5,
+   "of": 7,
+   "share_mae": 7.9498,
+   "brier": 0.2124,
+   "logloss": 0.4043
+  },
+  {
+   "national": "polls",
+   "method": "model",
+   "election": "2019",
+   "seats": 630,
+   "correct": 92.2222,
+   "seat_error": 25.0,
+   "largest_error": 20.0,
+   "covered": 6,
+   "of": 6,
+   "share_mae": 2.5821,
+   "brier": 0.0998,
+   "logloss": 0.1581
+  },
+  {
+   "national": "polls",
+   "method": "uns",
+   "election": "2019",
+   "seats": 630,
+   "correct": 91.5873,
+   "seat_error": 27.0,
+   "largest_error": 23.0,
+   "covered": 5,
+   "of": 7,
+   "share_mae": 2.7429,
+   "brier": 0.1237,
+   "logloss": 0.2101
+  },
+  {
+   "national": "polls",
+   "method": "gbm",
+   "election": "2019",
+   "seats": 630,
+   "correct": 92.381,
+   "seat_error": 23.0,
+   "largest_error": 20.0,
+   "covered": 0,
+   "of": 7,
+   "share_mae": 2.7073,
+   "brier": 0.1524,
+   "logloss": 0.5263
+  },
+  {
+   "national": "truth",
+   "method": "model",
+   "election": "2019",
+   "seats": 630,
+   "correct": 93.8095,
+   "seat_error": 14.0,
+   "largest_error": 13.0,
+   "covered": 6,
+   "of": 6,
+   "share_mae": 2.2414,
+   "brier": 0.0862,
+   "logloss": 0.1323
+  },
+  {
+   "national": "truth",
+   "method": "uns",
+   "election": "2019",
+   "seats": 630,
+   "correct": 92.2222,
+   "seat_error": 20.0,
+   "largest_error": 19.0,
+   "covered": 0,
+   "of": 7,
+   "share_mae": 2.4243,
+   "brier": 0.1556,
+   "logloss": 0.5373
+  },
+  {
+   "national": "truth",
+   "method": "gbm",
+   "election": "2019",
+   "seats": 630,
+   "correct": 93.8095,
+   "seat_error": 18.0,
+   "largest_error": 17.0,
+   "covered": 0,
+   "of": 7,
+   "share_mae": 2.3699,
+   "brier": 0.1238,
+   "logloss": 0.4276
+  },
+  {
+   "national": "polls 180d before",
+   "method": "model",
+   "election": "2019",
+   "seats": 630,
+   "correct": 62.8571,
+   "seat_error": 163.0,
+   "largest_error": 147.0,
+   "covered": 6,
+   "of": 8,
+   "share_mae": 9.0131,
+   "brier": 0.5327,
+   "logloss": 1.057
+  },
+  {
+   "national": "polls 365d before",
+   "method": "model",
+   "election": "2019",
+   "seats": 630,
+   "correct": 86.9841,
+   "seat_error": 81.0,
+   "largest_error": 74.0,
+   "covered": 5,
+   "of": 6,
+   "share_mae": 3.9668,
+   "brier": 0.1909,
+   "logloss": 0.2986
+  },
+  {
+   "national": "polls 730d before",
+   "method": "model",
+   "election": "2019",
+   "seats": 630,
+   "correct": 85.2381,
+   "seat_error": 82.0,
+   "largest_error": 78.0,
+   "covered": 5,
+   "of": 6,
+   "share_mae": 4.3766,
+   "brier": 0.2017,
+   "logloss": 0.3123
+  },
+  {
+   "national": "polls",
+   "method": "model",
+   "election": "2024",
+   "seats": 631,
+   "correct": 85.8954,
+   "seat_error": 41.0,
+   "largest_error": 23.0,
+   "covered": 6,
+   "of": 8,
+   "share_mae": 4.1543,
+   "brier": 0.2118,
+   "logloss": 0.4329
+  },
+  {
+   "national": "polls",
+   "method": "uns",
+   "election": "2024",
+   "seats": 631,
+   "correct": 82.5674,
+   "seat_error": 72.0,
+   "largest_error": 61.0,
+   "covered": 4,
+   "of": 8,
+   "share_mae": 4.453,
+   "brier": 0.2565,
+   "logloss": 0.5418
+  },
+  {
+   "national": "polls",
+   "method": "gbm",
+   "election": "2024",
+   "seats": 631,
+   "correct": 80.5071,
+   "seat_error": 85.0,
+   "largest_error": 78.0,
+   "covered": 0,
+   "of": 8,
+   "share_mae": 4.4148,
+   "brier": 0.3899,
+   "logloss": 1.3465
+  },
+  {
+   "national": "truth",
+   "method": "model",
+   "election": "2024",
+   "seats": 631,
+   "correct": 77.0206,
+   "seat_error": 105.75,
+   "largest_error": 93.0,
+   "covered": 2,
+   "of": 8,
+   "share_mae": 4.0602,
+   "brier": 0.3445,
+   "logloss": 0.6574
+  },
+  {
+   "national": "truth",
+   "method": "uns",
+   "election": "2024",
+   "seats": 631,
+   "correct": 75.1189,
+   "seat_error": 130.0,
+   "largest_error": 122.0,
+   "covered": 1,
+   "of": 8,
+   "share_mae": 4.4563,
+   "brier": 0.4976,
+   "logloss": 1.7187
+  },
+  {
+   "national": "truth",
+   "method": "gbm",
+   "election": "2024",
+   "seats": 631,
+   "correct": 74.6434,
+   "seat_error": 133.0,
+   "largest_error": 129.0,
+   "covered": 1,
+   "of": 8,
+   "share_mae": 4.4125,
+   "brier": 0.5071,
+   "logloss": 1.7516
+  }
+ ],
+ "seats": {
+  "1987": {
+   "actual": {
+    "Con": 376,
+    "Lab": 229,
+    "LD": 22,
+    "Ref": 0,
+    "Grn": 0,
+    "SNP": 3,
+    "PC": 3,
+    "Oth": 0,
+    "Spk": 0
+   },
+   "median": {
+    "Con": 360.0,
+    "Lab": 246.0,
+    "LD": 22.0,
+    "Ref": 0.0,
+    "Grn": 0.0,
+    "SNP": 3.0,
+    "PC": 2.0,
+    "Oth": 0.0,
+    "Spk": 0.0
+   },
+   "lo": {
+    "Con": 306.0,
+    "Lab": 206.0,
+    "LD": 11.0,
+    "Ref": 0.0,
+    "Grn": 0.0,
+    "SNP": 1.0,
+    "PC": 1.0,
+    "Oth": 0.0,
+    "Spk": 0.0
+   },
+   "hi": {
+    "Con": 404.0,
+    "Lab": 294.0,
+    "LD": 36.0,
+    "Ref": 0.0,
+    "Grn": 0.0,
+    "SNP": 6.0,
+    "PC": 3.0,
+    "Oth": 0.0,
+    "Spk": 0.0
+   },
+   "polls": {
+    "Con": 42.3,
+    "Lab": 33.4,
+    "LD": 22.1,
+    "Ref": 0.1,
+    "Grn": 0.1,
+    "SNP": 1.1,
+    "PC": 0.4,
+    "Oth": 0.5
+   },
+   "kappa": {
+    "a": 0.057986434774731394,
+    "b": 0.06342045955148691,
+    "c": 0.7073976500876911
+   },
+   "uns": {
+    "Con": 359.0,
+    "Lab": 251.0,
+    "LD": 18.0,
+    "Ref": 0.0,
+    "Grn": 0.0,
+    "SNP": 2.0,
+    "PC": 2.0,
+    "Oth": 0.0,
+    "Spk": 0.0
+   },
+   "early": {
+    "180": {
+     "actual": {
+      "Con": 376,
+      "Lab": 229,
+      "LD": 22,
+      "Ref": 0,
+      "Grn": 0,
+      "SNP": 3,
+      "PC": 3,
+      "Oth": 0,
+      "Spk": 0
+     },
+     "median": {
+      "Con": 334.0,
+      "Lab": 270.0,
+      "LD": 22.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 3.0,
+      "PC": 2.0,
+      "Oth": 0.0,
+      "Spk": 0.0
+     },
+     "lo": {
+      "Con": 261.95,
+      "Lab": 211.95,
+      "LD": 10.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 1.0,
+      "PC": 1.0,
+      "Oth": 0.0,
+      "Spk": 0.0
+     },
+     "hi": {
+      "Con": 396.04999999999995,
+      "Lab": 332.04999999999995,
+      "LD": 44.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 7.0,
+      "PC": 4.0,
+      "Oth": 0.0,
+      "Spk": 0.0
+     }
+    },
+    "365": {
+     "actual": {
+      "Con": 376,
+      "Lab": 229,
+      "LD": 22,
+      "Ref": 0,
+      "Grn": 0,
+      "SNP": 3,
+      "PC": 3,
+      "Oth": 0,
+      "Spk": 0
+     },
+     "median": {
+      "Con": 293.0,
+      "Lab": 280.0,
+      "LD": 48.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 4.0,
+      "PC": 2.0,
+      "Oth": 0.0,
+      "Spk": 0.0
+     },
+     "lo": {
+      "Con": 163.0,
+      "Lab": 211.0,
+      "LD": 20.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 1.0,
+      "PC": 1.0,
+      "Oth": 0.0,
+      "Spk": 0.0
+     },
+     "hi": {
+      "Con": 371.04999999999995,
+      "Lab": 347.0,
+      "LD": 144.04999999999995,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 8.0,
+      "PC": 4.0,
+      "Oth": 1.0,
+      "Spk": 0.0
+     }
+    },
+    "730": {
+     "actual": {
+      "Con": 376,
+      "Lab": 229,
+      "LD": 22,
+      "Ref": 0,
+      "Grn": 0,
+      "SNP": 3,
+      "PC": 3,
+      "Oth": 0,
+      "Spk": 0
+     },
+     "median": {
+      "Con": 316.0,
+      "Lab": 257.0,
+      "LD": 47.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 4.0,
+      "PC": 2.0,
+      "Oth": 0.0,
+      "Spk": 0.0
+     },
+     "lo": {
+      "Con": 162.0,
+      "Lab": 162.0,
+      "LD": 16.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 1.0,
+      "PC": 0.0,
+      "Oth": 0.0,
+      "Spk": 0.0
+     },
+     "hi": {
+      "Con": 411.04999999999995,
+      "Lab": 335.0,
+      "LD": 176.04999999999995,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 8.0,
+      "PC": 4.0,
+      "Oth": 2.0,
+      "Spk": 0.0
+     }
+    }
+   }
+  },
+  "1992": {
+   "actual": {
+    "Con": 334,
+    "Lab": 271,
+    "LD": 20,
+    "Ref": 0,
+    "Grn": 0,
+    "SNP": 3,
+    "PC": 4,
+    "Oth": 0,
+    "Spk": 0
+   },
+   "median": {
+    "Con": 289.0,
+    "Lab": 316.0,
+    "LD": 20.0,
+    "Ref": 0.0,
+    "Grn": 0.0,
+    "SNP": 3.0,
+    "PC": 3.0,
+    "Oth": 0.0,
+    "Spk": 0.0
+   },
+   "lo": {
+    "Con": 236.0,
+    "Lab": 263.0,
+    "LD": 11.0,
+    "Ref": 0.0,
+    "Grn": 0.0,
+    "SNP": 1.0,
+    "PC": 1.0,
+    "Oth": 0.0,
+    "Spk": 0.0
+   },
+   "hi": {
+    "Con": 342.0,
+    "Lab": 363.0,
+    "LD": 39.0,
+    "Ref": 0.0,
+    "Grn": 0.0,
+    "SNP": 6.0,
+    "PC": 3.0,
+    "Oth": 0.0,
+    "Spk": 0.0
+   },
+   "polls": {
+    "Con": 38.1,
+    "Lab": 40.0,
+    "LD": 19.1,
+    "Ref": 0.2,
+    "Grn": 0.2,
+    "SNP": 1.3,
+    "PC": 0.4,
+    "Oth": 0.7
+   },
+   "kappa": {
+    "a": 0.056398616060273424,
+    "b": 0.060975695625985205,
+    "c": 0.7449423580282087
+   },
+   "uns": {
+    "Con": 299.0,
+    "Lab": 310.0,
+    "LD": 17.0,
+    "Ref": 0.0,
+    "Grn": 0.0,
+    "SNP": 3.0,
+    "PC": 3.0,
+    "Oth": 0.0,
+    "Spk": 0.0
+   },
+   "early": {
+    "180": {
+     "actual": {
+      "Con": 334,
+      "Lab": 271,
+      "LD": 20,
+      "Ref": 0,
+      "Grn": 0,
+      "SNP": 3,
+      "PC": 4,
+      "Oth": 0,
+      "Spk": 0
+     },
+     "median": {
+      "Con": 318.0,
+      "Lab": 292.0,
+      "LD": 15.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 3.0,
+      "PC": 3.0,
+      "Oth": 0.0,
+      "Spk": 0.0
+     },
+     "lo": {
+      "Con": 252.0,
+      "Lab": 229.0,
+      "LD": 5.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 0.9500000000000028,
+      "PC": 1.0,
+      "Oth": 0.0,
+      "Spk": 0.0
+     },
+     "hi": {
+      "Con": 383.0,
+      "Lab": 353.0,
+      "LD": 30.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 6.0,
+      "PC": 3.0,
+      "Oth": 0.0,
+      "Spk": 0.0
+     }
+    },
+    "365": {
+     "actual": {
+      "Con": 334,
+      "Lab": 271,
+      "LD": 20,
+      "Ref": 0,
+      "Grn": 0,
+      "SNP": 3,
+      "PC": 4,
+      "Oth": 0,
+      "Spk": 0
+     },
+     "median": {
+      "Con": 343.0,
+      "Lab": 268.0,
+      "LD": 16.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 3.0,
+      "PC": 3.0,
+      "Oth": 0.0,
+      "Spk": 0.0
+     },
+     "lo": {
+      "Con": 267.0,
+      "Lab": 202.95,
+      "LD": 4.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 0.0,
+      "PC": 1.0,
+      "Oth": 0.0,
+      "Spk": 0.0
+     },
+     "hi": {
+      "Con": 409.04999999999995,
+      "Lab": 338.0,
+      "LD": 34.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 6.0,
+      "PC": 3.0,
+      "Oth": 0.0,
+      "Spk": 0.0
+     }
+    },
+    "730": {
+     "actual": {
+      "Con": 334,
+      "Lab": 271,
+      "LD": 20,
+      "Ref": 0,
+      "Grn": 0,
+      "SNP": 3,
+      "PC": 4,
+      "Oth": 0,
+      "Spk": 0
+     },
+     "median": {
+      "Con": 273.0,
+      "Lab": 341.5,
+      "LD": 12.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 4.0,
+      "PC": 3.0,
+      "Oth": 0.0,
+      "Spk": 0.0
+     },
+     "lo": {
+      "Con": 180.95,
+      "Lab": 252.0,
+      "LD": 1.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 1.0,
+      "PC": 0.0,
+      "Oth": 0.0,
+      "Spk": 0.0
+     },
+     "hi": {
+      "Con": 362.0,
+      "Lab": 427.0,
+      "LD": 32.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 6.0,
+      "PC": 3.0,
+      "Oth": 0.0,
+      "Spk": 0.0
+     }
+    }
+   }
+  },
+  "2001": {
+   "actual": {
+    "Con": 166,
+    "Lab": 412,
+    "LD": 52,
+    "Ref": 0,
+    "Grn": 0,
+    "SNP": 5,
+    "PC": 4,
+    "Oth": 2,
+    "Spk": 0
+   },
+   "median": {
+    "Con": 151.0,
+    "Lab": 429.0,
+    "LD": 48.0,
+    "Ref": 0.0,
+    "Grn": 0.0,
+    "SNP": 7.0,
+    "PC": 4.0,
+    "Oth": 2.0,
+    "Spk": 0.0
+   },
+   "lo": {
+    "Con": 98.0,
+    "Lab": 389.0,
+    "LD": 29.950000000000003,
+    "Ref": 0.0,
+    "Grn": 0.0,
+    "SNP": 5.0,
+    "PC": 2.0,
+    "Oth": 1.0,
+    "Spk": 0.0
+   },
+   "hi": {
+    "Con": 197.0,
+    "Lab": 473.0,
+    "LD": 69.04999999999995,
+    "Ref": 0.0,
+    "Grn": 0.0,
+    "SNP": 9.0,
+    "PC": 5.0,
+    "Oth": 2.0,
+    "Spk": 0.0
+   },
+   "polls": {
+    "Con": 30.7,
+    "Lab": 46.6,
+    "LD": 16.3,
+    "Ref": 0.1,
+    "Grn": 0.1,
+    "SNP": 2.0,
+    "PC": 0.5,
+    "Oth": 3.7
+   },
+   "kappa": {
+    "a": 0.05846684650580717,
+    "b": 0.052325999181951174,
+    "c": 0.7945858846319263
+   },
+   "uns": {
+    "Con": 154.0,
+    "Lab": 432.0,
+    "LD": 42.0,
+    "Ref": 0.0,
+    "Grn": 0.0,
+    "SNP": 7.0,
+    "PC": 4.0,
+    "Oth": 2.0,
+    "Spk": 0.0
+   },
+   "early": {
+    "180": {
+     "actual": {
+      "Con": 166,
+      "Lab": 412,
+      "LD": 52,
+      "Ref": 0,
+      "Grn": 0,
+      "SNP": 5,
+      "PC": 4,
+      "Oth": 2,
+      "Spk": 0
+     },
+     "median": {
+      "Con": 185.0,
+      "Lab": 398.0,
+      "LD": 46.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 7.0,
+      "PC": 4.0,
+      "Oth": 2.0,
+      "Spk": 0.0
+     },
+     "lo": {
+      "Con": 126.0,
+      "Lab": 327.0,
+      "LD": 23.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 4.0,
+      "PC": 2.0,
+      "Oth": 1.0,
+      "Spk": 0.0
+     },
+     "hi": {
+      "Con": 260.04999999999995,
+      "Lab": 446.0,
+      "LD": 70.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 9.0,
+      "PC": 5.0,
+      "Oth": 2.0,
+      "Spk": 0.0
+     }
+    },
+    "365": {
+     "actual": {
+      "Con": 166,
+      "Lab": 412,
+      "LD": 52,
+      "Ref": 0,
+      "Grn": 0,
+      "SNP": 5,
+      "PC": 4,
+      "Oth": 2,
+      "Spk": 0
+     },
+     "median": {
+      "Con": 163.0,
+      "Lab": 419.0,
+      "LD": 46.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 7.0,
+      "PC": 4.0,
+      "Oth": 2.0,
+      "Spk": 0.0
+     },
+     "lo": {
+      "Con": 96.0,
+      "Lab": 356.0,
+      "LD": 20.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 4.0,
+      "PC": 1.0,
+      "Oth": 1.0,
+      "Spk": 0.0
+     },
+     "hi": {
+      "Con": 234.0,
+      "Lab": 475.0,
+      "LD": 72.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 10.0,
+      "PC": 5.0,
+      "Oth": 2.0,
+      "Spk": 0.0
+     }
+    },
+    "730": {
+     "actual": {
+      "Con": 166,
+      "Lab": 412,
+      "LD": 52,
+      "Ref": 0,
+      "Grn": 0,
+      "SNP": 5,
+      "PC": 4,
+      "Oth": 2,
+      "Spk": 0
+     },
+     "median": {
+      "Con": 139.0,
+      "Lab": 440.5,
+      "LD": 50.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 7.0,
+      "PC": 4.0,
+      "Oth": 2.0,
+      "Spk": 0.0
+     },
+     "lo": {
+      "Con": 55.95,
+      "Lab": 372.0,
+      "LD": 18.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 4.950000000000003,
+      "PC": 0.0,
+      "Oth": 1.0,
+      "Spk": 0.0
+     },
+     "hi": {
+      "Con": 211.0,
+      "Lab": 508.0,
+      "LD": 84.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 10.0,
+      "PC": 5.0,
+      "Oth": 2.0,
+      "Spk": 0.0
+     }
+    }
+   }
+  },
+  "2005": {
+   "actual": {
+    "Con": 196,
+    "Lab": 315,
+    "LD": 51,
+    "Ref": 0,
+    "Grn": 0,
+    "SNP": 0,
+    "PC": 3,
+    "Oth": 3,
+    "Spk": 0
+   },
+   "median": {
+    "Con": 173.0,
+    "Lab": 339.0,
+    "LD": 52.0,
+    "Ref": 0.0,
+    "Grn": 0.0,
+    "SNP": 0.0,
+    "PC": 4.0,
+    "Oth": 1.0,
+    "Spk": 0.0
+   },
+   "lo": {
+    "Con": 132.0,
+    "Lab": 279.0,
+    "LD": 38.0,
+    "Ref": 0.0,
+    "Grn": 0.0,
+    "SNP": 0.0,
+    "PC": 2.0,
+    "Oth": 1.0,
+    "Spk": 0.0
+   },
+   "hi": {
+    "Con": 236.0,
+    "Lab": 369.0,
+    "LD": 70.0,
+    "Ref": 0.0,
+    "Grn": 0.0,
+    "SNP": 0.0,
+    "PC": 5.0,
+    "Oth": 2.0,
+    "Spk": 0.0
+   },
+   "polls": {
+    "Con": 32.3,
+    "Lab": 38.4,
+    "LD": 22.0,
+    "Ref": 0.1,
+    "Grn": 0.1,
+    "SNP": 1.8,
+    "PC": 0.8,
+    "Oth": 4.4
+   },
+   "kappa": {
+    "a": 0.06017619157137827,
+    "b": 0.0499391934019754,
+    "c": 0.8051005256839024
+   },
+   "uns": {
+    "Con": 169.0,
+    "Lab": 345.0,
+    "LD": 48.0,
+    "Ref": 0.0,
+    "Grn": 0.0,
+    "SNP": 0.0,
+    "PC": 5.0,
+    "Oth": 1.0,
+    "Spk": 0.0
+   },
+   "early": {
+    "180": {
+     "actual": {
+      "Con": 196,
+      "Lab": 315,
+      "LD": 51,
+      "Ref": 0,
+      "Grn": 0,
+      "SNP": 0,
+      "PC": 3,
+      "Oth": 3,
+      "Spk": 0
+     },
+     "median": {
+      "Con": 171.0,
+      "Lab": 340.0,
+      "LD": 52.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 0.0,
+      "PC": 4.0,
+      "Oth": 2.0,
+      "Spk": 0.0
+     },
+     "lo": {
+      "Con": 123.0,
+      "Lab": 263.0,
+      "LD": 37.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 0.0,
+      "PC": 1.0,
+      "Oth": 1.0,
+      "Spk": 0.0
+     },
+     "hi": {
+      "Con": 252.0,
+      "Lab": 376.0,
+      "LD": 74.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 0.0,
+      "PC": 6.0,
+      "Oth": 3.0,
+      "Spk": 0.0
+     }
+    },
+    "365": {
+     "actual": {
+      "Con": 196,
+      "Lab": 315,
+      "LD": 51,
+      "Ref": 0,
+      "Grn": 0,
+      "SNP": 0,
+      "PC": 3,
+      "Oth": 3,
+      "Spk": 0
+     },
+     "median": {
+      "Con": 188.0,
+      "Lab": 327.0,
+      "LD": 47.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 0.0,
+      "PC": 4.0,
+      "Oth": 1.0,
+      "Spk": 0.0
+     },
+     "lo": {
+      "Con": 136.0,
+      "Lab": 238.0,
+      "LD": 27.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 0.0,
+      "PC": 1.0,
+      "Oth": 1.0,
+      "Spk": 0.0
+     },
+     "hi": {
+      "Con": 283.0,
+      "Lab": 369.0,
+      "LD": 67.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 0.0,
+      "PC": 5.0,
+      "Oth": 2.0,
+      "Spk": 0.0
+     }
+    },
+    "730": {
+     "actual": {
+      "Con": 196,
+      "Lab": 315,
+      "LD": 51,
+      "Ref": 0,
+      "Grn": 0,
+      "SNP": 0,
+      "PC": 3,
+      "Oth": 3,
+      "Spk": 0
+     },
+     "median": {
+      "Con": 166.0,
+      "Lab": 352.0,
+      "LD": 48.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 0.0,
+      "PC": 4.0,
+      "Oth": 1.0,
+      "Spk": 0.0
+     },
+     "lo": {
+      "Con": 95.95,
+      "Lab": 268.95,
+      "LD": 25.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 0.0,
+      "PC": 1.0,
+      "Oth": 0.0,
+      "Spk": 0.0
+     },
+     "hi": {
+      "Con": 251.0,
+      "Lab": 405.04999999999995,
+      "LD": 73.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 0.0,
+      "PC": 5.0,
+      "Oth": 2.0,
+      "Spk": 0.0
+     }
+    }
+   }
+  },
+  "2010": {
+   "actual": {
+    "Con": 306,
+    "Lab": 258,
+    "LD": 57,
+    "Ref": 0,
+    "Grn": 1,
+    "SNP": 6,
+    "PC": 3,
+    "Oth": 0,
+    "Spk": 1
+   },
+   "median": {
+    "Con": 281.0,
+    "Lab": 228.0,
+    "LD": 105.0,
+    "Ref": 0.0,
+    "Grn": 0.0,
+    "SNP": 6.0,
+    "PC": 3.0,
+    "Oth": 6.0,
+    "Spk": 0.0
+   },
+   "lo": {
+    "Con": 204.0,
+    "Lab": 146.0,
+    "LD": 71.0,
+    "Ref": 0.0,
+    "Grn": 0.0,
+    "SNP": 3.0,
+    "PC": 2.0,
+    "Oth": 4.0,
+    "Spk": 0.0
+   },
+   "hi": {
+    "Con": 350.0,
+    "Lab": 304.0,
+    "LD": 162.0,
+    "Ref": 1.0,
+    "Grn": 0.0,
+    "SNP": 10.0,
+    "PC": 5.0,
+    "Oth": 12.0,
+    "Spk": 0.0
+   },
+   "polls": {
+    "Con": 35.0,
+    "Lab": 27.6,
+    "LD": 27.8,
+    "Ref": 0.1,
+    "Grn": 0.1,
+    "SNP": 1.6,
+    "PC": 0.7,
+    "Oth": 7.2
+   },
+   "kappa": {
+    "a": 0.058520197437882684,
+    "b": 0.04859680764712936,
+    "c": 0.8052135227372877
+   },
+   "uns": {
+    "Con": 275.0,
+    "Lab": 254.0,
+    "LD": 85.0,
+    "Ref": 0.0,
+    "Grn": 0.0,
+    "SNP": 7.0,
+    "PC": 4.0,
+    "Oth": 6.0,
+    "Spk": 0.0
+   },
+   "early": {
+    "180": {
+     "actual": {
+      "Con": 306,
+      "Lab": 258,
+      "LD": 57,
+      "Ref": 0,
+      "Grn": 1,
+      "SNP": 6,
+      "PC": 3,
+      "Oth": 0,
+      "Spk": 1
+     },
+     "median": {
+      "Con": 320.0,
+      "Lab": 243.0,
+      "LD": 54.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 5.0,
+      "PC": 3.0,
+      "Oth": 7.0,
+      "Spk": 0.0
+     },
+     "lo": {
+      "Con": 233.0,
+      "Lab": 149.0,
+      "LD": 22.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 2.0,
+      "PC": 2.0,
+      "Oth": 4.0,
+      "Spk": 0.0
+     },
+     "hi": {
+      "Con": 410.04999999999995,
+      "Lab": 324.0,
+      "LD": 88.04999999999995,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 9.0,
+      "PC": 5.0,
+      "Oth": 15.0,
+      "Spk": 0.0
+     }
+    },
+    "365": {
+     "actual": {
+      "Con": 306,
+      "Lab": 258,
+      "LD": 57,
+      "Ref": 0,
+      "Grn": 1,
+      "SNP": 6,
+      "PC": 3,
+      "Oth": 0,
+      "Spk": 1
+     },
+     "median": {
+      "Con": 304.0,
+      "Lab": 260.0,
+      "LD": 55.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 5.0,
+      "PC": 3.0,
+      "Oth": 6.0,
+      "Spk": 0.0
+     },
+     "lo": {
+      "Con": 216.0,
+      "Lab": 159.0,
+      "LD": 21.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 2.0,
+      "PC": 1.0,
+      "Oth": 3.0,
+      "Spk": 0.0
+     },
+     "hi": {
+      "Con": 403.0,
+      "Lab": 342.0,
+      "LD": 92.0,
+      "Ref": 1.0,
+      "Grn": 0.0,
+      "SNP": 9.0,
+      "PC": 5.0,
+      "Oth": 12.0,
+      "Spk": 0.0
+     }
+    },
+    "730": {
+     "actual": {
+      "Con": 306,
+      "Lab": 258,
+      "LD": 57,
+      "Ref": 0,
+      "Grn": 1,
+      "SNP": 6,
+      "PC": 3,
+      "Oth": 0,
+      "Spk": 1
+     },
+     "median": {
+      "Con": 261.0,
+      "Lab": 298.0,
+      "LD": 58.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 5.0,
+      "PC": 3.0,
+      "Oth": 5.0,
+      "Spk": 0.0
+     },
+     "lo": {
+      "Con": 177.0,
+      "Lab": 183.95,
+      "LD": 19.950000000000003,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 2.0,
+      "PC": 1.0,
+      "Oth": 3.0,
+      "Spk": 0.0
+     },
+     "hi": {
+      "Con": 374.0,
+      "Lab": 375.0,
+      "LD": 100.0,
+      "Ref": 1.0,
+      "Grn": 0.0,
+      "SNP": 9.0,
+      "PC": 5.0,
+      "Oth": 11.0,
+      "Spk": 0.0
+     }
+    }
+   }
+  },
+  "2015": {
+   "actual": {
+    "Con": 330,
+    "Lab": 232,
+    "LD": 8,
+    "Ref": 1,
+    "Grn": 1,
+    "SNP": 56,
+    "PC": 3,
+    "Oth": 0,
+    "Spk": 1
+   },
+   "median": {
+    "Con": 272.0,
+    "Lab": 289.0,
+    "LD": 10.0,
+    "Ref": 0.0,
+    "Grn": 1.0,
+    "SNP": 55.0,
+    "PC": 3.0,
+    "Oth": 1.0,
+    "Spk": 1.0
+   },
+   "lo": {
+    "Con": 222.0,
+    "Lab": 235.0,
+    "LD": 1.0,
+    "Ref": 0.0,
+    "Grn": 0.0,
+    "SNP": 45.0,
+    "PC": 2.0,
+    "Oth": 0.0,
+    "Spk": 1.0
+   },
+   "hi": {
+    "Con": 323.0,
+    "Lab": 336.0,
+    "LD": 28.0,
+    "Ref": 2.0,
+    "Grn": 2.0,
+    "SNP": 59.0,
+    "PC": 5.0,
+    "Oth": 3.0,
+    "Spk": 1.0
+   },
+   "polls": {
+    "Con": 33.0,
+    "Lab": 32.3,
+    "LD": 8.5,
+    "Ref": 12.8,
+    "Grn": 5.0,
+    "SNP": 4.1,
+    "PC": 0.6,
+    "Oth": 3.6
+   },
+   "kappa": {
+    "a": 0.05835358770808573,
+    "b": 0.04762509824575746,
+    "c": 0.8133180762821344
+   },
+   "uns": {
+    "Con": 272.0,
+    "Lab": 285.0,
+    "LD": 15.0,
+    "Ref": 0.0,
+    "Grn": 1.0,
+    "SNP": 54.0,
+    "PC": 3.0,
+    "Oth": 2.0,
+    "Spk": 1.0
+   },
+   "early": {
+    "180": {
+     "actual": {
+      "Con": 330,
+      "Lab": 232,
+      "LD": 8,
+      "Ref": 1,
+      "Grn": 1,
+      "SNP": 56,
+      "PC": 3,
+      "Oth": 0,
+      "Spk": 1
+     },
+     "median": {
+      "Con": 276.0,
+      "Lab": 315.0,
+      "LD": 27.0,
+      "Ref": 0.0,
+      "Grn": 1.0,
+      "SNP": 6.0,
+      "PC": 3.0,
+      "Oth": 1.0,
+      "Spk": 1.0
+     },
+     "lo": {
+      "Con": 213.95,
+      "Lab": 249.0,
+      "LD": 8.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 4.0,
+      "PC": 1.0,
+      "Oth": 0.0,
+      "Spk": 1.0
+     },
+     "hi": {
+      "Con": 342.0,
+      "Lab": 369.04999999999995,
+      "LD": 53.0,
+      "Ref": 4.0,
+      "Grn": 2.0,
+      "SNP": 10.0,
+      "PC": 5.0,
+      "Oth": 3.0,
+      "Spk": 1.0
+     }
+    },
+    "365": {
+     "actual": {
+      "Con": 330,
+      "Lab": 232,
+      "LD": 8,
+      "Ref": 1,
+      "Grn": 1,
+      "SNP": 56,
+      "PC": 3,
+      "Oth": 0,
+      "Spk": 1
+     },
+     "median": {
+      "Con": 272.0,
+      "Lab": 312.0,
+      "LD": 36.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 6.0,
+      "PC": 3.0,
+      "Oth": 1.0,
+      "Spk": 1.0
+     },
+     "lo": {
+      "Con": 204.95,
+      "Lab": 241.95,
+      "LD": 12.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 3.0,
+      "PC": 1.0,
+      "Oth": 0.0,
+      "Spk": 1.0
+     },
+     "hi": {
+      "Con": 343.0,
+      "Lab": 372.0,
+      "LD": 64.0,
+      "Ref": 1.0,
+      "Grn": 1.0,
+      "SNP": 10.0,
+      "PC": 4.0,
+      "Oth": 3.0,
+      "Spk": 1.0
+     }
+    },
+    "730": {
+     "actual": {
+      "Con": 330,
+      "Lab": 232,
+      "LD": 8,
+      "Ref": 1,
+      "Grn": 1,
+      "SNP": 56,
+      "PC": 3,
+      "Oth": 0,
+      "Spk": 1
+     },
+     "median": {
+      "Con": 260.0,
+      "Lab": 317.0,
+      "LD": 46.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 6.0,
+      "PC": 3.0,
+      "Oth": 1.0,
+      "Spk": 1.0
+     },
+     "lo": {
+      "Con": 184.95,
+      "Lab": 233.95,
+      "LD": 16.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 3.0,
+      "PC": 1.0,
+      "Oth": 0.0,
+      "Spk": 1.0
+     },
+     "hi": {
+      "Con": 340.0,
+      "Lab": 380.0,
+      "LD": 81.0,
+      "Ref": 1.0,
+      "Grn": 1.0,
+      "SNP": 10.0,
+      "PC": 5.0,
+      "Oth": 3.0,
+      "Spk": 1.0
+     }
+    }
+   }
+  },
+  "2017": {
+   "actual": {
+    "Con": 317,
+    "Lab": 262,
+    "LD": 12,
+    "Ref": 0,
+    "Grn": 1,
+    "SNP": 35,
+    "PC": 4,
+    "Oth": 0,
+    "Spk": 1
+   },
+   "median": {
+    "Con": 332.0,
+    "Lab": 245.0,
+    "LD": 8.0,
+    "Ref": 1.0,
+    "Grn": 1.0,
+    "SNP": 40.0,
+    "PC": 1.0,
+    "Oth": 0.0,
+    "Spk": 1.0
+   },
+   "lo": {
+    "Con": 288.0,
+    "Lab": 205.0,
+    "LD": 2.0,
+    "Ref": 0.0,
+    "Grn": 0.0,
+    "SNP": 29.950000000000003,
+    "PC": 0.0,
+    "Oth": 0.0,
+    "Spk": 1.0
+   },
+   "hi": {
+    "Con": 373.04999999999995,
+    "Lab": 289.0,
+    "LD": 19.0,
+    "Ref": 4.0,
+    "Grn": 4.0,
+    "SNP": 49.0,
+    "PC": 3.0,
+    "Oth": 2.0,
+    "Spk": 1.0
+   },
+   "polls": {
+    "Con": 44.0,
+    "Lab": 36.4,
+    "LD": 7.9,
+    "Ref": 4.5,
+    "Grn": 2.2,
+    "SNP": 3.9,
+    "PC": 0.4,
+    "Oth": 0.8
+   },
+   "kappa": {
+    "a": 0.05816528954099133,
+    "b": 0.0521577481114101,
+    "c": 0.7863724703486553
+   },
+   "uns": {
+    "Con": 337.0,
+    "Lab": 237.0,
+    "LD": 6.0,
+    "Ref": 2.0,
+    "Grn": 1.0,
+    "SNP": 44.0,
+    "PC": 3.0,
+    "Oth": 0.0,
+    "Spk": 1.0
+   },
+   "early": {
+    "180": {
+     "actual": {
+      "Con": 317,
+      "Lab": 262,
+      "LD": 12,
+      "Ref": 0,
+      "Grn": 1,
+      "SNP": 35,
+      "PC": 4,
+      "Oth": 0,
+      "Spk": 1
+     },
+     "median": {
+      "Con": 336.0,
+      "Lab": 204.0,
+      "LD": 11.0,
+      "Ref": 18.0,
+      "Grn": 2.0,
+      "SNP": 53.0,
+      "PC": 3.0,
+      "Oth": 0.0,
+      "Spk": 1.0
+     },
+     "lo": {
+      "Con": 280.0,
+      "Lab": 142.0,
+      "LD": 3.0,
+      "Ref": 1.0,
+      "Grn": 0.0,
+      "SNP": 44.0,
+      "PC": 1.0,
+      "Oth": 0.0,
+      "Spk": 1.0
+     },
+     "hi": {
+      "Con": 384.0,
+      "Lab": 256.0,
+      "LD": 25.0,
+      "Ref": 73.04999999999995,
+      "Grn": 5.0,
+      "SNP": 58.0,
+      "PC": 5.0,
+      "Oth": 2.0,
+      "Spk": 1.0
+     }
+    },
+    "365": {
+     "actual": {
+      "Con": 317,
+      "Lab": 262,
+      "LD": 12,
+      "Ref": 0,
+      "Grn": 1,
+      "SNP": 35,
+      "PC": 4,
+      "Oth": 0,
+      "Spk": 1
+     },
+     "median": {
+      "Con": 293.0,
+      "Lab": 227.5,
+      "LD": 9.0,
+      "Ref": 40.0,
+      "Grn": 3.0,
+      "SNP": 52.0,
+      "PC": 3.0,
+      "Oth": 0.0,
+      "Spk": 1.0
+     },
+     "lo": {
+      "Con": 200.95,
+      "Lab": 154.95,
+      "LD": 1.0,
+      "Ref": 4.0,
+      "Grn": 0.0,
+      "SNP": 41.0,
+      "PC": 1.0,
+      "Oth": 0.0,
+      "Spk": 1.0
+     },
+     "hi": {
+      "Con": 349.04999999999995,
+      "Lab": 289.0,
+      "LD": 25.0,
+      "Ref": 146.0,
+      "Grn": 5.0,
+      "SNP": 57.0,
+      "PC": 5.0,
+      "Oth": 2.0,
+      "Spk": 1.0
+     }
+    }
+   }
+  },
+  "2019": {
+   "actual": {
+    "Con": 365,
+    "Lab": 202,
+    "LD": 11,
+    "Ref": 0,
+    "Grn": 1,
+    "SNP": 48,
+    "PC": 4,
+    "Oth": 0,
+    "Spk": 1
+   },
+   "median": {
+    "Con": 345.0,
+    "Lab": 218.0,
+    "LD": 18.0,
+    "Ref": 0.0,
+    "Grn": 2.0,
+    "SNP": 43.0,
+    "PC": 3.0,
+    "Oth": 0.0,
+    "Spk": 1.0
+   },
+   "lo": {
+    "Con": 289.0,
+    "Lab": 168.0,
+    "LD": 8.0,
+    "Ref": 0.0,
+    "Grn": 1.0,
+    "SNP": 35.0,
+    "PC": 1.0,
+    "Oth": 0.0,
+    "Spk": 1.0
+   },
+   "hi": {
+    "Con": 400.04999999999995,
+    "Lab": 270.0,
+    "LD": 30.0,
+    "Ref": 4.0,
+    "Grn": 2.0,
+    "SNP": 51.0,
+    "PC": 5.0,
+    "Oth": 1.0,
+    "Spk": 1.0
+   },
+   "polls": {
+    "Con": 43.1,
+    "Lab": 32.8,
+    "LD": 12.7,
+    "Ref": 3.4,
+    "Grn": 3.0,
+    "SNP": 3.6,
+    "PC": 0.5,
+    "Oth": 0.9
+   },
+   "kappa": {
+    "a": 0.06207345424395389,
+    "b": 0.05400119592664563,
+    "c": 0.7804030491577211
+   },
+   "uns": {
+    "Con": 342.0,
+    "Lab": 220.0,
+    "LD": 18.0,
+    "Ref": 0.0,
+    "Grn": 2.0,
+    "SNP": 45.0,
+    "PC": 3.0,
+    "Oth": 1.0,
+    "Spk": 1.0
+   },
+   "early": {
+    "180": {
+     "actual": {
+      "Con": 365,
+      "Lab": 202,
+      "LD": 11,
+      "Ref": 0,
+      "Grn": 1,
+      "SNP": 48,
+      "PC": 4,
+      "Oth": 0,
+      "Spk": 1
+     },
+     "median": {
+      "Con": 218.0,
+      "Lab": 190.0,
+      "LD": 26.0,
+      "Ref": 146.0,
+      "Grn": 2.0,
+      "SNP": 51.0,
+      "PC": 3.0,
+      "Oth": 1.0,
+      "Spk": 1.0
+     },
+     "lo": {
+      "Con": 146.0,
+      "Lab": 103.0,
+      "LD": 11.0,
+      "Ref": 52.0,
+      "Grn": 1.0,
+      "SNP": 35.0,
+      "PC": 1.0,
+      "Oth": 0.0,
+      "Spk": 1.0
+     },
+     "hi": {
+      "Con": 276.0,
+      "Lab": 297.04999999999995,
+      "LD": 42.0,
+      "Ref": 214.0,
+      "Grn": 3.0,
+      "SNP": 56.0,
+      "PC": 5.0,
+      "Oth": 2.0,
+      "Spk": 1.0
+     }
+    },
+    "365": {
+     "actual": {
+      "Con": 365,
+      "Lab": 202,
+      "LD": 11,
+      "Ref": 0,
+      "Grn": 1,
+      "SNP": 48,
+      "PC": 4,
+      "Oth": 0,
+      "Spk": 1
+     },
+     "median": {
+      "Con": 300.0,
+      "Lab": 276.0,
+      "LD": 17.0,
+      "Ref": 0.0,
+      "Grn": 2.0,
+      "SNP": 33.0,
+      "PC": 3.0,
+      "Oth": 0.0,
+      "Spk": 1.0
+     },
+     "lo": {
+      "Con": 227.0,
+      "Lab": 206.0,
+      "LD": 4.0,
+      "Ref": 0.0,
+      "Grn": 1.0,
+      "SNP": 11.0,
+      "PC": 0.0,
+      "Oth": 0.0,
+      "Spk": 1.0
+     },
+     "hi": {
+      "Con": 369.0,
+      "Lab": 349.0,
+      "LD": 27.0,
+      "Ref": 6.0,
+      "Grn": 2.0,
+      "SNP": 50.0,
+      "PC": 4.0,
+      "Oth": 2.0,
+      "Spk": 1.0
+     }
+    },
+    "730": {
+     "actual": {
+      "Con": 365,
+      "Lab": 202,
+      "LD": 11,
+      "Ref": 0,
+      "Grn": 1,
+      "SNP": 48,
+      "PC": 4,
+      "Oth": 0,
+      "Spk": 1
+     },
+     "median": {
+      "Con": 299.0,
+      "Lab": 280.0,
+      "LD": 14.0,
+      "Ref": 0.0,
+      "Grn": 2.0,
+      "SNP": 33.0,
+      "PC": 3.0,
+      "Oth": 0.0,
+      "Spk": 1.0
+     },
+     "lo": {
+      "Con": 205.95,
+      "Lab": 202.0,
+      "LD": 1.0,
+      "Ref": 0.0,
+      "Grn": 0.0,
+      "SNP": 16.0,
+      "PC": 0.0,
+      "Oth": 0.0,
+      "Spk": 1.0
+     },
+     "hi": {
+      "Con": 379.0,
+      "Lab": 370.0,
+      "LD": 26.0,
+      "Ref": 2.0,
+      "Grn": 2.0,
+      "SNP": 46.0,
+      "PC": 4.0,
+      "Oth": 2.0,
+      "Spk": 1.0
+     }
+    }
+   }
+  },
+  "2024": {
+   "actual": {
+    "Con": 121,
+    "Lab": 411,
+    "LD": 72,
+    "Ref": 5,
+    "Grn": 4,
+    "SNP": 9,
+    "PC": 4,
+    "Oth": 5,
+    "Spk": 1
+   },
+   "median": {
+    "Con": 144.0,
+    "Lab": 398.0,
+    "LD": 50.0,
+    "Ref": 11.0,
+    "Grn": 1.0,
+    "SNP": 18.0,
+    "PC": 3.0,
+    "Oth": 0.0,
+    "Spk": 1.0
+   },
+   "lo": {
+    "Con": 53.0,
+    "Lab": 322.95,
+    "LD": 20.0,
+    "Ref": 1.0,
+    "Grn": 1.0,
+    "SNP": 9.0,
+    "PC": 2.0,
+    "Oth": 0.0,
+    "Spk": 1.0
+   },
+   "hi": {
+    "Con": 224.04999999999995,
+    "Lab": 485.0,
+    "LD": 77.0,
+    "Ref": 52.0,
+    "Grn": 2.0,
+    "SNP": 26.049999999999955,
+    "PC": 4.0,
+    "Oth": 3.0,
+    "Spk": 1.0
+   },
+   "polls": {
+    "Con": 21.3,
+    "Lab": 39.6,
+    "LD": 11.3,
+    "Ref": 16.7,
+    "Grn": 6.6,
+    "SNP": 2.8,
+    "PC": 0.6,
+    "Oth": 1.2
+   },
+   "kappa": {
+    "a": 0.06438304337317523,
+    "b": 0.05443108531824329,
+    "c": 0.7953255346444078
+   },
+   "uns": {
+    "Con": 182.0,
+    "Lab": 383.0,
+    "LD": 38.0,
+    "Ref": 0.0,
+    "Grn": 1.0,
+    "SNP": 17.0,
+    "PC": 3.0,
+    "Oth": 1.0,
+    "Spk": 1.0
+   },
+   "early": {}
+  }
+ },
+ "calibration": [
+  {
+   "p": 0.0078,
+   "won": 0.0083,
+   "n": 5807
+  },
+  {
+   "p": 0.0906,
+   "won": 0.1096,
+   "n": 931
+  },
+  {
+   "p": 0.1952,
+   "won": 0.197,
+   "n": 467
+  },
+  {
+   "p": 0.2989,
+   "won": 0.3103,
+   "n": 319
+  },
+  {
+   "p": 0.4006,
+   "won": 0.4056,
+   "n": 286
+  },
+  {
+   "p": 0.5,
+   "won": 0.5105,
+   "n": 286
+  },
+  {
+   "p": 0.5992,
+   "won": 0.5993,
+   "n": 297
+  },
+  {
+   "p": 0.7023,
+   "won": 0.7282,
+   "n": 298
+  },
+  {
+   "p": 0.8031,
+   "won": 0.7917,
+   "n": 432
+  },
+  {
+   "p": 0.9069,
+   "won": 0.8761,
+   "n": 767
+  },
+  {
+   "p": 0.9918,
+   "won": 0.986,
+   "n": 3654
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>UK election forecast</title>
+<meta name="claude:search" content="Dashboard forecasting the next UK general election in all 650 constituencies. Switch between a vote held now and an assumed May 2029 election, explore a seat map, search constituencies, test your own vote shares and see how the model did in nine past elections. White page with bold black type and party colours; an election seat projection, swingometer and poll tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101214);--ink:light-dark(#111417,#f1f3f4);--mut:light-dark(#555d64,#a9b1b7);--line:light-dark(#d5d9dc,#33393e);--soft:light-dark(#f1f2f3,#1b1f22);
+--Con:light-dark(#0063ba,#3d8fe0);--Lab:light-dark(#e4003b,#f0385f);--LD:#f29100;--Ref:light-dark(#12b6cf,#22bfd6);--Grn:light-dark(#02964f,#1fa866);--SNP:light-dark(#d9b700,#e3c62b);--PC:light-dark(#005b54,#4f9d93);--RB:light-dark(#2b2f6b,#8a8fdc);--Oth:#8b9197;--Spk:light-dark(#3c4247,#d0d5d8);--SF:light-dark(#326760,#5a9a90);--DUP:#d46a4c;--APNI:#e2b322;--SDLP:#2aa82c;--UUP:#48a5ee;--TUV:light-dark(#0c3a6a,#7ba3cf);--NIoth:#8b9197}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;font-stretch:112%;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(25px,3vw,34px)}h3{font-size:18px}
+p{margin:.6em 0;max-width:68ch}.mut{color:var(--mut)}small,.sm{font-size:14px}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}.in{max-width:1240px;margin:auto}section.band{border-top:6px solid var(--ink)}
+button,select,input{font:inherit;color:inherit;font-size:16px}
+button,select,input[type=search]{min-height:44px;border:2px solid var(--ink);background:var(--bg);padding:0 14px;border-radius:0}
+:focus-visible{outline:3px solid var(--Ref);outline-offset:2px}
+button{cursor:pointer;font-weight:650}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg{display:flex;flex-wrap:wrap}.seg button+button{border-left:0}
+.i{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.45em;background:var(--c);flex:none}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:8px 10px 8px 0;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}th:first-child,td:first-child{text-align:left}#list td:nth-child(n+2){white-space:nowrap}th{font-size:14px;font-weight:600;color:var(--mut)}
+.scroll{overflow-x:auto}svg{display:block;width:100%;overflow:visible}svg text{fill:var(--ink);font-family:inherit}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 11px;font-size:14px;line-height:1.35;max-width:260px;display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}}
+</style></head><body>
+<style>.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:start}.figs{display:grid;gap:0;margin:22px 0}.figs div{display:grid;grid-template-columns:minmax(74px,auto) 1fr;gap:4px 16px;align-items:baseline;border-top:2px solid var(--ink);padding:9px 0}.figs b{font-size:38px;line-height:1;font-weight:800;font-stretch:112%;font-variant-numeric:tabular-nums}#map{max-height:min(86vh,820px)}#map circle{cursor:pointer}.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0}@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}</style>
+<header class="band"><div class="in hero"><div>
+<h1 id="head">UK general election forecast</h1><p id="sub">Loading the forecast for 650 seats…</p>
+<div class="seg" role="group" aria-label="Forecast date"><button id="m-now" aria-pressed="true">If the vote were now</button><button id="m-el" aria-pressed="false">May 2029</button></div>
+<p class="sm mut" id="modenote"></p><div class="figs" id="figs"></div><h3>Seats most likely to change hands</h3><div id="flow"></div></div>
+<div><div class="bar"><label for="colour" class="sm">Colour seats by</label><select id="colour"></select></div>
+<svg id="map" role="img" aria-label="Map of 650 constituencies, one equal circle each, coloured by the party most likely to win"></svg>
+<p class="sm mut" id="mapnote"></p></div></div></header>
+
+<style>.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:22px}.rng{position:relative;height:20px;min-width:120px}.rng i{position:absolute;top:8px;height:4px;background:color-mix(in srgb,var(--c) 45%,var(--bg))}.rng u{position:absolute;top:3px;width:4px;height:14px;background:var(--c)}.rng s{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--ink)}.hb{display:grid;grid-template-columns:minmax(0,15em) 1fr 3.2em;gap:4px 12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.hb span:nth-child(2){height:16px;background:var(--soft)}.hb i{display:block;height:100%;background:var(--ink)}.hb b{text-align:right}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.hb{grid-template-columns:1fr 3.2em}.hb span:nth-child(1){grid-column:1/-1}}</style>
+<section class="band" id="parliament"><div class="in"><h2 id="ph">What the Commons could look like</h2>
+<p id="ptext"></p><svg id="hemi" role="img" aria-label="Parliament chart of average seats by party"></svg>
+<div class="two"><div><h3>Seats by party</h3><p class="sm mut">Middle outcome, with the range that holds 90% of simulations. The dashed line is 326, a majority.</p><div class="scroll"><table id="seats"></table></div></div>
+<div><h3>Who could reach 326?</h3><p class="sm mut">Chance that these parties' seats add up to a majority. This is arithmetic, not a prediction that they would work together.</p><div id="coal"></div></div></div></div></section>
+
+<style>#cwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}#list td:first-child{cursor:pointer}#list button{all:unset;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:28px}#list button:focus-visible{outline:3px solid var(--Ref)}#detail{background:var(--soft);padding:20px}.vb{display:grid;grid-template-columns:8.5em 1fr 7.5em;gap:10px;align-items:center;padding:5px 0;font-size:15px}.vb>span:nth-child(2){position:relative;height:18px}.vb i{position:absolute;left:0;top:2px;height:14px;background:var(--c)}.vb u{position:absolute;top:8px;height:2px;background:var(--ink)}.vb s{position:absolute;top:-1px;height:20px;width:2px;background:var(--mut)}@media(min-width:821px){#detail{position:sticky;top:12px}}@media(max-width:820px){#cwrap{grid-template-columns:minmax(0,1fr)}#detail{order:-1}}</style>
+<section class="band" id="constituencies"><div class="in"><h2>Find a constituency</h2>
+<div class="bar"><input type="search" id="q" placeholder="Search by name" aria-label="Search constituencies"><select id="reg" aria-label="Region"></select><select id="wp" aria-label="Likely winner"></select><select id="srt" aria-label="Sort"><option value="close">Closest first</option><option value="name">A to Z</option><option value="safe">Most certain first</option></select><label class="sm"><input type="checkbox" id="chg"> Changing hands only</label></div>
+<div id="cwrap"><div><p class="sm mut" id="count"></p><div class="scroll"><table id="list"></table></div><p><button id="more">Show 40 more</button></p></div><aside id="detail" aria-live="polite"></aside></div>
+</div></section>
+
+<style>.sl{display:grid;grid-template-columns:9.5em 1fr 3.4em;gap:12px;align-items:center;min-height:44px}.sl input{width:100%;accent-color:var(--c);height:32px}#wout{display:grid;gap:4px}</style>
+<section class="band" id="whatif"><div class="in"><h2>Try your own vote shares</h2><p>Move a party's share across Great Britain and the seats update. This is a quick approximation: half of each change is spread evenly, half in proportion to the party's local strength. Seat numbers are changes from the forecast's average outcome. The Streamlit app runs the full model.</p>
+<div class="two"><div id="sliders"></div><div><h3 id="wh"></h3><div id="wout"></div></div></div><p><button id="reset">Reset to the forecast</button></p></div></section>
+
+<section class="band" id="polls"><div class="in"><h2>How opinion has moved</h2><div class="two"><div><h3>Poll average across Great Britain</h3><p class="sm mut" id="polln"></p><svg id="trend" role="img" aria-label="Line chart of the poll average for five parties since August 2024"></svg></div>
+<div><h3>Projected seats, if the vote were now</h3><p class="sm mut">The same model rerun with only the polls available on each date.</p><svg id="hist" role="img" aria-label="Line chart of projected seats since April 2026"></svg></div></div>
+<details><summary>How each pollster differs from the average</summary><p class="sm mut">Average gap in points over the past nine months, for firms with at least four polls. A gap does not mean a firm is wrong.</p><div class="scroll"><table id="house"></table></div></details></div></section>
+<style>summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}details{margin-top:18px}</style>
+
+<section class="band" id="record"><div class="in"><h2 id="bh">How it would have done before</h2><p id="btext"></p>
+<div class="scroll"><table id="bt"></table></div><p class="sm mut">Each cell shows the model's middle outcome and 90% range, then the real result in bold. A cross marks a result outside the range. Seats redrawn between elections are compared on the new boundaries; 2005 leaves out Scotland, which was redrawn. Northern Ireland is excluded.</p>
+<div class="two"><div><h3>When it says 70%, is it right 70% of the time?</h3><svg id="cal" role="img" aria-label="Calibration chart comparing stated chances with how often they came true"></svg></div><div><h3>Against simpler methods</h3><p class="sm mut">Averages over nine elections, using only polls from before each vote.</p><div class="scroll"><table id="cmp"></table></div><p class="sm" id="cmpnote"></p></div></div></div></section>
+
+<section class="band" id="method"><div class="in"><h2>How it works, and where it could be wrong</h2><div class="two"><div>
+<p><b>Polls.</b> Recent national polls are averaged, with newer and larger ones counting more. Scottish and Welsh polls set the picture there.</p>
+<p><b>Polling error.</b> Elections back to 1951 show how far poll averages have missed, and how much opinion moves with time to go. The simulations miss by similar amounts.</p>
+<p><b>Constituencies.</b> A hierarchical Bayesian model learns how seats have departed from the national swing since 1974, using past votes, region, incumbency, by-elections, census data and the 2016 referendum. Similar seats go wrong together, as they do in real life.</p>
+<p><b>Simulation.</b> The election is run thousands of times. A seat's percentage is the share of those runs a party won.</p></div><div>
+<p><b>May 2029 is an assumption.</b> The latest legal date is August 2029. That view also assumes parties drift part of the way back towards their last result, as they often have. New parties may not follow that pattern.</p>
+<p><b>Restore Britain</b> has no 2024 vote to build on. Its support is spread like Reform UK's, and its Great Yarmouth share is a judgement based on the May 2026 county results.</p>
+<p><b>Not modelled:</b> tactical voting deals, candidates standing down, defections between parties, and local campaigns. Northern Ireland uses a simple model with no polls.</p>
+<p><b>Speaker.</b> Chorley is assumed to return the Speaker.</p></div></div>
+<p class="sm mut">Sources: UK Parliament election results database and House of Commons Library (Open Parliament Licence); PollBase by Mark Pack and {britpol} by Jack Bailey; current polls compiled from Wikipedia (CC BY-SA); Scottish and Welsh polls from Wikipedia and PollCheck; census summaries by Ralph Scott (CC BY-SA 4.0); referendum estimates by Chris Hanretty; Census 2021 and 2022 (Open Government Licence). An independent model, not affiliated with any party or pollster, and not advice on how to vote or bet.</p></div></section>
+<div id="tip" role="status"></div>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),F=new Intl.NumberFormat('en-GB');
+const ALL=['Lab','Con','LD','Ref','SNP','PC','Grn','RB','Oth','SF','DUP','APNI','SDLP','UUP','TUV','NIoth','Spk'],BENCH=['SF','SDLP','PC','SNP','Grn','Lab','LD','APNI','Spk','Oth','NIoth','UUP','Con','DUP','TUV','Ref','RB'];
+const col=p=>`var(--${p})`,dot=p=>`<i class="i" style="--c:${col(p)}"></i>`;
+let S,D,mode='now',sel=null,shown=15,N;
+const f=()=>D.forecasts[mode],nm=p=>N[p]||p;
+const pc=x=>x>=.995?'over 99%':x>0&&x<.01?'under 1%':Math.round(x*100)+'%';
+const tip=(e,h)=>{const t=$('tip');t.innerHTML=h;t.style.display='block';const w=t.offsetWidth,q=t.offsetHeight;t.style.left=Math.max(6,Math.min(innerWidth-w-6,e.clientX+14))+'px';t.style.top=(e.clientY+q+20>innerHeight?e.clientY-q-12:e.clientY+14)+'px'},off=()=>$('tip').style.display='none';
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)},fmt=s=>day(s).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+
+function hero(){
+ const s=f(),big=Object.entries(s.largest).sort((a,b)=>b[1]-a[1])[0],P=big[0],m=s.majority[P],n=nm(P),sure=big[1]>.8?'would':'might';
+ const now=mode=='now',aux=now?`${sure} be the largest party`:`${sure=='would'?'is favoured':'is narrowly favoured'} to be the largest party`;
+ $('head').textContent=m>.75?`${n} ${now?'would probably':'is likely to'} win a majority`:m>.5?`${n} is more likely than not to win a majority`:`${n} ${aux}, but ${m<.2?'a majority looks unlikely':'a majority is less likely than not'}`;
+ $('sub').textContent=`Based on ${F.format(D.meta.n_polls)} polls up to ${fmt(D.meta.polls_to)} and ${F.format(s.draws)} simulated elections.`;
+ $('modenote').textContent=now?'A snapshot, not a prediction of 2029.':`Assumes a vote on ${fmt(D.meta.assumed_election)}. Much more uncertain: opinion has ${Math.round(s.lead_days/30.4)} months to change.`;
+ $('figs').innerHTML=[[pc(s.hung),'chance of a hung parliament'],...['Lab','Con','Ref'].sort((a,b)=>s.seats[b].median-s.seats[a].median).map(p=>[s.seats[p].median,`${dot(p)}${E(nm(p))} seats, likely between ${s.seats[p].lo} and ${s.seats[p].hi}`])].map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}
+
+function flow(){const c={};S.forEach(d=>{if(d[mode].w!=d.h){const k=d.h+'>'+d[mode].w;c[k]=(c[k]||0)+1}});const t=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=t[0]?.[1]||1;
+ $('flow').innerHTML=t.map(([k,n])=>{const[a,b]=k.split('>');return `<div class="hb" style="grid-template-columns:11.5em 1fr 2.4em"><span style="grid-column:auto">${E(short(a))} to ${E(short(b))}</span><span><i style="width:${n/mx*100}%;background:${col(b)}"></i></span><b>${n}</b></div>`}).join('')+'<p class="sm mut">Counting the favourite in each seat against its current holder.</p>'}
+
+function map(){
+ const c=$('colour').value,xs=S.map(d=>d.x),ys=S.map(d=>d.y),x0=Math.min(...xs)-1,x1=Math.max(...xs)+1,y1=Math.max(...ys)+1,y0=Math.min(...ys)-1,v=$('map');
+ v.setAttribute('viewBox',`0 0 ${x1-x0} ${y1-y0}`);const top=c=='win'?0:Math.max(...S.map(d=>c in d[mode].p?(d[mode].v[c]||[0])[0]:0),1);
+ v.innerHTML=S.map((d,i)=>{const q=d[mode];let fill=col(q.w),o=q.p[q.w]>=.8?1:q.p[q.w]>=.6?.68:.38;if(c=='hold'){fill=col(d.h);o=1}else if(c!='win'){fill=col(c);o=Math.max(.05,((q.v[c]||[0])[0]/top)**1.2)}
+  return `<circle data-i="${i}" cx="${(d.x-x0).toFixed(1)}" cy="${(y1-d.y).toFixed(1)}" r=".78" fill="${fill}" fill-opacity="${o.toFixed(2)}" ${d.id==sel?'stroke="var(--ink)" stroke-width=".45"':c=='win'||c=='hold'?`stroke="${fill}" stroke-width=".1"`:'stroke="var(--line)" stroke-width=".1"'}/>`}).join('');
+ $('mapnote').textContent=c=='win'?'One circle per seat. Paler circles are closer contests. Select a seat for its details.':c=='hold'?'Winner in 2024, updated for by-elections. Later defections are not shown.':`Darker means a higher expected ${nm(c)} share.`}
+
+function hemi(){
+ const s=f().seats,tot=BENCH.map(p=>s[p].mean),fl=tot.map(Math.floor);let rest=650-fl.reduce((a,b)=>a+b,0);tot.map((t,i)=>[t-fl[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,rest).forEach(t=>fl[t[1]]++);
+ const R=13,rows=[...Array(R)].map((_,i)=>5.2+i*.62),L=rows.reduce((a,b)=>a+b,0);let n=rows.map(r=>Math.round(650*r/L));n[R-1]+=650-n.reduce((a,b)=>a+b,0);
+ const pts=rows.flatMap((r,i)=>[...Array(n[i])].map((_,k)=>{const a=Math.PI*(1-k/(n[i]-1));return[a,Math.cos(a)*r,-Math.sin(a)*r]})).sort((a,b)=>b[0]-a[0]);
+ const lab=BENCH.flatMap((p,i)=>Array(fl[i]).fill(p)),v=$('hemi');const cw=v.clientWidth||900,fz=cw<560?1:.52,sx=cw<560?17.3:17.5;v.setAttribute('viewBox',`${-sx} -14.2 ${2*sx} 14.6`);v.style.maxHeight='480px';
+ const txt=[];let at=0;BENCH.forEach((p,i)=>{if(fl[i]>=25){const a=pts[Math.min(649,at+(fl[i]>>1))][0];const k=Math.cos(a);if(cw>=560||fl[i]>=60)txt.push(`<text x="${k*13.1}" y="${-Math.sin(a)*13.1}" font-size="${fz}" font-weight="700" text-anchor="${Math.abs(k)<.25?'middle':k<0?'end':'start'}">${E(cw<560?short(p):p=='LD'?'Lib Dem':nm(p))} ${fl[i]}</text>`)}at+=fl[i]});
+ v.innerHTML=pts.map((q,i)=>`<circle cx="${q[1].toFixed(2)}" cy="${q[2].toFixed(2)}" r=".24" fill="${col(lab[i])}" data-p="${lab[i]}" data-n="${fl[BENCH.indexOf(lab[i])]}"/>`).join('')+txt.join('')+`<text x="0" y="-.9" font-size="1.7" font-weight="800" text-anchor="middle">650</text><text x="0" y="0" font-size=".6" text-anchor="middle">seats, 326 to win</text>`;
+ const e=f();$('ptext').textContent=`Averaging every simulation gives the chamber below. No single simulation looks exactly like it: ${pc(e.hung)} end with no party on 326.`;
+ $('seats').innerHTML='<tr><th>Party</th><th>2024</th><th>Middle</th><th>90% range</th><th style="width:34%"></th><th>Votes</th></tr>'+ALL.filter(p=>s[p].hi>0||D.meta.seats2024[p]).map(p=>{const q=s[p],w=x=>x/470*100;return `<tr style="--c:${col(p)}"><td>${dot(p)}${E(nm(p))}</td><td>${D.meta.seats2024[p]||0}</td><td><b>${q.median}</b></td><td style="white-space:nowrap">${q.lo}–${q.hi}</td><td><div class="rng"><i style="left:${w(q.lo)}%;width:${Math.max(.5,w(q.hi-q.lo))}%"></i><u style="left:${w(q.median)}%"></u><s style="left:${w(326)}%"></s></div></td><td>${e.vote[p]?e.vote[p].mean.toFixed(0)+'%':''}</td></tr>`}).join('');
+ $('coal').innerHTML=[...e.coalitions].sort((a,b)=>b.prob-a.prob).map(c=>`<div class="hb"><span>${E(c.name)}</span><span><i style="width:${c.prob*100}%"></i></span><b>${c.prob<.01&&c.prob>0?'<1':Math.round(c.prob*100)}%</b></div>`).join('')}
+
+function rowsNow(){const q=$('q').value.trim().toLowerCase(),r=$('reg').value,w=$('wp').value,o=$('srt').value;
+ return S.filter(d=>(!q||d.n.toLowerCase().includes(q))&&(!r||d.r==r)&&(!w||d[mode].w==w)&&(!$('chg').checked||d[mode].w!=d.h)).sort((a,b)=>o=='name'?a.n.localeCompare(b.n):(a[mode].p[a[mode].w]-b[mode].p[b[mode].w])*(o=='safe'?-1:1)||a.n.localeCompare(b.n))}
+function list(){const r=rowsNow(),same=S.filter(d=>d[mode].w!=d.h).length;
+ $('count').textContent=`${r.length} seats. Across the UK, the favourite differs from the current holder in ${same}. Counting favourites gives larger parties more seats than the middle outcome above, because close seats do not all fall one way.`;
+ $('list').innerHTML='<tr><th>Constituency</th><th>Now held by</th><th>Favourite</th><th>Chance</th></tr>'+r.slice(0,shown).map(d=>`<tr><td><button data-id="${E(d.id)}">${E(d.n)}</button></td><td>${dot(d.h)}${E(short(d.h))}</td><td>${dot(d[mode].w)}${E(short(d[mode].w))}</td><td>${pc(d[mode].p[d[mode].w])}</td></tr>`).join('');
+ $('more').style.display=r.length>shown?'':'none'}
+const short=p=>({Con:'Con',Lab:'Labour',LD:'Lib Dem',Ref:'Reform',Oth:'Other',RB:'Restore'})[p]||nm(p);
+function detail(){const d=S.find(x=>x.id==sel)||S[0],q=d[mode],ps=Object.keys(q.v).sort((a,b)=>q.v[b][0]-q.v[a][0]).filter(p=>q.v[p][0]>=.5),mx=Math.max(60,...ps.map(p=>q.v[p][2]));
+ const ch=Object.entries(q.p).sort((a,b)=>b[1]-a[1]).slice(0,4);
+ $('detail').innerHTML=`<h3 style="font-size:24px">${E(d.n)}</h3><p class="sm mut">${E(d.r)}. ${F.format(d.e)} registered voters in 2024. Held by ${E(nm(d.h))}${d.by?`, last contested at the by-election of ${fmt(d.by)}`:''}.</p><p><b>${E(nm(q.w))}</b> ${q.w=='Spk'?'is assumed to hold this seat.':`is the favourite, with a ${pc(q.p[q.w])} chance.`} ${ch.slice(1).filter(c=>c[1]>=.02).map(c=>`${E(nm(c[0]))} ${pc(c[1])}`).join(', ')}</p>`+(q.w=='Spk'?'':ps.map(p=>{const v=q.v[p],o=d.y24[p];return `<div class="vb" style="--c:${col(p)}"><span>${E(nm(p))}</span><span><i style="width:${v[0]/mx*100}%"></i><u style="left:${v[1]/mx*100}%;width:${(v[2]-v[1])/mx*100}%"></u>${o!=null?`<s style="left:${o/mx*100}%"></s>`:''}</span><span><b>${v[0].toFixed(0)}%</b> <span class="mut">was ${o!=null?o.toFixed(0)+'%':'none'}</span></span></div>`}).join('')+'<p class="sm mut">Bar: expected vote. Thin line: 90% range. Grey tick: 2024 result.</p>')}
+function pick(id,go){sel=id;map();detail();if(go)$('constituencies').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+
+const WP=['Lab','Con','Ref','LD','Grn'];let W={};
+function sliders(){const v=f().vote;WP.forEach(p=>W[p]=Math.round(v[p].mean));$('sliders').innerHTML=WP.map(p=>`<div class="sl" style="--c:${col(p)}"><label for="s-${p}">${dot(p)}${E(nm(p))}</label><input type="range" id="s-${p}" min="2" max="50" value="${W[p]}"><b id="o-${p}">${W[p]}%</b></div>`).join('')+'<p class="sm mut" id="left"></p>';WP.forEach(p=>$('s-'+p).oninput=e=>{W[p]=+e.target.value;$('o-'+p).textContent=W[p]+'%';what()});what()}
+function what(){const v=f().vote,base=Object.fromEntries(WP.map(p=>[p,v[p].mean])),t={};for(const p of ALL)t[p]=Math.round(f().seats[p].mean);
+ for(const d of S){const q=d[mode];let w=q.w,b=-1;if(d.na!='Northern Ireland'&&w!='Spk')for(const p in q.v){const c=WP.includes(p)?W[p]-Math.round(base[p]):0,x=q.v[p][0]+c*.5+c*.5*q.v[p][0]/(base[p]||1);if(x>b){b=x;w=p}}const o=q.w=='Spk'||d.na=='Northern Ireland'?w:Object.keys(q.v).reduce((m,p)=>q.v[p][0]>q.v[m][0]?p:m);t[w]++;t[o]--}for(const p in t)t[p]=Math.max(0,t[p]);
+ const u=WP.reduce((a,p)=>a+W[p],0);$('left').textContent=u>100?`These add up to ${u}%. Bring them under 100% for a realistic result.`:`Leaves ${100-u}% for the SNP, Plaid Cymru and everyone else.`;
+ const o=Object.entries(t).sort((a,b)=>b[1]-a[1]);$('wh').textContent=o[0][1]>=326?`${nm(o[0][0])} majority of ${2*o[0][1]-650}`:`Hung parliament: ${nm(o[0][0])} short by ${326-o[0][1]}`;
+ $('wout').innerHTML=o.filter(x=>x[1]>1||WP.includes(x[0])).slice(0,9).map(([p,n])=>`<div class="hb" style="grid-template-columns:9em 1fr 3.2em"><span style="grid-column:auto">${dot(p)}${E(short(p))}</span><span><i style="width:${n/6.5}%;background:${col(p)}"></i></span><b>${n}</b></div>`).join('')}
+
+function lines(id,series,ymax,unit,ref){const v=$(id),w=v.clientWidth||500,h=330,l=34,r=94,t=10,b=28;v.setAttribute('viewBox',`0 0 ${w} ${h}`);v.style.height=h+'px';
+ const dates=series[0].d.map(q=>+day(q[0])),x0=dates[0],x1=dates.at(-1),X=q=>l+(q-x0)/(x1-x0)*(w-l-r),Y=q=>h-b-q/ymax*(h-t-b);
+ const st=ymax/4,g=[0,1,2,3,4].map(i=>`<line x1="${l}" x2="${w-r}" y1="${Y(i*st)}" y2="${Y(i*st)}" stroke="var(--line)"/><text x="${l-6}" y="${Y(i*st)+4}" font-size="13" text-anchor="end">${i*st}${unit}</text>`).join('');
+ const tk=[...Array(4)].map((_,i)=>x0+(x1-x0)*i/3).map((q,i)=>`<text x="${X(q)}" y="${h-6}" font-size="13" text-anchor="${i?i==3?'end':'middle':'start'}">${new Date(q).toLocaleDateString('en-GB',{month:'short',year:'2-digit'})}</text>`).join('');
+ const e=series.map(s=>({s,y:Y(s.d.at(-1)[1])})).sort((a,b)=>a.y-b.y);e.forEach((q,i)=>{if(i&&q.y<e[i-1].y+17)q.y=e[i-1].y+17});
+ v.innerHTML=g+tk+(ref?`<line x1="${l}" x2="${w-r}" y1="${Y(ref)}" y2="${Y(ref)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${l+4}" y="${Y(ref)-6}" font-size="13">326 for a majority</text>`:'')+series.map(s=>`<path d="M${s.d.filter(q=>q[1]!=null).map(q=>X(+day(q[0])).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L')}" fill="none" stroke="${col(s.p)}" stroke-width="2.5" stroke-linejoin="round"/>`).join('')+e.map(q=>`<circle cx="${X(x1)+8}" cy="${q.y}" r="4" fill="${col(q.s.p)}"/><text x="${X(x1)+16}" y="${q.y+4.5}" font-size="13" font-weight="600">${E(short(q.s.p))} ${Math.round(q.s.d.at(-1)[1])}${unit}</text>`).join('')+`<line class="cx" y1="${t}" y2="${h-b}" stroke="var(--ink)" visibility="hidden"/>`;
+ v.onpointermove=ev=>{const m=v.getBoundingClientRect(),q=x0+((ev.clientX-m.left)-l)/(w-l-r)*(x1-x0);let i=0;dates.forEach((d,k)=>{if(Math.abs(d-q)<Math.abs(dates[i]-q))i=k});const c=v.querySelector('.cx');c.setAttribute('x1',X(dates[i]));c.setAttribute('x2',X(dates[i]));c.setAttribute('visibility','visible');tip(ev,`<b>${fmt(series[0].d[i][0])}</b><br>`+[...series].sort((a,b)=>(b.d[i][1]||0)-(a.d[i][1]||0)).map(s=>`${E(short(s.p))} ${s.d[i][1]==null?'no data':Math.round(s.d[i][1]*10)/10+unit}`).join('<br>'))};v.onpointerleave=()=>{off();v.querySelector('.cx')?.setAttribute('visibility','hidden')}}
+function charts(){hemi();lines('trend',WP.map(p=>({p,d:D.trend.map(r=>[r.date,r[p]])})),40,'%');lines('hist',['Lab','Con','Ref','LD','SNP'].map(p=>({p,d:D.history.filter(r=>r.party==p).map(r=>[r.date,r.median])})),400,'',326);cal()}
+function cal(){const v=$('cal'),w=Math.min(v.clientWidth||440,460),h=w*.82,l=44,b=40,X=q=>l+q*(w-l-10),Y=q=>h-b-q*(h-b-10);v.setAttribute('viewBox',`0 0 ${w} ${h}`);v.style.maxWidth=w+'px';const k=[0,.25,.5,.75,1];
+ v.innerHTML=k.map(q=>`<line x1="${l}" x2="${w-10}" y1="${Y(q)}" y2="${Y(q)}" stroke="var(--line)"/><text x="${l-6}" y="${Y(q)+4}" font-size="13" text-anchor="end">${q*100}%</text><text x="${X(q)}" y="${h-b+18}" font-size="13" text-anchor="middle">${q*100}%</text>`).join('')+`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(1)}" stroke="var(--mut)" stroke-dasharray="5 4"/><text x="${X(.5)}" y="${h-3}" font-size="13" text-anchor="middle">Chance the model gave</text><text x="${X(.03)}" y="${Y(.95)}" font-size="13">How often it happened</text>`+D.backtest.calibration.map(c=>`<circle data-t="Given ${Math.round(c.p*100)}%, happened ${Math.round(c.won*100)}% of the time (${F.format(c.n)} cases)" cx="${X(c.p)}" cy="${Y(c.won)}" r="6" fill="var(--Lab)" stroke="var(--bg)" stroke-width="2"/>`).join('')}
+
+function back(){const B=D.backtest,A=k=>B.average.find(r=>r.national=='polls'&&r.method==k),m=A('model'),u=A('uns'),ys=Object.keys(B.seats),P=['Con','Lab','LD','SNP','Ref'];
+ $('bh').textContent=`It would have called ${m.correct.toFixed(0)}% of seats correctly in nine past elections`;
+ $('btext').textContent=`Each election was forecast using only earlier results and polls published before the vote. ${m.covered} of ${m.of} party seat totals fell inside the model's 90% range, slightly fewer than the ideal, so treat its ranges as a little too narrow.`;
+ $('bt').innerHTML='<tr><th>Election</th>'+P.map(p=>`<th>${E(nm(p))}</th>`).join('')+'<th>Seats right</th></tr>'+ys.map(y=>{const s=B.seats[y],c=B.scores.find(r=>r.election==y&&r.method=='model');return `<tr><td><b>${y}</b></td>`+P.map(p=>{const a=s.actual[p],mi=Math.round(s.median[p]);if(!a&&!mi)return'<td class="mut">none</td>';const ok=a>=s.lo[p]&&a<=s.hi[p];return `<td style="white-space:nowrap">${mi} <span class="mut sm">(${Math.round(s.lo[p])}–${Math.round(s.hi[p])})</span><br><b>${a}</b>${ok?'':' ✕'}</td>`}).join('')+`<td>${c.correct.toFixed(0)}%</td></tr>`}).join('');
+ $('cmp').innerHTML='<tr><th>Method</th><th>Seats right</th><th>Vote error</th><th>Brier score</th></tr>'+[['model','This model'],['uns','Uniform swing'],['gbm','Boosted trees']].map(([k,n])=>{const r=A(k);return `<tr><td>${k=='model'?'<b>'+n+'</b>':n}</td><td>${r.correct.toFixed(1)}%</td><td>${r.share_mae.toFixed(2)} pts</td><td>${r.brier.toFixed(3)}</td></tr>`}).join('');
+ $('cmpnote').textContent=`The Brier score measures how good the probabilities are; lower is better. The gain over uniform swing in seats called is small (${(m.correct-u.correct).toFixed(1)} points). The bigger gain is in knowing which seats are uncertain. Boosted trees give single answers, so their Brier score is at a disadvantage.`}
+function house(){$('house').innerHTML='<tr><th>Pollster</th><th>Polls</th>'+WP.map(p=>`<th>${E(short(p))}</th>`).join('')+'</tr>'+D.house.map(h=>`<tr><td>${E(h.pollster)}</td><td>${h.polls}</td>${WP.map(p=>`<td>${h[p]>0?'+':''}${h[p].toFixed(1).replace('-','−')}</td>`).join('')}</tr>`).join('')}
+function all(){hero();flow();map();hemi();shown=15;filt();list();detail();sliders()}
+function filt(){const k=$('wp').value;$('wp').innerHTML='<option value="">Any favourite</option>'+ALL.filter(p=>S.some(d=>d[mode].w==p)).map(p=>`<option value="${p}">${E(nm(p))}</option>`).join('');$('wp').value=k;if($('wp').selectedIndex<0)$('wp').value=''}
+function start(){N=D.meta.names;
+ $('colour').innerHTML='<option value="win">Most likely winner</option><option value="hold">Current holder</option>'+['Lab','Con','Ref','LD','Grn','SNP','PC'].map(p=>`<option value="${p}">${E(nm(p))} vote share</option>`).join('');
+ $('reg').innerHTML='<option value="">All regions</option>'+[...new Set(S.map(d=>d.r))].sort().map(r=>`<option>${E(r)}</option>`).join('');
+ $('m-el').textContent=day(D.meta.assumed_election).toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+ const a=D.meta.poll_average;$('polln').textContent=`Weighted average of all pollsters. Latest poll: ${fmt(D.meta.polls_to)}. Restore Britain, not drawn, is on about ${Math.round(a.RB)}%.`;
+ sel=S.filter(d=>d[mode].w!='Spk').sort((x,y)=>x[mode].p[x[mode].w]-y[mode].p[y[mode].w])[0].id;
+ for(const[i,m]of[['m-now','now'],['m-el','election']])$(i).onclick=()=>{mode=m;$('m-now').setAttribute('aria-pressed',m=='now');$('m-el').setAttribute('aria-pressed',m!='now');all()};
+ $('colour').onchange=map;for(const i of['q','reg','wp','srt','chg'])$(i).oninput=()=>{shown=15;list()};$('more').onclick=()=>{shown+=40;list()};$('reset').onclick=sliders;
+ $('list').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.id)};
+ $('map').onclick=e=>{if(e.target.dataset.i)pick(S[e.target.dataset.i].id,1)};
+ $('map').onpointermove=e=>{const d=S[e.target.dataset.i];d?tip(e,`<b>${E(d.n)}</b><br>${E(nm(d[mode].w))} ${pc(d[mode].p[d[mode].w])}<br>Held by ${E(nm(d.h))}`):off()};$('map').onpointerleave=off;
+ $('hemi').onpointermove=e=>{const p=e.target.dataset.p;p?tip(e,`${E(nm(p))}: ${e.target.dataset.n} on average`):off()};$('hemi').onpointerleave=off;
+ $('cal').onpointermove=e=>e.target.dataset.t?tip(e,E(e.target.dataset.t)):off();$('cal').onpointerleave=off;
+ all();back();house();charts();const ro=new ResizeObserver(charts);ro.observe($('polls'));
+ addEventListener('claude:export',e=>e.detail.setRows('#list',S.map(d=>({Constituency:d.n,Region:d.r,'Held by':nm(d.h),Favourite:nm(d[mode].w),Chance:pc(d[mode].p[d[mode].w])}))))}
+Promise.all(['seats.json','summary.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(r=>{[S,D]=r;start()}).catch(e=>{console.error(e);$('sub').textContent='The forecast data could not be loaded. Refresh the page; if you opened the file directly, serve the folder over http instead.'});
+}
+</script></body></html>
