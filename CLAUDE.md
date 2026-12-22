@@ -12,6 +12,7 @@ UK general election forecast: polls + hierarchical constituency model -> `output
 - `ingest.py` downloads to `data/cache` (ignored), writes `data/processed` (committed)
 - `national.py` poll average, error model, nation split · `features.py` seat inputs · `hier.py` Gibbs sampler
 - `simulate.py` train + simulate · `forecast.py` live run · `backtest.py` · `ni.py` · `site.py` JSON for the static page
+- `MODEL.md` explains every equation step by step. Update it with any modelling change
 - `data/manual/` hand-entered polls: add new Scottish and Welsh polls here, with real published figures only
 
 ## Rules
