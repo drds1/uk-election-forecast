@@ -1,18 +1,23 @@
-"""Draw the charts used in MODEL.md section 2 as light and dark SVGs in docs/img/.
+"""Draw the charts used in MODEL.md as light and dark SVGs in docs/img/.
 
 Run: python scripts/model_figures.py
-Plots the error model's formulas exactly, using the fitted a, b and c from outputs/summary.json.
-Needs only numpy.
+Formula charts plot the model's equations exactly, using the fitted values in outputs/summary.json.
+The seat-total and calibration charts plot outputs/summary.json and outputs/backtest.json.
+The share-draws chart runs the model's own draw function and is labelled as simulated.
 """
 import json
+import sys
 from math import sqrt
 from pathlib import Path
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
 OUT = ROOT / "docs" / "img"
-ERR = json.loads((ROOT / "outputs" / "summary.json").read_text())["meta"]["error"]
+SUMMARY = json.loads((ROOT / "outputs" / "summary.json").read_text())
+BACKTEST = json.loads((ROOT / "outputs" / "backtest.json").read_text())
+ERR = SUMMARY["meta"]["error"]
 A, B, C = ERR["a"], ERR["b"], ERR["c"]
 POLL, PREV = 0.286, 0.34669        # Labour: GB poll average in the latest run, and its 2024 GB share
 L_2029 = 867 / 365.25               # 17 December 2026 to 3 May 2029
@@ -127,10 +132,94 @@ def fan(c, bg):
     return ch.svg("Fan chart: Labour's expected share drifts from the poll average towards its 2024 result and the 90% range widens with lead time")
 
 
+def recency(c, bg):
+    ch = Chart(720, 320, 0, 42, 0, 1.05)
+    ch.axes([0, 7, 14, 21, 28, 35, 42], [0, .25, .5, .75, 1], lambda v: f"{v:g}", lambda v: f"{v:g}",
+            "Age of the poll, days", "Recency weight", c)
+    a = np.linspace(0, 42, 200)
+    ch.line(a, 0.5 ** (a / 7), c["s1"], 2.5)
+    for d in [0, 7, 14, 21]:
+        w = 0.5 ** (d / 7)
+        ch.dot(d, w, c["s1"], bg)
+        ch.text(d, w, f"{d} days: {w:g}", c["ink"], "start", dx=10, dy=-8)
+    return ch.svg("Line chart: a poll's recency weight halves every 7 days, from 1 when new to 0.125 at three weeks old")
+
+
+def draws(c, bg):
+    from ukge.national import draw_shares
+    a = SUMMARY["meta"]["poll_average"]
+    parties = ["Con", "Lab", "LD", "Ref", "Grn"]
+    p = np.array([a[k] for k in parties] + [100 - sum(a[k] for k in parties) - a["RB"]]) / (100 - a["RB"])
+    x = draw_shares(p, np.full(1000, A), 1000, np.random.default_rng(1))
+    lab, con = x[:, 1], x[:, 0]
+    ch = Chart(720, 440, .14, .46, .10, .38)
+    ch.axes([.15, .2, .25, .3, .35, .4, .45], [.1, .15, .2, .25, .3, .35], lambda v: f"{v * 100:g}%", lambda v: f"{v * 100:g}%",
+            "Labour share in the draw", "Conservative share in the draw", c)
+    ch.add(f'<clipPath id="plot"><rect x="{ch.l}" y="{ch.t}" width="{ch.w - ch.l - ch.r}" height="{ch.h - ch.t - ch.b}"/></clipPath><g clip-path="url(#plot)">')
+    for u, v in zip(lab, con):
+        ch.add(f'<circle cx="{ch.X(u):.1f}" cy="{ch.Y(v):.1f}" r="2.6" fill="{c["s1"]}" fill-opacity=".45"/>')
+    ch.add("</g>")
+    ch.dot(p[1], p[0], c["ink"], bg)
+    ch.text(p[1], p[0], "the centre", c["ink"], "start", dx=10, dy=-10, weight=600)
+    ch.text(.46, .375, "1,000 simulated draws, if the vote were now", c["mut"], "end")
+    return ch.svg("Scatter of 1,000 simulated draws of Labour against Conservative share, sloping slightly downwards")
+
+
+def swing(c, bg):
+    ybar, dlt = .30, -.05
+    ch = Chart(720, 360, 0, .6, -.11, .01)
+    ch.axes([0, .1, .2, .3, .4, .5, .6], [-.1, -.075, -.05, -.025, 0], lambda v: f"{v * 100:g}%", lambda v: f"{v * 100:+g}".replace("+0", "0"),
+            "Party's share in the seat last time, y0", "Change in the seat, points", c)
+    y0 = np.linspace(0, .6, 50)
+    ch.line(y0, np.full_like(y0, dlt), c["ref"], 2, "6 5")
+    ch.text(.6, dlt, "uniform swing", c["mut"], "end", dy=-8)
+    ch.line(y0, dlt * y0 / ybar, c["ink"], 1.5, "2 4")
+    ch.text(.6, dlt * .6 / ybar, "proportional swing", c["mut"], "end", dy=16)
+    ch.line(y0, dlt + .6 * (dlt * y0 / ybar - dlt), c["s1"], 2.5)
+    ch.text(.04, dlt + .6 * (dlt * .04 / ybar - dlt), "the model", c["s1"], "start", weight=600, dy=20)
+    ch.add(f'<line x1="{ch.X(ybar):.1f}" x2="{ch.X(ybar):.1f}" y1="{ch.Y(-.11):.1f}" y2="{ch.Y(.01):.1f}" stroke="{c["grid"]}" stroke-width="1"/>')
+    ch.text(ybar, .005, "nation average, ȳ = 30%", c["mut"], "middle")
+    return ch.svg("Line chart: with a national fall of 5 points, uniform swing takes 5 points from every seat, proportional swing takes more where the party was strong, and the model sits in between")
+
+
+def seats(c, bg):
+    h = SUMMARY["forecasts"]["now"]["hist"]["Lab"]
+    s = SUMMARY["forecasts"]["now"]["seats"]["Lab"]
+    ch = Chart(720, 360, 100, 460, 0, max(h) * 1.15)
+    ch.axes([100, 200, 300, 400], [], lambda v: f"{v:g}", lambda v: "", "Labour seats in a simulated election (bins of 10)", "Simulations", c)
+    for k, n in enumerate(h):
+        x0 = k * 10
+        if x0 < 100 or x0 >= 460 or not n:
+            continue
+        inside = s["lo"] <= x0 + 5 <= s["hi"]
+        ch.add(f'<rect x="{ch.X(x0) + 1:.1f}" y="{ch.Y(n):.1f}" width="{ch.X(10) - ch.X(0) - 2:.1f}" height="{ch.Y(0) - ch.Y(n):.1f}" '
+               f'fill="{c["s1"]}" fill-opacity="{1 if inside else .35}" rx="1.5"/>')
+    for v, name, dy in [(326, "326 for a majority", -6), (s["median"], f"middle {s['median']}", -22)]:
+        ch.add(f'<line x1="{ch.X(v):.1f}" x2="{ch.X(v):.1f}" y1="{ch.Y(0):.1f}" y2="{ch.t:.1f}" stroke="{c["ink"]}" stroke-width="1.5"'
+               + (' stroke-dasharray="5 4"' if v == 326 else "") + "/>")
+        ch.text(v, max(h) * 1.15, name, c["ink"], "start" if v == 326 else "end", dx=6 if v == 326 else -6, dy=-dy + 4)
+    ch.text(s["lo"], max(h) * .1, f"5th percentile {s['lo']}", c["mut"], "end", dx=-4)
+    ch.text(s["hi"], max(h) * .1, f"95th percentile {s['hi']}", c["mut"], "start", dx=4)
+    return ch.svg(f"Histogram of Labour seat totals across 4,000 simulations. Middle {s['median']}, 90% range {s['lo']} to {s['hi']}.")
+
+
+def calibration(c, bg):
+    cal = BACKTEST["calibration"]
+    ch = Chart(520, 460, 0, 1, 0, 1)
+    ch.axes([0, .25, .5, .75, 1], [0, .25, .5, .75, 1], lambda v: f"{v * 100:g}%", lambda v: f"{v * 100:g}%",
+            "Chance the model gave", "How often it happened", c)
+    ch.line([0, 1], [0, 1], c["ref"], 1.5, "6 5")
+    ch.text(.97, .9, "perfect calibration", c["mut"], "end")
+    for r in cal:
+        ch.dot(r["p"], r["won"], c["s1"], bg)
+    return ch.svg("Calibration chart from the backtest: the points lie close to the diagonal")
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     for mode, c in MODES.items():
         bg = "#ffffff" if mode == "light" else "#0d1117"
-        for name, f in [("drift", drift), ("shape", shape), ("fan", fan)]:
+        for name, f in [("drift", drift), ("shape", shape), ("fan", fan), ("recency", recency), ("draws", draws),
+                        ("swing", swing), ("seats", seats), ("calibration", calibration)]:
             (OUT / f"model-{name}-{mode}.svg").write_text(f(c, bg))
     print(f"a={A:.3f} b={B:.3f} c={C:.3f}; wrote", sorted(p.name for p in OUT.glob("model-*.svg")))
