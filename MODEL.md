@@ -153,39 +153,142 @@ A lead time is skipped if there were no polls within the 120 days before it, so 
 
 ### Step 2.2. The error model
 
-Two things are learned.
+The error model answers two questions about a poll average taken some time before an election.
 
-**Opinion drifts back.** Far from an election, parties that have moved a long way from their last result tend to drift
-part of the way back. The expected result is
+1. **Where is the result likely to land?** This is the centre, written $m$.
+2. **How far from that centre might it land?** This is the spread, written $\text{sd}(y)$.
+
+Both answers depend on how long is left before polling day. The model is written for one party at a time.
+
+#### The inputs
+
+| Symbol | What it is | Where it comes from | Labour in the latest run |
+|---|---|---|---|
+| $q$ | The party's share in the **poll average** at the time the polls were taken, as a fraction | Step 1 | 0.286 (28.6%) |
+| $y_{\text{prev}}$ | The party's share of the GB vote at the **previous general election** | Official results | 0.347 (34.7% in 2024) |
+| $L$ | The **lead time**, the number of years between the polls and polling day, $L = \text{days to go} / 365.25$ | The poll date and the election date | 0.003 for "now" (one day) and 2.37 for May 2029 (867 days) |
+| $y$ | The **actual result** | Official results, so only known for past elections | Not yet known |
+
+$y$ is used only when fitting the model to history in step 2.3. For a forecast, the model turns $q$, $y_{\text{prev}}$ and
+$L$ into a centre and a spread.
+
+#### Part 1. Where the result is likely to land
 
 $$
-m = q + \lambda(L)\ (y_{\text{prev}} - q),
-\qquad
-\lambda(L) = c \cdot \frac{L}{L + 1}.
+m = q + \lambda(L)\ (y_{\text{prev}} - q)
 $$
 
-With polls taken on the eve of the poll ($L \approx 0$), $\lambda \approx 0$ and the expected result is just the poll
-average. As $L$ grows, $\lambda$ climbs towards its ceiling $c$. The form $L/(L+1)$ is chosen because it is 0 at $L=0$,
-rises steadily, and levels off rather than growing for ever.
+Read this from left to right. Start at the poll average $q$. The bracket $y_{\text{prev}} - q$ is the **gap** between
+the last election result and the polls. Then move a fraction $\lambda$ of the way across that gap.
 
-**The size of the miss.** The typical error is
+* If $\lambda = 0$, then $m = q$. The polls are taken at face value.
+* If $\lambda = 1$, then $m = y_{\text{prev}}$. The polls are ignored and the party is expected to repeat its last result.
+* If $\lambda = 0.5$, the party is expected to land halfway between the two.
+
+**Why drift back at all?** Polls taken long before an election tend to exaggerate change. Governments often recover
+from mid-term slumps and protest votes often drift home. History shows that the further away the election, the more
+of the gap between the polls and the last result tends to close by polling day.
+
+**How much drift.** The fraction $\lambda$ depends on the lead time.
+
+$$
+\lambda(L) = c \times \frac{L}{L + 1}
+$$
+
+| Symbol | What it is |
+|---|---|
+| $\lambda(L)$ | The **drift**, the fraction of the gap expected to close by polling day. It lies between 0 and $c$. |
+| $c$ | The **ceiling**, the largest fraction of the gap that would ever be expected to close, however far away the election is. It is one number between 0 and 1, the same for every party, fitted to past elections in step 2.3. The latest fit is $c = 0.80$, so even very early polls keep about a fifth of their lead or deficit. |
+| $\frac{L}{L+1}$ | A **timing curve** that rises from 0 towards 1 as $L$ grows. It is 0 when $L = 0$, 0.5 at one year, 0.67 at two years and 0.75 at three years, and it never quite reaches 1. So the drift is halfway to its ceiling with a year to go. |
+
+The timing curve was chosen because it has the right shape. It starts at zero (no drift on the eve of the poll),
+rises steadily at first and then levels off, rather than growing for ever.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/model-drift-dark.svg">
+    <img src="docs/img/model-drift-light.svg" alt="Chart of the drift lambda against lead time. It starts at 0, is 0.40 at one year and 0.56 at May 2029, and levels off below the ceiling c of 0.80." width="720">
+  </picture>
+</p>
+
+**Worked example.** For May 2029, $L = 2.37$, so the timing curve is $2.37 / 3.37 = 0.70$ and the drift is
+$\lambda = 0.80 \times 0.70 = 0.56$. Labour's gap is $34.7 - 28.6 = 6.1$ points, so
+
+$$
+m = 28.6 + 0.56 \times 6.1 = 28.6 + 3.4 = 32.0\text{ per cent}.
+$$
+
+For "if the vote were now", $L$ is one day, $\lambda$ is almost exactly 0, and $m$ is the poll average of 28.6%.
+
+#### Part 2. How far the result might miss
 
 $$
 \text{sd}(y) = \kappa(L)\ \sqrt{m\ (1 - m)},
 \qquad
-\kappa(L)^2 = a^2 + b^2 L.
+\kappa(L) = \sqrt{a^2 + b^2 L}
 $$
 
-Read this in two parts.
+$\text{sd}(y)$ is the **standard deviation** of the result around the centre $m$, the typical size of a miss. It is the
+product of two parts, a **shape** that depends on how big the party is and a **size** that depends on time.
 
-* $\sqrt{m(1-m)}$ is the shape of the error. It is largest for a party on 50% and smaller for small parties. A party on
-  5% cannot miss by 10 points downwards, so its errors must be smaller. This is the same shape as the error of a coin
-  toss, which is why it is called "binomial" or "multinomial".
-* $\kappa(L)$ is the size. $a$ is the error that remains even on the eve of the election. $b^2 L$ adds more uncertainty
-  the further away the election is, growing like a random walk (variance proportional to time).
+| Symbol | What it is |
+|---|---|
+| $\sqrt{m(1-m)}$ | The **shape**. It depends only on the party's expected share $m$. It is largest for a party on 50% and shrinks towards zero for very small or very large parties. A party on 5% cannot miss by 10 points downwards, so its errors must be smaller. This is the same shape as the uncertainty in a share of coin tosses. |
+| $\kappa(L)$ | The **size**, written with the Greek letter kappa. It is the same for every party and grows with lead time. |
+| $a$ | The error that remains **on the eve of the election**, when $L = 0$. The latest fit is $a = 0.064$. For a party on 50%, that gives an eve-of-poll standard deviation of $0.064 \times 0.5 = 3.2$ points. |
+| $b$ | How fast uncertainty **grows with time**. The latest fit is $b = 0.054$. Because $b^2 L$ is added to the variance, the variance grows in proportion to time, so the standard deviation grows like $\sqrt{L}$. Opinion behaves a little like a random walk, with each extra month adding a similar amount of uncertainty. |
 
-**Fat tails.** Rather than a normal distribution, errors follow a Student-t distribution with 7 degrees of freedom. It
-looks like a normal curve but gives more weight to big misses, such as 1992 and 2015.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/model-shape-dark.svg">
+    <img src="docs/img/model-shape-light.svg" alt="Chart of the error shape against expected share. It is 0.22 for a party on 5%, 0.45 for Labour on 28.6% and 0.50 for a party on 50%." width="720">
+  </picture>
+</p>
+
+With the fitted values, $\kappa$ is 0.064 with no time to go, 0.084 at one year and 0.106 at May 2029.
+
+**Worked example.** Labour now has $m = 0.286$, so the shape is $\sqrt{0.286 \times 0.714} = 0.45$.
+
+* Now, $\text{sd} = 0.064 \times 0.45 = 0.029$, or 2.9 points.
+* For May 2029, $m = 0.320$, so the shape is $\sqrt{0.320 \times 0.680} = 0.47$ and $\text{sd} = 0.106 \times 0.47 = 0.049$, or 4.9 points.
+
+#### Part 3. Fat tails
+
+A normal (bell-shaped) curve would treat big misses as almost impossible. Real polling misses, such as 1992 and 2015,
+are bigger than a normal curve allows. So the model uses a **Student-t distribution with 7 degrees of freedom**,
+scaled to have the same standard deviation. It looks almost the same in the middle but has heavier tails.
+
+| Size of miss | Chance with a normal curve | Chance with the Student-t used here |
+|---|---|---|
+| More than 1 standard deviation | 32% | 28% |
+| More than 2 standard deviations | 4.6% | 5.0% |
+| More than 3 standard deviations | 0.27% | 0.93% |
+
+A miss of three standard deviations is about three and a half times as likely as a normal curve says. Under this
+distribution, 90% of outcomes fall within 1.60 standard deviations of the centre.
+
+#### Putting it together
+
+The chart below combines all three parts for Labour. The solid line is the centre $m$, drifting from the poll average
+towards the 2024 result as the lead time grows. The shaded band is the 90% range, $m \pm 1.60\ \text{sd}$, which widens
+with time because $\kappa$ grows.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/model-fan-dark.svg">
+    <img src="docs/img/model-fan-light.svg" alt="Fan chart of Labour's share against lead time. The centre rises from 28.6% now to 32.0% at May 2029. The 90% range widens from 23.9 to 33.3% now to 24.1 to 39.9% at May 2029." width="720">
+  </picture>
+</p>
+
+| | If the vote were now | Assumed May 2029 election |
+|---|---|---|
+| Centre $m$ | 28.6% | 32.0% |
+| Standard deviation | 2.9 points | 4.9 points |
+| 90% range | 23.9% to 33.3% | 24.1% to 39.9% |
+
+This chart shows the error model for one party on its own. The full forecast draws every party at once so that their
+shares add up to 100% (step 3), so the dashboards' ranges differ slightly. The charts are drawn by
+`scripts/model_figures.py` from the fitted values in `outputs/summary.json`.
 
 ### Step 2.3. Fit $a$, $b$ and $c$
 
@@ -209,21 +312,7 @@ $$
 which is the weighted Student-t log-likelihood (with constants dropped) turned into something to minimise. The search
 uses the Nelder-Mead method.
 
-### Worked example with the current fitted values
-
-The latest run fitted $a = 0.064$, $b = 0.054$ and $c = 0.80$. Labour is on 28.6% in the poll average and won 34.7% of the
-GB vote in 2024.
-
-| | If the vote were now | Assumed May 2029 election |
-|---|---|---|
-| Lead time $L$ | about 0 years | 2.37 years |
-| $\lambda = 0.80 \times L/(L+1)$ | 0.00 | 0.56 |
-| Expected share $m = 28.6 + \lambda(34.7 - 28.6)$ | 28.6% | 32.0% |
-| $\kappa = \sqrt{a^2 + b^2 L}$ | 0.064 | 0.106 |
-| Standard deviation $\kappa\sqrt{m(1-m)}$ | 2.9 points | 4.9 points |
-
-So the "now" view expects Labour within about ±6 points of 28.6% in 95% of simulations, while the 2029 view centres
-on 32% with a much wider spread.
+The worked examples and charts in step 2.2 use the values from the latest fit, $a = 0.064$, $b = 0.054$ and $c = 0.80$.
 
 ---
 
