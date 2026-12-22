@@ -12,7 +12,7 @@ import warnings
 import numpy as np
 import pandas as pd
 
-from .config import CACHE, DATA, DEMOGRAPHICS, ELECTION_DATES, PARTIES, SOURCES
+from .config import CACHE, DATA, DEMOGRAPHICS, ELECTION_DATES, ONS_BOUNDARIES, PARTIES, SOURCES
 
 GB = PARTIES
 NI_PARTIES = ["SF", "DUP", "APNI", "SDLP", "UUP", "TUV"]
@@ -296,6 +296,33 @@ def build_geo():
     cartogram(c).to_csv(DATA / "cartogram.csv", index=False)
 
 
+def build_map(refresh=False):
+    """Boundaries for the geographic maps, from the ONS. Shared borders stay identical after simplifying."""
+    from urllib.parse import urlencode
+
+    from .geo import MAP_SOURCE, to_geojson
+    raw = CACHE / "boundaries_ons_bgc.geojson"
+    if refresh or not raw.exists():
+        CACHE.mkdir(parents=True, exist_ok=True)
+        feats = []
+        while True:
+            q = dict(where="1=1", outFields="PCON24CD,PCON24NM", outSR=4326, f="geojson", orderByFields="FID",
+                     resultOffset=len(feats), resultRecordCount=100)
+            print("downloading ONS boundaries from", len(feats))
+            with urllib.request.urlopen(ONS_BOUNDARIES + "?" + urlencode(q), timeout=300) as r:
+                page = json.loads(r.read())["features"]
+            feats += page
+            if len(page) < 100:
+                break
+        raw.write_text(json.dumps({"type": "FeatureCollection", "features": feats}))
+    feats = json.loads(raw.read_text())["features"]
+    feats = [{**f, "id": f["properties"]["PCON24CD"], "properties": {"seat": f["properties"]["PCON24NM"]}} for f in feats]
+    if len(feats) != 650 or len({f["id"] for f in feats}) != 650:
+        raise RuntimeError(f"expected 650 distinct ONS boundaries, got {len(feats)}")
+    MAP_SOURCE.write_text(json.dumps(to_geojson(feats), separators=(",", ":"), ensure_ascii=False) + "\n")
+    print("map boundaries:", MAP_SOURCE.stat().st_size // 1024, "KB")
+
+
 def _area(ring):
     r = np.array(ring)
     return abs(np.dot(r[:-1, 0], r[1:, 1]) - np.dot(r[1:, 0], r[:-1, 1])) / 2
@@ -336,8 +363,11 @@ def cartogram(c, r=1.0, iters=1100):
     return out
 
 
-def run(refresh=False, polls_only=False):
+def run(refresh=False, polls_only=False, map_only=False):
     DATA.mkdir(parents=True, exist_ok=True)
+    if map_only:
+        build_map(refresh)
+        return
     if polls_only:
         download(refresh=True, only=["polls_archive.csv", "psephology.db"])
         build_current_polls()
@@ -348,3 +378,4 @@ def run(refresh=False, polls_only=False):
     build_demographics()
     build_polls()
     build_geo()
+    build_map(refresh)
