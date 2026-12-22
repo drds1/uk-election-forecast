@@ -1,7 +1,28 @@
-# UK election forecast
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/logo-dark.svg">
+    <img src="docs/img/logo-light.svg" alt="Six Fifty logo, a semicircle of 650 seats split by a dashed line at 326" width="200">
+  </picture>
+</p>
 
-Forecasts the next UK general election in all 650 constituencies, with honest ranges, a backtest over nine past
-elections and two dashboards: a Streamlit app and a static site that GitHub Pages can host (publishing is off by default, see below).
+<h1 align="center">Six Fifty</h1>
+
+<p align="center"><b>Every seat. Every simulation. The next UK general election, forecast constituency by constituency.</b></p>
+
+<p align="center">
+  650 constituencies · thousands of simulated elections · nine past elections backtested · two dashboards
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/hero-dark.png">
+    <img src="docs/img/hero-light.png" alt="The static dashboard. A headline forecast and seat ranges beside a map of every constituency drawn to its 2024 boundary." width="900">
+  </picture>
+</p>
+
+Six Fifty forecasts the next UK general election in all 650 constituencies, with honest ranges and a backtest over nine
+past elections. It comes with two dashboards, a static site that GitHub Pages can host (publishing is off by default,
+see below) and a Streamlit app that can rerun the model on your own vote shares.
 
 **Latest run** (polls to 17 December 2026). Middle outcome, with the range holding 90% of simulations.
 
@@ -14,7 +35,7 @@ elections and two dashboards: a Streamlit app and a static site that GitHub Page
 | SNP | 32 (17-45) | 13 (4-34) |
 | Chance of a hung parliament | 62% | 31% |
 
-`outputs/` and the dashboards are refreshed by the workflow; this table is not.
+`outputs/` and the dashboards are refreshed by the workflow. This table and the screenshots are not.
 
 ## Quick start
 
@@ -36,10 +57,38 @@ python -m http.server -d site        # view the static dashboard at localhost:80
 `python -m ukge ingest --refresh` rebuilds every input from its original source. `python -m ukge ingest --map-only`
 rebuilds only the map boundaries (one download from the ONS, then cached).
 
+## What you can do with it
+
+**See what the Commons could look like.** The middle outcome as a chamber, every party's 90% range, and the chance that
+any combination of parties reaches 326.
+
+<p align="center"><img src="docs/img/commons.png" alt="Parliament chart of 650 seats with party labels" width="820"></p>
+
+**Look up any seat.** Search, filter by region or likely winner, or sort by the closest contests. Each seat shows every
+party's expected vote, its 90% range and the 2024 result.
+
+<p align="center"><img src="docs/img/constituency.png" alt="Constituency finder with a list of the closest seats and a detail panel" width="820"></p>
+
+**Check how it would have done before.** Every past election from 1987 was forecast blind, using only what was known
+beforehand. When it says 70%, it has been right about 70% of the time.
+
+<p align="center"><img src="docs/img/backtest.png" alt="Backtest table for nine elections and a calibration chart" width="820"></p>
+
 ## The maps
 
-Both dashboards open on a **geographic map**: every constituency drawn to its 2024 boundary, coloured by the most
+Both dashboards open on a **geographic map**. Every constituency is drawn to its 2024 boundary, coloured by the most
 likely winner, with closer contests paler. Northern Ireland, Orkney and Shetland are in their true positions.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/img/london-zoom.png" alt="Zoomed into London with Battersea selected and its summary showing"></td>
+    <td width="50%"><img src="docs/img/phone.png" alt="The map on a phone, geographic and equal-seats views side by side"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Zoom right into a city. Hover for a summary, click for the full detail.</sub></td>
+    <td align="center"><sub>On a phone, with the Equal seats view beside it.</sub></td>
+  </tr>
+</table>
 
 - **Projection.** British National Grid in the static site (a transverse Mercator on the Ordnance Survey's datum), and a
   transverse Mercator centred on 2°W in Streamlit. Neither uses raw longitude and latitude, so Scotland is not stretched.
@@ -65,7 +114,11 @@ the value `true` (Settings > Secrets and variables > Actions > Variables). After
 to `main` that changes `site/` republishes the page. Without the variable, pushes to `site/` do nothing.
 
 **Streamlit app (Community Cloud).** At [share.streamlit.io](https://share.streamlit.io), choose the repo and
-`app/streamlit_app.py`. It redeploys on every push, including the workflow's commits.
+`app/streamlit_app.py`. It redeploys on every push, including the workflow's commits. As well as the map it has
+regional breakdowns, a downloadable table of all 650 seats, and a scenario tab that reruns the full constituency model
+on vote shares you choose.
+
+<p align="center"><img src="docs/img/streamlit.png" alt="The Streamlit app showing the geographic map" width="760"></p>
 
 ## How the model works
 
