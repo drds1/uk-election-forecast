@@ -1,0 +1,33 @@
+# CLAUDE.md
+
+UK general election forecast: polls + hierarchical constituency model -> `outputs/` -> two dashboards.
+
+## Commands
+- `PYTHONPATH=src python -m ukge {ingest|forecast|backtest|site|all}` (or `pip install -e .`)
+- `python -m pytest -q` before every commit
+- `streamlit run app/streamlit_app.py`; `python -m http.server -d site`
+
+## Map
+- `config.py` paths, party codes, dates, source URLs, `ASSUMED_ELECTION`
+- `ingest.py` downloads to `data/cache` (ignored), writes `data/processed` (committed)
+- `national.py` poll average, error model, nation split · `features.py` seat inputs · `hier.py` Gibbs sampler
+- `simulate.py` train + simulate · `forecast.py` live run · `backtest.py` · `ni.py` · `site.py` JSON for the static page
+- `data/manual/` hand-entered polls: add new Scottish and Welsh polls here, with real published figures only
+
+## Rules
+- **No leakage.** A backtest for election T may use only results and polls dated before T. Tests enforce this; extend them if you add inputs.
+- Any modelling change needs a full backtest, compared on Brier score and coverage as well as seats called. Do not tune to one election; there are only nine.
+- Shares are 0-1 inside the model and 0-100 in CSVs, JSON and the UI.
+- `Ref` is a family: UKIP, Brexit Party, Reform UK. The Brexit Party stood down in Conservative seats in 2019, so `features._impute` fills that baseline.
+- Boundary changes: use the notional keys `2005n` and `2019n` as the *previous* result. Never join 2019 to 2024 by seat id.
+- "Middle" seats are the median of simulations. Counting each seat's favourite gives a different, larger total for the leader. Do not mix them.
+- Judgements (Great Yarmouth, Speaker, assumed date) stay labelled as judgements in code, README and both dashboards.
+- Run `site` after `forecast` or `backtest`; a test checks they match. The README results tables are updated by hand.
+- Stay neutral: describe parties identically, and make no recommendation on how to vote.
+
+## Ideas, in order of likely value
+1. Scottish and Welsh poll feed, so nothing is typed by hand
+2. Demographic slopes informed by published MRP seat estimates or poll cross-breaks, in place of history alone
+3. Wider ranges for smaller parties (coverage is 82% against a 90% target)
+4. Better vote-efficiency modelling (2024 with true shares: 77% of seats right)
+5. Local election results as a seat-level signal
