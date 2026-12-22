@@ -1,16 +1,23 @@
-# Refresh polls, rerun the forecast, commit the results and publish site/ to GitHub Pages.
-# One-off set-up: Settings > Pages > Source = "GitHub Actions".
+# Refresh polls, rerun the forecast and commit the results. Optionally publish site/ to GitHub Pages.
+#
+# Publishing is off by default. To turn it on:
+#   1. Settings > Pages > Source = "GitHub Actions" (Pages on a private repo needs a paid plan,
+#      and the published site may be public even when the repo is private).
+#   2. Settings > Secrets and variables > Actions > Variables: add ENABLE_PAGES = true.
+# With ENABLE_PAGES unset, the scheduled refresh still runs and commits, and pushes to site/ do nothing.
 name: update and publish
 on:
   schedule: [{cron: "17 6 * * 1,4"}]   # Monday and Thursday mornings
   workflow_dispatch:
   push: {branches: [main], paths: ["site/**"]}
-permissions: {contents: write, pages: write, id-token: write}
-concurrency: {group: pages, cancel-in-progress: false}
+permissions: {contents: read}
+concurrency: {group: update-and-publish, cancel-in-progress: false}
 jobs:
   update:
+    # A push only needs to republish, so skip it entirely when Pages is off.
+    if: github.event_name != 'push' || vars.ENABLE_PAGES == 'true'
     runs-on: ubuntu-latest
-    environment: {name: github-pages, url: "${{ steps.deploy.outputs.page_url }}"}
+    permissions: {contents: write}
     env: {PYTHONPATH: src}
     steps:
       - uses: actions/checkout@v4
@@ -27,8 +34,17 @@ jobs:
           git config user.email "forecast-bot@users.noreply.github.com"
           git add data/processed outputs site
           git diff --cached --quiet || (git commit -m "Update forecast" && git push)
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - if: vars.ENABLE_PAGES == 'true'
+        uses: actions/upload-pages-artifact@v3
         with: {path: site}
+
+  deploy:
+    if: vars.ENABLE_PAGES == 'true'
+    needs: update
+    runs-on: ubuntu-latest
+    permissions: {pages: write, id-token: write}
+    environment: {name: github-pages, url: "${{ steps.deploy.outputs.page_url }}"}
+    steps:
+      - uses: actions/configure-pages@v5
       - id: deploy
         uses: actions/deploy-pages@v4
