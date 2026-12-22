@@ -26,8 +26,14 @@ def load(stamp):
     s = json.loads((OUT / "summary.json").read_text())
     return s, pd.read_csv(OUT / "seats.csv", keep_default_na=False), json.loads((OUT / "backtest.json").read_text()), \
         pd.read_csv(OUT / "poll_trend.csv", parse_dates=["date"]), pd.read_csv(OUT / "history.csv", parse_dates=["date"]), \
-        pd.read_csv(OUT / "house_effects.csv"), pd.read_csv(DATA / "cartogram.csv"), \
-        json.loads((DATA / "boundaries_2024.geojson").read_text())
+        pd.read_csv(OUT / "house_effects.csv"), pd.read_csv(DATA / "cartogram.csv")
+
+
+@st.cache_data
+def shapes(stamp):
+    """2024 boundaries at screen resolution. Shared borders are simplified once, so neighbours meet exactly."""
+    from ukge.geo import MAP_SOURCE, to_geojson
+    return to_geojson(json.loads(MAP_SOURCE.read_text())["features"], tol=100, coast_tol=250, min_island=1e6, digits=4)
 
 
 @st.cache_resource(show_spinner="Fitting the constituency model (about 20 seconds, once)")
@@ -36,7 +42,7 @@ def models():
     return train("next", seed=SEEDS["forecast"])
 
 
-S, SEATS, BT, TREND, HIST, HOUSE, XY, GEO = load((OUT / "summary.json").stat().st_mtime)
+S, SEATS, BT, TREND, HIST, HOUSE, XY = load((OUT / "summary.json").stat().st_mtime)
 META, NAMES = S["meta"], S["meta"]["names"]
 nm = lambda p: NAMES.get(p, p)
 
@@ -77,25 +83,52 @@ with tabs[0]:
 
 with tabs[1]:
     a, b = st.columns(2)
-    kind = a.radio("Map", ["Equal seats", "Geographic"], horizontal=True)
+    kind = a.radio("Map", ["Geographic", "Equal seats"], horizontal=True)
     by = b.selectbox("Colour by", ["Favourite"] + [f"{nm(p)} vote share" for p in MAIN + ["SNP", "PC"]])
     M = D.merge(XY[["seat_id", "x", "y"]], on="seat_id")
-    kw = dict(hover_name="seat", hover_data={"Favourite": True, "Chance": ":.0%", "Held by": True, "x": False, "y": False, "seat_id": False})
-    if by == "Favourite":
-        colour = dict(color="Favourite", color_discrete_map={nm(p): COL[p] for p in ALL})
+    share = None if by == "Favourite" else [p for p in ALL if by.startswith(nm(p))][0]
+    if kind == "Geographic":
+        pc = lambda x: "over 99%" if x >= .995 else "under 1%" if 0 < x < .01 else f"{x:.0%}"
+        cd = np.c_[M.seat, M.Favourite, M.Chance.map(pc), M["Held by"]]
+        tip = "<b>%{customdata[0]}</b><br>%{customdata[1]} %{customdata[2]}<br>Held by %{customdata[3]}<extra></extra>"
+        line = dict(width=.4, color="white")
+        if share is None:
+            # One trace for all seats (one per party would send the boundaries once per party). Plotly ignores
+            # per-seat opacity on choropleths, so closer contests are drawn in a colour mixed towards white.
+            def pale(hexc, a):
+                c = np.array([int(hexc[i:i + 2], 16) for i in (1, 3, 5)])
+                return "#%02x%02x%02x" % tuple(np.rint(a * c + (1 - a) * 255).astype(int))
+            level = np.where(M.win_prob >= .8, 1, np.where(M.win_prob >= .6, .68, .38))
+            keys = sorted(set(zip(M.winner, level)), key=lambda k: (ALL.index(k[0]), -k[1]))
+            code = np.array([keys.index(k) for k in zip(M.winner, level)])
+            n = len(keys)
+            scale = [x for i, (p, a) in enumerate(keys) for x in ([i / n, pale(COL[p], a)], [(i + 1) / n, pale(COL[p], a)])]
+            traces = [go.Choropleth(geojson=shapes(1), locations=M.seat_id, featureidkey="id", z=code, zmin=-.5, zmax=n - .5,
+                                    colorscale=scale, showscale=False, marker=dict(line=line),
+                                    customdata=cd, hovertemplate=tip, showlegend=False)]
+            traces += [go.Scattergeo(lon=[None], lat=[None], mode="markers", name=nm(p), marker=dict(size=11, symbol="square", color=COL[p]))
+                       for p in ALL if (M.winner == p).any()]
+        else:
+            traces = [go.Choropleth(geojson=shapes(1), locations=M.seat_id, featureidkey="id", z=M[f"v_{share}"],
+                                    colorscale=["#f1f2f3", COL[share]], zmin=0, colorbar=dict(title="Vote %", thickness=12, len=.5, y=.5),
+                                    marker=dict(line=dict(width=.4, color="#c5cacd")), customdata=cd, hovertemplate=tip)]
+        fig = go.Figure(traces)
+        # Transverse Mercator centred on 2 degrees west, the same family as the British National Grid. Plotly's
+        # fitbounds does not work with this projection, so the UK's extent is given directly.
+        fig.update_geos(projection=dict(type="transverse mercator", rotation=dict(lon=-2, lat=55)),
+                        lonaxis_range=[-8.8, 2], lataxis_range=[49.8, 61], visible=False)
+        fig.update_layout(legend=dict(title="Favourite", itemclick=False, itemdoubleclick=False, y=.92))
+        st.caption("Each seat drawn to its 2024 boundary. " + ("Paler seats are closer contests. " if share is None else "")
+                   + "Large rural seats look more important on this map than they are, since each elects one MP. "
+                   "Equal seats gives every seat the same space. Scroll or pinch on the map to zoom.")
     else:
-        p = [p for p in ALL if by.startswith(nm(p))][0]
-        colour = dict(color=f"v_{p}", color_continuous_scale=["#f1f2f3", COL[p]], labels={f"v_{p}": "Vote %"})
-    if kind == "Equal seats":
+        kw = dict(hover_name="seat", hover_data={"Favourite": True, "Chance": ":.0%", "Held by": True, "x": False, "y": False, "seat_id": False})
+        colour = dict(color="Favourite", color_discrete_map={nm(p): COL[p] for p in ALL}) if share is None else \
+            dict(color=f"v_{share}", color_continuous_scale=["#f1f2f3", COL[share]], labels={f"v_{share}": "Vote %"})
         fig = px.scatter(M, x="x", y="y", **colour, **kw)
         fig.update_traces(marker=dict(size=10, line=dict(width=.5, color="white")))
         fig.update_yaxes(scaleanchor="x", visible=False)
         fig.update_xaxes(visible=False)
-    else:
-        kw["hover_data"] = {k: v for k, v in kw["hover_data"].items() if k not in ("x", "y")}
-        fig = px.choropleth(M, geojson=GEO, locations="seat_id", featureidkey="id", projection="mercator", **colour, **kw)
-        fig.update_traces(marker_line_width=.3, marker_line_color="white")
-        fig.update_geos(fitbounds="locations", visible=False)
     fig.update_layout(height=820, margin=dict(l=0, r=0, t=0, b=0))
     st.plotly_chart(fig, width="stretch")
 

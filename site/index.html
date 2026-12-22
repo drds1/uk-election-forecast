@@ -24,13 +24,14 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:14px}}
 </style></head><body>
-<style>.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:start}.figs{display:grid;gap:0;margin:22px 0}.figs div{display:grid;grid-template-columns:minmax(74px,auto) 1fr;gap:4px 16px;align-items:baseline;border-top:2px solid var(--ink);padding:9px 0}.figs b{font-size:38px;line-height:1;font-weight:800;font-stretch:112%;font-variant-numeric:tabular-nums}#map{max-height:min(86vh,820px)}#map circle{cursor:pointer}.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0}@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}</style>
+<style>.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:start}.figs{display:grid;gap:0;margin:22px 0}.figs div{display:grid;grid-template-columns:minmax(74px,auto) 1fr;gap:4px 16px;align-items:baseline;border-top:2px solid var(--ink);padding:9px 0}.figs b{font-size:38px;line-height:1;font-weight:800;font-stretch:112%;font-variant-numeric:tabular-nums}#map{max-height:min(86vh,820px)}#map circle,#map path[data-i]{cursor:pointer}#mapwrap{position:relative}#map.geo{overflow:hidden;touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none}#map.geo.drag{cursor:grabbing}#map.geo.drag path{cursor:grabbing}#map.geo path{vector-effect:non-scaling-stroke;fill-rule:evenodd;stroke-linejoin:round;stroke:var(--bg);stroke-width:.6px}#map.geo.share path[data-i]{stroke:var(--line)}#map.geo .halo{fill:none;stroke:var(--bg);stroke-width:4.5px;pointer-events:none}#map.geo .hov{fill:none;stroke:var(--ink);stroke-width:1.6px;pointer-events:none}#map.geo .sel{fill:none;stroke:var(--ink);stroke-width:2.6px;pointer-events:none}#map.geo .frame{fill:var(--bg);stroke:var(--line);stroke-width:1px}#map.zin .lbox{display:none}#map.geo .lbox{fill:none;stroke:var(--mut);stroke-width:1px;stroke-dasharray:3 3;pointer-events:none}#map text{pointer-events:none}.zoom{position:absolute;right:0;top:0;display:flex;flex-direction:column}.zoom button{width:44px;height:44px;padding:0;font-size:22px;line-height:1}.zoom button+button{border-top:0}.zoom button:disabled{color:var(--mut);cursor:default}#maphint{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:var(--ink);color:var(--bg);padding:8px 12px;font-size:14px;pointer-events:none;opacity:0;transition:opacity .2s;max-width:80%;text-align:center}#maphint.show{opacity:.94}.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0}@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}</style>
 <header class="band"><div class="in hero"><div>
 <h1 id="head">UK general election forecast</h1><p id="sub">Loading the forecast for 650 seats…</p>
 <div class="seg" role="group" aria-label="Forecast date"><button id="m-now" aria-pressed="true">If the vote were now</button><button id="m-el" aria-pressed="false">May 2029</button></div>
 <p class="sm mut" id="modenote"></p><div class="figs" id="figs"></div><h3>Seats most likely to change hands</h3><div id="flow"></div></div>
-<div><div class="bar"><label for="colour" class="sm">Colour seats by</label><select id="colour"></select></div>
-<svg id="map" role="img" aria-label="Map of 650 constituencies, one equal circle each, coloured by the party most likely to win"></svg>
+<div><div class="bar"><label for="colour" class="sm">Colour seats by</label><select id="colour"></select><div class="seg" role="group" aria-label="Map type" id="kinds"><button id="k-geo" aria-pressed="true">Geographic</button><button id="k-dot" aria-pressed="false">Equal seats</button></div></div>
+<div id="mapwrap"><svg id="map" role="img" aria-label="Map of the 650 constituencies"></svg>
+<div class="zoom" id="zoom"><button id="z-in" aria-label="Zoom in" title="Zoom in">+</button><button id="z-out" aria-label="Zoom out" title="Zoom out">−</button><button id="z-reset" aria-label="Reset zoom" title="Reset zoom"><svg viewBox="0 0 24 24" width="20" height="20" style="display:inline-block;width:20px;height:20px;vertical-align:middle" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></button></div><div id="maphint" aria-hidden="true"></div></div>
 <p class="sm mut" id="mapnote"></p></div></div></header>
 
 <style>.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:22px}.rng{position:relative;height:20px;min-width:120px}.rng i{position:absolute;top:8px;height:4px;background:color-mix(in srgb,var(--c) 45%,var(--bg))}.rng u{position:absolute;top:3px;width:4px;height:14px;background:var(--c)}.rng s{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--ink)}.hb{display:grid;grid-template-columns:minmax(0,15em) 1fr 3.2em;gap:4px 12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.hb span:nth-child(2){height:16px;background:var(--soft)}.hb i{display:block;height:100%;background:var(--ink)}.hb b{text-align:right}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.hb{grid-template-columns:1fr 3.2em}.hb span:nth-child(1){grid-column:1/-1}}</style>
@@ -67,14 +68,14 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
 <p><b>Restore Britain</b> has no 2024 vote to build on. Its support is spread like Reform UK's, and its Great Yarmouth share is a judgement based on the May 2026 county results.</p>
 <p><b>Not modelled:</b> tactical voting deals, candidates standing down, defections between parties, and local campaigns. Northern Ireland uses a simple model with no polls.</p>
 <p><b>Speaker.</b> Chorley is assumed to return the Speaker.</p></div></div>
-<p class="sm mut">Sources: UK Parliament election results database and House of Commons Library (Open Parliament Licence); PollBase by Mark Pack and {britpol} by Jack Bailey; current polls compiled from Wikipedia (CC BY-SA); Scottish and Welsh polls from Wikipedia and PollCheck; census summaries by Ralph Scott (CC BY-SA 4.0); referendum estimates by Chris Hanretty; Census 2021 and 2022 (Open Government Licence). An independent model, not affiliated with any party or pollster, and not advice on how to vote or bet.</p></div></section>
+<p class="sm mut">Sources: UK Parliament election results database and House of Commons Library (Open Parliament Licence); PollBase by Mark Pack and {britpol} by Jack Bailey; current polls compiled from Wikipedia (CC BY-SA); Scottish and Welsh polls from Wikipedia and PollCheck; census summaries by Ralph Scott (CC BY-SA 4.0); referendum estimates by Chris Hanretty; Census 2021 and 2022 (Open Government Licence); constituency boundaries from the Office for National Statistics (Open Government Licence), containing OS data © Crown copyright and database right 2024. An independent model, not affiliated with any party or pollster, and not advice on how to vote or bet.</p></div></section>
 <div id="tip" role="status"></div>
 <script>
 {
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),F=new Intl.NumberFormat('en-GB');
 const ALL=['Lab','Con','LD','Ref','SNP','PC','Grn','RB','Oth','SF','DUP','APNI','SDLP','UUP','TUV','NIoth','Spk'],BENCH=['SF','SDLP','PC','SNP','Grn','Lab','LD','APNI','Spk','Oth','NIoth','UUP','Con','DUP','TUV','Ref','RB'];
 const col=p=>`var(--${p})`,dot=p=>`<i class="i" style="--c:${col(p)}"></i>`;
-let S,D,mode='now',sel=null,shown=15,N;
+let S,D,G,mode='now',sel=null,shown=15,N,kind='geo',IX={};
 const f=()=>D.forecasts[mode],nm=p=>N[p]||p;
 const pc=x=>x>=.995?'over 99%':x>0&&x<.01?'under 1%':Math.round(x*100)+'%';
 const tip=(e,h)=>{const t=$('tip');t.innerHTML=h;t.style.display='block';const w=t.offsetWidth,q=t.offsetHeight;t.style.left=Math.max(6,Math.min(innerWidth-w-6,e.clientX+14))+'px';t.style.top=(e.clientY+q+20>innerHeight?e.clientY-q-12:e.clientY+14)+'px'},off=()=>$('tip').style.display='none';
@@ -91,12 +92,64 @@ function hero(){
 function flow(){const c={};S.forEach(d=>{if(d[mode].w!=d.h){const k=d.h+'>'+d[mode].w;c[k]=(c[k]||0)+1}});const t=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=t[0]?.[1]||1;
  $('flow').innerHTML=t.map(([k,n])=>{const[a,b]=k.split('>');return `<div class="hb" style="grid-template-columns:11.5em 1fr 2.4em"><span style="grid-column:auto">${E(short(a))} to ${E(short(b))}</span><span><i style="width:${n/mx*100}%;background:${col(b)}"></i></span><b>${n}</b></div>`}).join('')+'<p class="sm mut">Counting the favourite in each seat against its current holder.</p>'}
 
+function look(d,c,top){const q=d[mode];if(c=='hold')return[col(d.h),1];if(c!='win')return[col(c),Math.max(.05,((q.v[c]||[0])[0]/top)**1.2)];return[col(q.w),q.p[q.w]>=.8?1:q.p[q.w]>=.6?.68:.38]}
+const seatTip=d=>`<b>${E(d.n)}</b><br>${E(nm(d[mode].w))} ${pc(d[mode].p[d[mode].w])}<br>Held by ${E(nm(d.h))}`;
 function map(){
- const c=$('colour').value,xs=S.map(d=>d.x),ys=S.map(d=>d.y),x0=Math.min(...xs)-1,x1=Math.max(...xs)+1,y1=Math.max(...ys)+1,y0=Math.min(...ys)-1,v=$('map');
- v.setAttribute('viewBox',`0 0 ${x1-x0} ${y1-y0}`);const top=c=='win'?0:Math.max(...S.map(d=>c in d[mode].p?(d[mode].v[c]||[0])[0]:0),1);
- v.innerHTML=S.map((d,i)=>{const q=d[mode];let fill=col(q.w),o=q.p[q.w]>=.8?1:q.p[q.w]>=.6?.68:.38;if(c=='hold'){fill=col(d.h);o=1}else if(c!='win'){fill=col(c);o=Math.max(.05,((q.v[c]||[0])[0]/top)**1.2)}
-  return `<circle data-i="${i}" cx="${(d.x-x0).toFixed(1)}" cy="${(y1-d.y).toFixed(1)}" r=".78" fill="${fill}" fill-opacity="${o.toFixed(2)}" ${d.id==sel?'stroke="var(--ink)" stroke-width=".45"':c=='win'||c=='hold'?`stroke="${fill}" stroke-width=".1"`:'stroke="var(--line)" stroke-width=".1"'}/>`}).join('');
- $('mapnote').textContent=c=='win'?'One circle per seat. Paler circles are closer contests. Select a seat for its details.':c=='hold'?'Winner in 2024, updated for by-elections. Later defections are not shown.':`Darker means a higher expected ${nm(c)} share.`}
+ const c=$('colour').value,v=$('map'),top=c=='win'?0:Math.max(...S.map(d=>c in d[mode].p?(d[mode].v[c]||[0])[0]:0),1);
+ $('zoom').style.display=kind=='geo'?'':'none';
+ if(kind=='geo')geoMap(c,top);else{
+ v.classList.remove('geo','share');v.style.height='';const xs=S.map(d=>d.x),ys=S.map(d=>d.y),x0=Math.min(...xs)-1,x1=Math.max(...xs)+1,y1=Math.max(...ys)+1,y0=Math.min(...ys)-1;
+ v.setAttribute('viewBox',`0 0 ${x1-x0} ${y1-y0}`);v.setAttribute('aria-label','Map of 650 constituencies, one equal circle each, coloured by the party most likely to win');built=false;
+ v.innerHTML=S.map((d,i)=>{const[fill,o]=look(d,c,top);
+  return `<circle data-i="${i}" cx="${(d.x-x0).toFixed(1)}" cy="${(y1-d.y).toFixed(1)}" r=".78" fill="${fill}" fill-opacity="${o.toFixed(2)}" ${d.id==sel?'stroke="var(--ink)" stroke-width=".45"':c=='win'||c=='hold'?`stroke="${fill}" stroke-width=".1"`:'stroke="var(--line)" stroke-width=".1"'}/>`}).join('')}
+ const geo=kind=='geo',big=' Large rural seats look more important on this map than they are. Each elects one MP, the same as a small city seat. Equal seats gives every seat the same space.';
+ $('mapnote').textContent=c=='win'?(geo?'Each seat drawn to its 2024 boundary. Paler seats are closer contests. Select a seat for its details.'+big:'One circle per seat. Paler circles are closer contests. Select a seat for its details.'):c=='hold'?'Winner in 2024, updated for by-elections. Later defections are not shown.'+(geo?big:''):`Darker means a higher expected ${nm(c)} share.`+(geo?big:'')}
+
+// Geographic map: 2024 boundaries in British National Grid (site/map.json, built by ukge.geo).
+let LF=0,built=false,base=null,vb=null,lastW=0,drag=null,pinch=null,touching=0,gest=null;
+const ZMAX=30,LON=new Set();
+function geoBuild(){const v=$('map'),I=G.inset,b=I.box,k=I.k,pad=40/k,fx=I.tx+k*(b[0]-pad),fy=I.ty+k*(b[1]-pad),fw=k*(b[2]+2*pad),fh=k*(b[3]+2*pad),fs=0;
+ const P=id=>{const i=IX[id];return i==null?'':`<path data-i="${i}" d="${G.d[id]}"/>`},ol=s=>`<path id="h${s}" class="halo"/><path id="o${s}" class="hov"/><path id="sh${s}" class="halo"/><path id="s${s}" class="sel"/>`;
+ v.innerHTML=`<g>${G.seats.map(r=>P(r[0])).join('')}</g><rect class="lbox" x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}"/>${ol('M')}<rect class="frame" x="${fx}" y="${fy}" width="${fw}" height="${fh}"/><text id="ltxt" x="${fx}" font-weight="700">London</text><g transform="translate(${I.tx} ${I.ty}) scale(${k})">${I.ids.map(P).join('')}${ol('I')}</g>`;
+ v.setAttribute('aria-label','Map of the 650 constituencies drawn to their 2024 boundaries, with an enlarged inset of London');built=true;LF=fy;label()}
+function label(){const t=$('ltxt');if(!t)return;const fs=13*vb[2]/Math.max($('map').clientWidth,1);t.setAttribute('font-size',fs.toFixed(1));t.setAttribute('y',(LF-fs*.45).toFixed(1))}
+function geoMap(c,top){const v=$('map');v.classList.add('geo');v.classList.toggle('share',c!='win'&&c!='hold');
+ if(!built){fit(true);geoBuild()}
+ for(const p of v.querySelectorAll('path[data-i]')){const[fill,o]=look(S[p.dataset.i],c,top);p.setAttribute('fill',fill);p.setAttribute('fill-opacity',o.toFixed(2))}
+ outline('s',sel)}
+function outline(w,id){if(!built)return;const d=id!=null&&G.d[id]||'',inI=LON.has(id);
+ for(const s of['M','I']){const dd=s=='M'||inI?d:'';$(w+s).setAttribute('d',dd);$((w=='s'?'sh':'h')+s).setAttribute('d',dd)}}
+function fit(reset){const v=$('map'),w=v.clientWidth||600,[x,y,W,H]=G.view,h=Math.round(Math.min(innerHeight*.86,820,w*H/W));v.style.height=h+'px';lastW=w;
+ const a=w/h,old=base;base=a>W/H?[x-(H*a-W)/2,y,H*a,H]:[x,y-(W/a-H)/2,W,W/a];
+ if(reset||!vb||!old)vb=base.slice();else{const k=old[2]/vb[2],cx=vb[0]+vb[2]/2,cy=vb[1]+vb[3]/2;vb=[0,0,base[2]/k,base[3]/k];vb[0]=cx-vb[2]/2;vb[1]=cy-vb[3]/2}
+ apply()}
+function apply(){const k=Math.min(ZMAX,Math.max(1,base[2]/vb[2]));vb[2]=base[2]/k;vb[3]=base[3]/k;
+ vb[0]=Math.min(Math.max(vb[0],base[0]),base[0]+base[2]-vb[2]);vb[1]=Math.min(Math.max(vb[1],base[1]),base[1]+base[3]-vb[3]);
+ const v=$('map');v.setAttribute('viewBox',vb.map(q=>q.toFixed(1)).join(' '));v.classList.toggle('zin',k>2);label();$('z-in').disabled=k>=ZMAX-.01;$('z-out').disabled=$('z-reset').disabled=k<=1.001}
+const toSvg=(cx,cy)=>{const r=$('map').getBoundingClientRect();return[vb[0]+(cx-r.left)/r.width*vb[2],vb[1]+(cy-r.top)/r.height*vb[3]]};
+function zoomAt(f,px,py){if(px==null){px=vb[0]+vb[2]/2;py=vb[1]+vb[3]/2}const k=Math.min(ZMAX,Math.max(1,base[2]/vb[2]*f)),nw=base[2]/k,s=nw/vb[2];vb=[px-(px-vb[0])*s,py-(py-vb[1])*s,nw,base[3]/k];apply()}
+function hint(s){const h=$('maphint');h.textContent=s;h.classList.add('show');clearTimeout(hint.t);hint.t=setTimeout(()=>h.classList.remove('show'),1500)}
+function zoomUI(){const v=$('map'),geo=()=>kind=='geo'&&built,zoomed=()=>base&&base[2]/vb[2]>1.001;
+ $('z-in').onclick=()=>zoomAt(1.8);$('z-out').onclick=()=>zoomAt(1/1.8);$('z-reset').onclick=()=>{vb=base.slice();apply()};
+ v.addEventListener('wheel',e=>{if(!geo())return;if(e.ctrlKey||e.metaKey){e.preventDefault();const[x,y]=toSvg(e.clientX,e.clientY);zoomAt(Math.exp(-Math.max(-60,Math.min(60,e.deltaY*(e.deltaMode?30:1)))*.01),x,y)}else if(!(Date.now()-(zoomUI.w||0)<8000)){zoomUI.w=Date.now();hint(/Mac|iP/.test(navigator.platform)?'Hold ⌘ and scroll, pinch, or use the + button to zoom':'Hold Ctrl and scroll, or use the + button to zoom')}},{passive:false});
+ // Safari on a Mac sends trackpad pinches as gesture events rather than ctrl + wheel.
+ v.addEventListener('gesturestart',e=>{if(!geo()||touching)return;e.preventDefault();gest={k:base[2]/vb[2],p:toSvg(e.clientX,e.clientY)}});
+ v.addEventListener('gesturechange',e=>{if(!gest)return;e.preventDefault();zoomAt(gest.k*e.scale/(base[2]/vb[2]),...gest.p)});v.addEventListener('gestureend',()=>gest=null);
+ // Touch: one finger always scrolls the page; two fingers pinch and move the map.
+ const two=e=>{const[a,b]=e.touches;return{x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2,d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}};
+ v.addEventListener('touchstart',e=>{touching=e.touches.length;if(!geo())return;if(e.touches.length==2){e.preventDefault();off();const m=two(e);pinch={m,vb:vb.slice(),p:toSvg(m.x,m.y)}}},{passive:false});
+ v.addEventListener('touchmove',e=>{if(!geo())return;if(pinch&&e.touches.length==2){e.preventDefault();const m=two(e),r=v.getBoundingClientRect(),k=Math.min(ZMAX,Math.max(1,base[2]/pinch.vb[2]*m.d/Math.max(pinch.m.d,1))),nw=base[2]/k,nh=base[3]/k;
+   vb=[pinch.p[0]-(m.x-r.left)/r.width*nw,pinch.p[1]-(m.y-r.top)/r.height*nh,nw,nh];apply()}else if(e.touches.length==1&&zoomed())hint('Use two fingers to move the map')},{passive:false});
+ v.addEventListener('touchend',e=>{touching=e.touches.length;if(e.touches.length<2)pinch=null});v.addEventListener('touchcancel',()=>{touching=0;pinch=null});
+ // Mouse: drag to pan once zoomed in. Capture starts only after a real move, so a plain click still selects the seat.
+ v.addEventListener('pointerdown',e=>{if(!geo()||e.pointerType=='touch'||e.button)return;drag={x:e.clientX,y:e.clientY,vb:vb.slice(),id:e.pointerId,moved:false}});
+ v.addEventListener('pointermove',e=>{if(!drag||e.pointerId!=drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.moved&&Math.hypot(dx,dy)>4&&zoomed()){drag.moved=true;v.setPointerCapture(e.pointerId);v.classList.add('drag');off();outline('o',null)}
+  if(drag.moved){const r=v.getBoundingClientRect();vb[0]=drag.vb[0]-dx/r.width*vb[2];vb[1]=drag.vb[1]-dy/r.height*vb[3];apply()}});
+ const end=e=>{if(drag&&drag.moved){v.classList.remove('drag');try{v.releasePointerCapture(drag.id)}catch(_){};const d=drag;setTimeout(()=>{if(drag===d)drag=null},0)}else drag=null};
+ v.addEventListener('pointerup',end);v.addEventListener('pointercancel',end);
+ new ResizeObserver(()=>{if(kind=='geo'&&built&&$('map').clientWidth!=lastW){fit(false);geoBuild();map()}}).observe($('mapwrap'))}
+function setKind(k){kind=k;$('k-geo').setAttribute('aria-pressed',k=='geo');$('k-dot').setAttribute('aria-pressed',k!='geo');off();map()}
 
 function hemi(){
  const s=f().seats,tot=BENCH.map(p=>s[p].mean),fl=tot.map(Math.floor);let rest=650-fl.reduce((a,b)=>a+b,0);tot.map((t,i)=>[t-fl[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,rest).forEach(t=>fl[t[1]]++);
@@ -149,7 +202,9 @@ function back(){const B=D.backtest,A=k=>B.average.find(r=>r.national=='polls'&&r
 function house(){$('house').innerHTML='<tr><th>Pollster</th><th>Polls</th>'+WP.map(p=>`<th>${E(short(p))}</th>`).join('')+'</tr>'+D.house.map(h=>`<tr><td>${E(h.pollster)}</td><td>${h.polls}</td>${WP.map(p=>`<td>${h[p]>0?'+':''}${h[p].toFixed(1).replace('-','−')}</td>`).join('')}</tr>`).join('')}
 function all(){hero();flow();map();hemi();shown=15;filt();list();detail();sliders()}
 function filt(){const k=$('wp').value;$('wp').innerHTML='<option value="">Any favourite</option>'+ALL.filter(p=>S.some(d=>d[mode].w==p)).map(p=>`<option value="${p}">${E(nm(p))}</option>`).join('');$('wp').value=k;if($('wp').selectedIndex<0)$('wp').value=''}
-function start(){N=D.meta.names;
+function start(){N=D.meta.names;S.forEach((d,i)=>IX[d.id]=i);
+ if(G){G.d=Object.fromEntries(G.seats);G.inset.ids.forEach(i=>LON.add(i));zoomUI()}else{kind='dot';$('kinds').style.display='none'}
+ $('k-geo').onclick=()=>setKind('geo');$('k-dot').onclick=()=>setKind('dot');
  $('colour').innerHTML='<option value="win">Most likely winner</option><option value="hold">Current holder</option>'+['Lab','Con','Ref','LD','Grn','SNP','PC'].map(p=>`<option value="${p}">${E(nm(p))} vote share</option>`).join('');
  $('reg').innerHTML='<option value="">All regions</option>'+[...new Set(S.map(d=>d.r))].sort().map(r=>`<option>${E(r)}</option>`).join('');
  $('m-el').textContent=day(D.meta.assumed_election).toLocaleDateString('en-GB',{month:'long',year:'numeric'});
@@ -158,12 +213,13 @@ function start(){N=D.meta.names;
  for(const[i,m]of[['m-now','now'],['m-el','election']])$(i).onclick=()=>{mode=m;$('m-now').setAttribute('aria-pressed',m=='now');$('m-el').setAttribute('aria-pressed',m!='now');all()};
  $('colour').onchange=map;for(const i of['q','reg','wp','srt','chg'])$(i).oninput=()=>{shown=15;list()};$('more').onclick=()=>{shown+=40;list()};$('reset').onclick=sliders;
  $('list').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.id)};
- $('map').onclick=e=>{if(e.target.dataset.i)pick(S[e.target.dataset.i].id,1)};
- $('map').onpointermove=e=>{const d=S[e.target.dataset.i];d?tip(e,`<b>${E(d.n)}</b><br>${E(nm(d[mode].w))} ${pc(d[mode].p[d[mode].w])}<br>Held by ${E(nm(d.h))}`):off()};$('map').onpointerleave=off;
+ $('map').onclick=e=>{if(drag&&drag.moved)return;if(e.target.dataset.i)pick(S[e.target.dataset.i].id,1)};
+ $('map').onpointermove=e=>{if(drag&&drag.moved||pinch)return;const d=S[e.target.dataset.i];if(d){tip(e,seatTip(d));if(kind=='geo')outline('o',d.id)}else{off();if(kind=='geo')outline('o',null)}};
+ $('map').onpointerleave=()=>{off();if(kind=='geo')outline('o',null)};
  $('hemi').onpointermove=e=>{const p=e.target.dataset.p;p?tip(e,`${E(nm(p))}: ${e.target.dataset.n} on average`):off()};$('hemi').onpointerleave=off;
  $('cal').onpointermove=e=>e.target.dataset.t?tip(e,E(e.target.dataset.t)):off();$('cal').onpointerleave=off;
  all();back();house();charts();const ro=new ResizeObserver(charts);ro.observe($('polls'));
  addEventListener('claude:export',e=>e.detail.setRows('#list',S.map(d=>({Constituency:d.n,Region:d.r,'Held by':nm(d.h),Favourite:nm(d[mode].w),Chance:pc(d[mode].p[d[mode].w])}))))}
-Promise.all(['seats.json','summary.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(r=>{[S,D]=r;start()}).catch(e=>{console.error(e);$('sub').textContent='The forecast data could not be loaded. Refresh the page; if you opened the file directly, serve the folder over http instead.'});
+Promise.all([...['seats.json','summary.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()})),fetch('map.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(r=>{[S,D,G]=r;start()}).catch(e=>{console.error(e);$('sub').textContent='The forecast data could not be loaded. Refresh the page; if you opened the file directly, serve the folder over http instead.'});
 }
 </script></body></html>
