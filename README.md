@@ -1,7 +1,7 @@
 # UK election forecast
 
 Forecasts the next UK general election in all 650 constituencies, with honest ranges, a backtest over nine past
-elections and two dashboards: a Streamlit app and a static site that GitHub Pages can host for free.
+elections and two dashboards: a Streamlit app and a static site that GitHub Pages can host (publishing is off by default, see below).
 
 **Latest run** (polls to 17 December 2026). Middle outcome, with the range holding 90% of simulations.
 
@@ -37,8 +37,14 @@ python -m http.server -d site        # view the static dashboard at localhost:80
 
 ## Put it online
 
-**Static site (GitHub Pages).** Push to GitHub, then Settings > Pages > Source: *GitHub Actions*. Run the
-"update and publish" workflow once. It then refreshes polls every Monday and Thursday, reruns the model and republishes.
+**Scheduled refresh.** The "update and publish" workflow refreshes polls every Monday and Thursday, reruns the model,
+runs the tests and commits the new `outputs/` and `site/`. This works on a private repo with no further set-up.
+
+**Static site (GitHub Pages), off by default.** Publishing is switched off so that nothing goes public by accident.
+Pages on a private repo needs a paid GitHub plan, and the published site may be public even when the repo is private.
+To turn it on, set Settings > Pages > Source to *GitHub Actions*, then add a repository variable `ENABLE_PAGES` with
+the value `true` (Settings > Secrets and variables > Actions > Variables). After that, each scheduled run and each push
+to `main` that changes `site/` republishes the page. Without the variable, pushes to `site/` do nothing.
 
 **Streamlit app (Community Cloud).** At [share.streamlit.io](https://share.streamlit.io), choose the repo and
 `app/streamlit_app.py`. It redeploys on every push, including the workflow's commits.
