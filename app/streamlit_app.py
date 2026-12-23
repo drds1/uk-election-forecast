@@ -30,8 +30,7 @@ def _fresh_package():
 
 
 _fresh_package()
-from ukge.config import DATA, MAJORITY, NATIONS, OUT, PARTIES, SEEDS  # noqa: E402
-from ukge.forecast import ALL  # noqa: E402
+from ukge.config import ALL, DATA, MAJORITY, NATIONS, OUT, PARTIES, SEEDS  # noqa: E402
 
 COL = {"Con": "#0063BA", "Lab": "#E4003B", "LD": "#F29100", "Ref": "#12B6CF", "Grn": "#02964F", "SNP": "#D9B700",
        "PC": "#3F8F86", "RB": "#5A5FB0", "Oth": "#8B9197", "Spk": "#6B7278", "SF": "#3E7A72", "DUP": "#D46A4C",
@@ -50,9 +49,8 @@ def load(stamp):
 
 @st.cache_data
 def shapes(stamp):
-    """2024 boundaries at screen resolution. Shared borders are simplified once, so neighbours meet exactly."""
-    from ukge.geo import MAP_SOURCE, to_geojson
-    return to_geojson(json.loads(MAP_SOURCE.read_text())["features"], tol=100, coast_tol=250, min_island=1e6, digits=4)
+    """2024 boundaries for the map, simplified ahead of time by `python -m ukge site` (see ukge.geo)."""
+    return json.loads((OUT / "map_shapes.geojson").read_text())
 
 
 @st.cache_resource(show_spinner="Loading the constituency model")
@@ -79,9 +77,12 @@ st.caption(f"{META['n_polls']} polls to {pd.Timestamp(META['polls_to']):%d %B %Y
 st.caption("**Six Fifty**, by [drds1](https://github.com/drds1/uk-election-forecast). Reuse the forecasts and charts freely under "
            "[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with the credit \"Six Fifty forecast by drds1\". "
            "Not affiliated with any party or pollster.")
-tabs = st.tabs(["Parliament", "Map", "Constituencies", "Regions", "Scenario", "Polls", "Backtest"])
+# Only the chosen section is built. Tabs would rebuild every section, the map included, on every click, which made
+# the app crawl on Streamlit Community Cloud.
+SECTIONS = ["Parliament", "Map", "Constituencies", "Regions", "Scenario", "Polls", "Backtest"]
+section = st.segmented_control("Section", SECTIONS, default="Parliament", key="section", label_visibility="collapsed") or "Parliament"
 
-with tabs[0]:
+if section == "Parliament":
     c = st.columns(4)
     c[0].metric("Hung parliament", f"{F['hung']:.0%}")
     for x, p in zip(c[1:], sorted(["Lab", "Con", "Ref"], key=lambda p: -F["seats"][p]["median"])):
@@ -105,7 +106,7 @@ with tabs[0]:
                 hide_index=True, width="stretch", column_config={"Chance": st.column_config.ProgressColumn(format="percent", min_value=0, max_value=1)})
     b.caption("Arithmetic only. It does not mean these parties would work together. Sinn Féin does not take its seats, so a working majority is slightly lower.")
 
-with tabs[1]:
+if section == "Map":
     a, b = st.columns(2)
     kind = a.radio("Map", ["Geographic", "Equal seats"], horizontal=True)
     by = b.selectbox("Colour by", ["Favourite"] + [f"{nm(p)} vote share" for p in MAIN + ["SNP", "PC"]])
@@ -127,13 +128,13 @@ with tabs[1]:
             code = np.array([keys.index(k) for k in zip(M.winner, level)])
             n = len(keys)
             scale = [x for i, (p, a) in enumerate(keys) for x in ([i / n, pale(COL[p], a)], [(i + 1) / n, pale(COL[p], a)])]
-            traces = [go.Choropleth(geojson=shapes(1), locations=M.seat_id, featureidkey="id", z=code, zmin=-.5, zmax=n - .5,
+            traces = [go.Choropleth(geojson=shapes((OUT / "map_shapes.geojson").stat().st_mtime), locations=M.seat_id, featureidkey="id", z=code, zmin=-.5, zmax=n - .5,
                                     colorscale=scale, showscale=False, marker=dict(line=line),
                                     customdata=cd, hovertemplate=tip, showlegend=False)]
             traces += [go.Scattergeo(lon=[None], lat=[None], mode="markers", name=nm(p), marker=dict(size=11, symbol="square", color=COL[p]))
                        for p in ALL if (M.winner == p).any()]
         else:
-            traces = [go.Choropleth(geojson=shapes(1), locations=M.seat_id, featureidkey="id", z=M[f"v_{share}"],
+            traces = [go.Choropleth(geojson=shapes((OUT / "map_shapes.geojson").stat().st_mtime), locations=M.seat_id, featureidkey="id", z=M[f"v_{share}"],
                                     colorscale=["#f1f2f3", COL[share]], zmin=0, colorbar=dict(title="Vote %", thickness=12, len=.5, y=.5),
                                     marker=dict(line=dict(width=.4, color="#c5cacd")), customdata=cd, hovertemplate=tip)]
         fig = go.Figure(traces)
@@ -156,7 +157,7 @@ with tabs[1]:
     fig.update_layout(height=820, margin=dict(l=0, r=0, t=0, b=0))
     st.plotly_chart(fig, width="stretch")
 
-with tabs[2]:
+if section == "Constituencies":
     seat = st.selectbox("Constituency", sorted(D.seat), index=None, placeholder="Type a name")
     if seat:
         r = D[D.seat == seat].iloc[0]
@@ -180,14 +181,14 @@ with tabs[2]:
                  hide_index=True, width="stretch", height=560, column_config={"Chance": st.column_config.ProgressColumn(format="percent", min_value=0, max_value=1)})
     st.download_button("Download all 650 seats (CSV)", D.drop(columns=["Favourite", "Held by", "Chance"]).to_csv(index=False), f"uk-forecast-{mode}.csv")
 
-with tabs[3]:
+if section == "Regions":
     st.write("**Average seats by region**")
     st.dataframe(D.groupby("region")[["p_" + p for p in ALL]].sum().rename(columns=lambda c: nm(c[2:])).round(1).loc[:, lambda x: x.max() > .4], width="stretch")
     st.write("**Average vote share by region, %** (weighted by votes cast in 2024)")
     v = D.set_index("region")[["v_" + p for p in PARTIES + ["RB"]]].mul(D.set_index("region").valid24, axis=0).groupby("region").sum()
     st.dataframe(v.div(D.groupby("region").valid24.sum(), axis=0).rename(columns=lambda c: nm(c[2:])).round(1).drop("Northern Ireland"), width="stretch")
 
-with tabs[4]:
+if section == "Scenario":
     st.write("Set Great Britain vote shares and run the full constituency model on them. Scotland and Wales move in line with the GB change; "
              "the result assumes these shares are exactly right, so ranges show constituency uncertainty only.")
     c = st.columns(5)
@@ -223,7 +224,7 @@ with tabs[4]:
         st.dataframe(o, hide_index=True)
         st.caption("Great Britain only: Northern Ireland's 18 seats are not affected.")
 
-with tabs[5]:
+if section == "Polls":
     ln = TREND.melt("date", MAIN + ["RB"], "p", "share").dropna()
     fig = px.line(ln.assign(Party=ln.p.map(nm)), x="date", y="share", color="Party", color_discrete_map={nm(p): COL[p] for p in ALL}, labels={"share": "Poll average, %", "date": ""})
     st.plotly_chart(fig, width="stretch")
@@ -234,7 +235,7 @@ with tabs[5]:
     st.write("**Average gap between each pollster and the trend, in points** (last nine months)")
     st.dataframe(HOUSE.rename(columns={p: nm(p) for p in MAIN} | {"pollster": "Pollster", "polls": "Polls"}), hide_index=True)
 
-with tabs[6]:
+if section == "Backtest":
     st.write("Each election is forecast using only earlier elections and polls published before the vote.")
     av = pd.DataFrame(BT["average"])
     av["Method"] = av.method.map({"model": "This model", "uns": "Uniform swing", "gbm": "Boosted trees"})

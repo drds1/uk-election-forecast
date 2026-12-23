@@ -7,9 +7,9 @@ moved between general elections from 2010 to 2024.
 import numpy as np
 import pandas as pd
 
-from .config import DATA
+from .config import DATA, NI_PARTIES
 
-P = ["SF", "DUP", "APNI", "SDLP", "UUP", "TUV", "NIoth"]
+P = NI_PARTIES
 PARTY_SD, SEAT_SD = 0.045, 0.055
 
 

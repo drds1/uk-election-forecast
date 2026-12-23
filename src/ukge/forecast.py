@@ -5,14 +5,13 @@ import numpy as np
 import pandas as pd
 
 from .backtest import national_inputs
-from .config import ASSUMED_ELECTION, DATA, MAJORITY, NAMES, OUT, PARTIES, SEEDS
+from .config import ALL, ASSUMED_ELECTION, DATA, MAJORITY, NAMES, OUT, PARTIES, SEEDS
 from .features import by_election_signal, results, shares
 from .national import average_at, error_history, fit_error, load_national, load_polls
 from .ni import P as NI_P
 from .ni import simulate_ni
 from .simulate import save_models, simulate, train
 
-ALL = ["Con", "Lab", "LD", "Ref", "Grn", "SNP", "PC", "RB", "Oth", "Spk"] + NI_P
 # Judgement, not estimated: Rupert Lowe's seat. His local party won every county division there in
 # May 2026 with over 40% in each. Mean and standard deviation of his share.
 LOWE = ("Great Yarmouth", 0.42, 0.08)

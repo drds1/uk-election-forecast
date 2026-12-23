@@ -58,9 +58,10 @@ def test_map_has_exactly_one_shape_per_seat():
     assert sorted(m["inset"]["ids"]) == sorted(s["id"] for s in seats if s["r"] == "London")
 
 
-def test_map_boundaries_are_complete_and_wound_for_d3():
-    from ukge.geo import MAP_SOURCE
-    g = json.loads(MAP_SOURCE.read_text())["features"]
+@pytest.mark.parametrize("which", ["MAP_SOURCE", "APP_SHAPES"])
+def test_map_boundaries_are_complete_and_wound_for_d3(which):
+    import ukge.geo
+    g = json.loads(getattr(ukge.geo, which).read_text())["features"]
     seats = json.loads((ROOT / "site/seats.json").read_text())
     assert sorted(f["id"] for f in g) == sorted(s["id"] for s in seats)
     assert sum(f["id"].startswith("N") for f in g) == 18

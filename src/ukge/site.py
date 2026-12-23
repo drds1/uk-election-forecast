@@ -3,8 +3,7 @@ import json
 
 import pandas as pd
 
-from .config import DATA, OUT, ROOT
-from .forecast import ALL
+from .config import ALL, DATA, OUT, ROOT
 from .geo import build as build_map
 
 

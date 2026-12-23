@@ -10,6 +10,9 @@ OUT = ROOT / "outputs"                   # model outputs read by both dashboards
 # "Ref" is a party *family*: UKIP (2010-17), UKIP + Brexit Party (2019), Reform UK (2024-).
 PARTIES = ["Con", "Lab", "LD", "Ref", "Grn", "SNP", "PC", "Oth"]
 NATIONS = ["England", "Scotland", "Wales"]
+NI_PARTIES = ["SF", "DUP", "APNI", "SDLP", "UUP", "TUV", "NIoth"]
+# Every code that can win a seat, in display order: GB parties, Restore Britain, the Speaker, then Northern Ireland.
+ALL = ["Con", "Lab", "LD", "Ref", "Grn", "SNP", "PC", "RB", "Oth", "Spk"] + NI_PARTIES
 SEEDS = {"forecast": 20261222, "backtest": 7}
 
 NAMES = {

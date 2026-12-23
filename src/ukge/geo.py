@@ -6,6 +6,8 @@ Two products, both built without simplifying any polygon on its own:
   2024 boundaries (generalised, clipped to the coastline). Lightly simplified, WGS84.
 * site/map.json, written by `site`: one SVG path per seat in British National Grid coordinates,
   plus the placement of the London inset.
+* outputs/map_shapes.geojson, also written by `site`: coarser WGS84 shapes for the Streamlit app's Plotly map,
+  so the app does no simplifying of its own.
 
 Each is made in three steps:
 
@@ -25,9 +27,10 @@ from collections import defaultdict
 
 import numpy as np
 
-from .config import DATA, ROOT
+from .config import DATA, OUT, ROOT
 
 MAP_SOURCE = DATA / "boundaries_2024_map.geojson"
+APP_SHAPES = OUT / "map_shapes.geojson"   # for the Streamlit app
 UNIT = 100              # metres per path unit in site/map.json, which holds integers
 TOLERANCE = 100         # Douglas-Peucker tolerance in metres for borders between seats
 COAST_TOLERANCE = 250   # and for coastline, which only one seat uses
@@ -220,10 +223,23 @@ def to_geojson(features, tol=50, coast_tol=150, min_island=2e5, digits=4):
         signed = np.sum(a[:, 0] * np.roll(a[:, 1], -1) - np.roll(a[:, 0], -1) * a[:, 1])
         return r[::-1] if (signed > 0) == outer else r
 
+    def clean(r):
+        # Round first, then drop repeats. Rounding can squash a tiny ring flat, and a flat ring has no winding.
+        q = [(round(x, digits), round(y, digits)) for x, y in r]
+        q = [pt for k, pt in enumerate(q) if pt != q[k - 1]]
+        return q if len(set(q)) >= 3 and np.sum(np.array(q)[:, 0] * np.roll(np.array(q)[:, 1], -1)
+                                                 - np.roll(np.array(q)[:, 0], -1) * np.array(q)[:, 1]) != 0 else None
+
     out = []
     for f in features:
-        cs = [[[[round(x, digits), round(y, digits)] for x, y in wind(r, j == 0) + wind(r, j == 0)[:1]]
-               for j, r in enumerate(poly)] for poly in polys[f["id"]]]
+        cs = []
+        for poly in polys[f["id"]]:
+            rings = [clean(r) for r in poly]
+            if rings[0] is None:                 # the outer ring vanished, so the whole polygon goes
+                continue
+            cs.append([[list(pt) for pt in wind(r, j == 0) + wind(r, j == 0)[:1]]
+                       for j, r in enumerate(rings) if r is not None])
+        assert cs, f"{f['id']} lost every polygon when rounded"
         out.append({"type": "Feature", "id": f["id"], "properties": f.get("properties", {}),
                     "geometry": {"type": "MultiPolygon", "coordinates": cs}})
     return {"type": "FeatureCollection", "features": out}
@@ -280,4 +296,6 @@ def build(seats, path=None):
         seats=[[sid, svg_path(rings[sid], top)] for sid in sorted(rings, key=lambda s: order.get(s, 1e9))])
     path = path or ROOT / "site" / "map.json"
     path.write_text(json.dumps(out, separators=(",", ":")) + "\n")
+    APP_SHAPES.write_text(json.dumps(to_geojson(gj["features"], tol=150, coast_tol=350, min_island=2e6, digits=3),
+                                     separators=(",", ":"), ensure_ascii=False) + "\n")
     return out
