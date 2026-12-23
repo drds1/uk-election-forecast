@@ -21,7 +21,10 @@ def _fresh_package():
     import hashlib
     stamp = hashlib.sha256(b"".join(f.read_bytes() for f in sorted((ROOT / "src" / "ukge").glob("*.py")))).hexdigest()
     loaded = [m for m in sys.modules if m == "ukge" or m.startswith("ukge.")]
-    if loaded and getattr(sys, "_ukge_stamp", None) != stamp:
+    previous = getattr(sys, "_ukge_stamp", None)
+    # Only when this server has seen different source before. A first run keeps whatever is already imported, which
+    # matters when the app shares a process with other code, as it does under pytest.
+    if loaded and previous is not None and previous != stamp:
         for name in loaded:
             del sys.modules[name]
         st.cache_data.clear()

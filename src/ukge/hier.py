@@ -40,6 +40,8 @@ def design(y0, delta, ybar, demo, held, second, bye):
 
 class PartyModel:
     def __init__(self, iters=1500, burn=400, seed=0):
+        if iters <= burn:
+            raise ValueError(f"iters ({iters}) must exceed burn ({burn}), or no posterior draws are kept")
         self.iters, self.burn, self.rng = iters, burn, np.random.default_rng(seed)
 
     def fit(self, blocks):

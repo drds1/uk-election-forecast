@@ -49,7 +49,7 @@ past elections. It comes with two dashboards, a [static site on GitHub Pages](ht
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -e . pytest
+pip install -e ".[dev]"
 streamlit run app/streamlit_app.py            # processed data and outputs are committed
 ```
 
@@ -58,7 +58,7 @@ python -m ukge ingest --polls-only   # refresh polls and by-elections
 python -m ukge forecast              # about 1 minute
 python -m ukge backtest              # about 4 minutes
 python -m ukge site                  # rebuild the static dashboard's data and map
-python -m pytest
+python -m pytest -q                  # 81 tests, about a minute
 python -m http.server -d site        # view the static dashboard at localhost:8000
 ```
 
@@ -191,6 +191,48 @@ elections; 2005 leaves out Scotland, redrawn that year; there is no 2020-23 poll
 - Not modelled: pacts, candidates standing down, tactical voting campaigns, defections, local issues, leader ratings.
 - Current polls depend on one volunteer-run archive of Wikipedia's tables. If it stops, add rows to `data/processed/polls_current.csv` or point
   `SOURCES` elsewhere. Scottish and Welsh polls are typed into `data/manual/polls_nations.csv` and **need adding by hand**.
+
+## Tests and coverage
+
+81 tests run in about a minute with `python -m pytest -q`, and on every push and pull request in the "tests" workflow,
+whose run page shows a coverage table. Add `--cov=ukge` for a coverage report locally.
+
+| Module | What it does | Coverage |
+|---|---|---|
+| `national.py` | Poll average, polling-error model, nation split | 100% |
+| `hier.py` | Hierarchical model and Gibbs sampler | 100% |
+| `geo.py` | Map projection, shared-border simplification, map files | 100% |
+| `site.py` | Static dashboard data | 100% |
+| `ni.py` | Northern Ireland | 100% |
+| `simulate.py` | Training and seat simulation | 99% |
+| `features.py` | Seat inputs | 97% |
+| `cli.py` | Command line | 97% |
+| `forecast.py` | Live forecast run | 95% |
+| `backtest.py` | Backtest | 93% |
+| `ingest.py` | Downloads and data building | 29% |
+| **Total** | | **84%** (98% without `ingest.py`) |
+
+What the tests check:
+
+- **Against reality.** Seat totals match the official results for 2010 to 2024, and the backtest reproduces the real
+  2017 result.
+- **No leakage.** Backtests and the error model never see polls or results from after the election being forecast.
+- **Known answers.** The poll average, firm damping, the error-model fit and the Gibbs sampler are each run on
+  synthetic data with a known right answer, and must recover it.
+- **Things that must always hold.** Shares add up to 1, nations add up to Great Britain, ranges contain their middle,
+  neighbouring seats share identical borders, and every seat has exactly one shape on the map.
+- **Reproducibility.** Rebuilding the static site and the map reproduces the committed files byte for byte.
+- **The Streamlit app.** Every section runs in both forecast modes, the headline figures match the forecast, and a
+  scenario runs the full model.
+- **No side effects.** A safety check fails the whole run if any test changes a committed output or data file.
+
+`ingest.py` is mostly untested on purpose, because testing it would mean downloading from outside services. Its pure
+helpers and safety checks (truncated downloads, a boundary file without all 650 seats) are tested.
+
+## Contributing
+
+Contributions are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to set up, the rules every change must
+follow (no leakage, real data only, backtest any modelling change, stay neutral) and how to propose a change.
 
 ## Credit and licence
 

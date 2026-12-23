@@ -4,7 +4,7 @@ UK general election forecast: polls + hierarchical constituency model -> `output
 
 ## Commands
 - `PYTHONPATH=src python -m ukge {ingest|forecast|backtest|site|all}` (or `pip install -e .`). `ingest --map-only` rebuilds only the map boundaries
-- `python -m pytest -q` before every commit
+- `python -m pytest -q` before every commit (about a minute). `--cov=ukge` adds coverage. `tests/conftest.py` fails the run if a test writes to outputs/, site/ or data/
 - `streamlit run app/streamlit_app.py`; `python -m http.server -d site`
 
 ## Map

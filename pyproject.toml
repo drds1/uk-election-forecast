@@ -11,6 +11,9 @@ license = {text = "AGPL-3.0-or-later"}
 authors = [{name = "drds1"}]
 dynamic = ["dependencies"]
 
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=7"]
+
 [tool.setuptools.dynamic]
 dependencies = { file = ["requirements.txt"] }
 
@@ -20,3 +23,11 @@ where = ["src"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["ukge"]
+omit = ["*/ukge/__main__.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

@@ -3,9 +3,16 @@ on: [push, pull_request]
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      COVERAGE_CORE: sysmon   # Python 3.12's low-overhead monitoring, so coverage does not slow the numeric loops
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
-      - run: pip install -r requirements.txt pytest
-      - run: python -m pytest -q
+      - run: pip install -e ".[dev]"
+      - run: python -m pytest -q --cov=ukge --cov-report=term-missing --cov-report=markdown:coverage.md
+      - name: Coverage summary
+        if: always()
+        run: |
+          echo "## Test coverage" >> "$GITHUB_STEP_SUMMARY"
+          cat coverage.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "No coverage report was produced." >> "$GITHUB_STEP_SUMMARY"
