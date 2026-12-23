@@ -138,7 +138,7 @@ if section == "Parliament":
     fig = go.Figure(go.Bar(x=big["median"], y=big.Party, orientation="h", marker_color=big.code.map(COL), text=big["median"], textposition="inside", insidetextanchor="start",
                            error_x=dict(type="data", symmetric=False, array=big.hi - big["median"], arrayminus=big["median"] - big.lo, color="#888"),
                            hovertemplate="%{y}: %{x} seats<extra></extra>"))
-    fig.add_vline(MAJORITY, line_dash="dash", annotation_text="326 for a majority")
+    fig.add_vline(MAJORITY, line_dash="dash", line_color="#8b9197", annotation_text="326 for a majority")
     fig.update_layout(height=430, margin=dict(l=0, r=0, t=30, b=0), xaxis_title="Seats: middle outcome and 90% range")
     st.plotly_chart(fig, width="stretch")
     a, b = st.columns(2)
@@ -273,7 +273,7 @@ if section == "Polls":
     st.plotly_chart(fig, width="stretch")
     h = HIST[HIST.party.isin(["Lab", "Con", "Ref", "LD", "SNP"])]
     fig = px.line(h.assign(Party=h.party.map(nm)), x="date", y="median", color="Party", color_discrete_map={nm(p): COL[p] for p in ALL}, labels={"median": "Seats if the vote were then", "date": ""})
-    fig.add_hline(MAJORITY, line_dash="dash")
+    fig.add_hline(MAJORITY, line_dash="dash", line_color="#8b9197")
     st.plotly_chart(fig, width="stretch")
     st.write("**Average gap between each pollster and the trend, in points** (last nine months)")
     st.dataframe(HOUSE.rename(columns={p: nm(p) for p in MAIN} | {"pollster": "Pollster", "polls": "Polls"}), hide_index=True)
