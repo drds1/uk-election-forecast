@@ -16,4 +16,9 @@ and writing under CC BY 4.0 ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)). The data
 | 2024 constituency boundaries for the maps | [ONS Open Geography Portal](https://geoportal.statistics.gov.uk/), Westminster Parliamentary Constituencies (July 2024) Boundaries UK BGC | Open Government Licence v3.0. Source: Office for National Statistics licensed under the OGL. Contains OS data © Crown copyright and database right 2024. Northern Ireland boundaries contain LPS Intellectual Property © Crown copyright and database right 2024 |
 | Scottish tenure and qualifications; simplified 2024 boundaries | [gennytracks](https://github.com/NathanielJames97/gennytracks); NRS; boundaries from Automatic Knowledge | OGL; boundaries CC BY 4.0. Contains OS data (Crown copyright) |
 
+## Fonts
+
+The Streamlit app ships the Archivo typeface (`app/static/Archivo.ttf`), copyright 2020 The Archivo Project Authors,
+under the SIL Open Font License 1.1 (`app/static/Archivo-OFL.txt`).
+
 `data/processed` contains derivatives of CC BY-SA material, so treat that folder as CC BY-SA 4.0.

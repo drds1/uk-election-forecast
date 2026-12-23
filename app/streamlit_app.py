@@ -36,7 +36,28 @@ COL = {"Con": "#0063BA", "Lab": "#E4003B", "LD": "#F29100", "Ref": "#12B6CF", "G
        "PC": "#3F8F86", "RB": "#5A5FB0", "Oth": "#8B9197", "Spk": "#6B7278", "SF": "#3E7A72", "DUP": "#D46A4C",
        "APNI": "#E2B322", "SDLP": "#2AA82C", "UUP": "#48A5EE", "TUV": "#4C78A8", "NIoth": "#8B9197"}
 MAIN = ["Lab", "Con", "Ref", "LD", "Grn"]
-st.set_page_config("UK election forecast", layout="wide")
+st.set_page_config("Six Fifty · UK general election forecast", page_icon=str(ROOT / "app" / "static" / "icon.png"), layout="wide")
+SITE, REPO = "https://drds1.github.io/uk-election-forecast/", "https://github.com/drds1/uk-election-forecast"
+# The logo is used as a CSS mask filled with the page's text colour, so it suits light and dark themes.
+# (Streamlit strips inline SVG from HTML.)
+import base64  # noqa: E402
+LOGO_URL = "data:image/svg+xml;base64," + base64.b64encode((ROOT / "docs" / "img" / "logo-light.svg").read_bytes()).decode()
+STYLE = """<style>
+.sf-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 24px;flex-wrap:wrap;padding:4px 0 16px;
+  border-bottom:6px solid currentColor;margin-bottom:6px}
+.sf-brand{display:flex;align-items:center;gap:16px}
+.sf-logo{width:82px;height:42px;flex:none;background:currentColor;-webkit-mask:url(LOGO) center/contain no-repeat;mask:url(LOGO) center/contain no-repeat}
+.sf-name{font-family:Archivo,Arial,sans-serif;font-weight:800;font-stretch:112%;font-size:42px;line-height:1;letter-spacing:-.01em}
+.sf-tag{font-size:15px;opacity:.72;margin-top:6px}
+.sf-links{display:flex;gap:8px;flex-wrap:wrap}
+.sf-links a{border:1.5px solid currentColor;border-radius:6px;padding:7px 13px;font-weight:650;font-size:14px;text-decoration:none;
+  color:inherit;white-space:nowrap}
+.sf-links a:hover{background:rgba(128,128,128,.12)}
+.sf-headline{font-family:Archivo,Arial,sans-serif;font-weight:800;font-stretch:112%;font-size:clamp(26px,3.2vw,38px);line-height:1.1;
+  margin:18px 0 4px;text-wrap:balance}
+.sf-foot{border-top:2px solid currentColor;margin-top:28px;padding-top:14px;font-size:13.5px;line-height:1.6;color:inherit}
+.sf-foot a{color:inherit}
+</style>""".replace("LOGO", LOGO_URL)
 
 
 @st.cache_data
@@ -65,34 +86,56 @@ S, SEATS, BT, TREND, HIST, HOUSE, XY = load((OUT / "summary.json").stat().st_mti
 META, NAMES = S["meta"], S["meta"]["names"]
 nm = lambda p: NAMES.get(p, p)
 
-st.title("UK general election forecast")
-mode = st.radio("Forecast", ["now", "election"], horizontal=True, label_visibility="collapsed",
-                format_func=lambda m: "If the vote were now" if m == "now" else f"Projected to {pd.Timestamp(META['assumed_election']):%B %Y}")
+st.html(STYLE + f"""<div class="sf-head"><div class="sf-brand"><div class="sf-logo"></div><div><div class="sf-name">Six Fifty</div>
+<div class="sf-tag">UK general election forecast, every seat and every simulation · by drds1</div></div></div>
+<nav class="sf-links"><a href="{SITE}" target="_blank">Dashboard</a><a href="{REPO}/blob/main/MODEL.md" target="_blank">How it works</a>
+<a href="{REPO}" target="_blank">GitHub</a></nav></div>""")
+
+ELECTION = f"{pd.Timestamp(META['assumed_election']):%B %Y}"
+mode = st.segmented_control("Forecast", ["now", "election"], default="now", key="mode",
+                            format_func=lambda m: "If the vote were now" if m == "now" else f"Projected to {ELECTION}") or "now"
 F = S["forecasts"][mode]
 D = SEATS[SEATS["mode"] == mode].copy()
 D["Favourite"], D["Held by"] = D.winner.map(nm), D.holder.map(nm)
 D["Chance"] = D.win_prob
-st.caption(f"{META['n_polls']} polls to {pd.Timestamp(META['polls_to']):%d %B %Y}. {F['draws']:,} simulated elections. "
-           + ("A snapshot of opinion, not a prediction of the next election." if mode == "now" else "The date is an assumption and the uncertainty is large."))
-st.caption("**Six Fifty**, by [drds1](https://github.com/drds1/uk-election-forecast). Reuse the forecasts and charts freely under "
-           "[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with the credit \"Six Fifty forecast by drds1\". "
-           "Not affiliated with any party or pollster.")
+
+
+def headline(f, now):
+    """The same wording rules as the static dashboard's headline."""
+    big = max(f["largest"], key=f["largest"].get)
+    n, m, sure = nm(big), f["majority"][big], "would" if f["largest"][big] > .8 else "might"
+    if m > .75:
+        return f"{n} {'would probably' if now else 'is likely to'} win a majority"
+    if m > .5:
+        return f"{n} is more likely than not to win a majority"
+    aux = f"{sure} be the largest party" if now else f"{'is favoured' if sure == 'would' else 'is narrowly favoured'} to be the largest party"
+    return f"{n} {aux}, but {'a majority looks unlikely' if m < .2 else 'a majority is less likely than not'}"
+
+
+st.html(f'<div class="sf-headline">{headline(F, mode == "now")}</div>')
+st.caption(f"Based on {META['n_polls']} polls up to {pd.Timestamp(META['polls_to']):%-d %B %Y} and {F['draws']:,} simulated elections. "
+           + ("A snapshot of opinion, not a prediction of the next election." if mode == "now"
+              else "Assumes a vote in " + ELECTION + ". The date is an assumption and the uncertainty is large."))
 # Only the chosen section is built. Tabs would rebuild every section, the map included, on every click, which made
 # the app crawl on Streamlit Community Cloud.
 SECTIONS = ["Parliament", "Map", "Constituencies", "Regions", "Scenario", "Polls", "Backtest"]
-section = st.segmented_control("Section", SECTIONS, default="Parliament", key="section", label_visibility="collapsed") or "Parliament"
+section = st.segmented_control("Explore", SECTIONS, default="Parliament", key="section") or "Parliament"
 
 if section == "Parliament":
     c = st.columns(4)
-    c[0].metric("Hung parliament", f"{F['hung']:.0%}")
+    with c[0].container(border=True, height="stretch"):
+        st.metric("Hung parliament", f"{F['hung']:.0%}")
+        st.caption("Chance that no party reaches 326 seats.")
     for x, p in zip(c[1:], sorted(["Lab", "Con", "Ref"], key=lambda p: -F["seats"][p]["median"])):
         q = F["seats"][p]
-        x.metric(f"{nm(p)} seats", q["median"], f"{q['median'] - META['seats2024'].get(p, 0):+d} on 2024")
-        x.caption(f"90% range {q['lo']} to {q['hi']}. Majority chance {F['majority'][p]:.0%}.")
+        with x.container(border=True, height="stretch"):
+            # Changes are shown in grey: red and green would read as bad and good, which is not neutral.
+            st.metric(f"{nm(p)} seats", q["median"], f"{q['median'] - META['seats2024'].get(p, 0):+d} on 2024", delta_color="off")
+            st.caption(f"90% range {q['lo']} to {q['hi']}. Majority chance {F['majority'][p]:.0%}.")
     show = [p for p in ALL if F["seats"][p]["hi"] > 0]
     t = pd.DataFrame([dict(Party=nm(p), code=p, **F["seats"][p], y24=META["seats2024"].get(p, 0), vote=F["vote"].get(p, {}).get("mean")) for p in show])
     big = t[t.hi >= 5].iloc[::-1]
-    fig = go.Figure(go.Bar(x=big["median"], y=big.Party, orientation="h", marker_color=big.code.map(COL), text=big["median"], textposition="inside",
+    fig = go.Figure(go.Bar(x=big["median"], y=big.Party, orientation="h", marker_color=big.code.map(COL), text=big["median"], textposition="inside", insidetextanchor="start",
                            error_x=dict(type="data", symmetric=False, array=big.hi - big["median"], arrayminus=big["median"] - big.lo, color="#888"),
                            hovertemplate="%{y}: %{x} seats<extra></extra>"))
     fig.add_vline(MAJORITY, line_dash="dash", annotation_text="326 for a majority")
@@ -108,7 +151,7 @@ if section == "Parliament":
 
 if section == "Map":
     a, b = st.columns(2)
-    kind = a.radio("Map", ["Geographic", "Equal seats"], horizontal=True)
+    kind = a.segmented_control("Map", ["Geographic", "Equal seats"], default="Geographic", key="kind") or "Geographic"
     by = b.selectbox("Colour by", ["Favourite"] + [f"{nm(p)} vote share" for p in MAIN + ["SNP", "PC"]])
     M = D.merge(XY[["seat_id", "x", "y"]], on="seat_id")
     share = None if by == "Favourite" else [p for p in ALL if by.startswith(nm(p))][0]
@@ -189,8 +232,8 @@ if section == "Regions":
     st.dataframe(v.div(D.groupby("region").valid24.sum(), axis=0).rename(columns=lambda c: nm(c[2:])).round(1).drop("Northern Ireland"), width="stretch")
 
 if section == "Scenario":
-    st.write("Set Great Britain vote shares and run the full constituency model on them. Scotland and Wales move in line with the GB change; "
-             "the result assumes these shares are exactly right, so ranges show constituency uncertainty only.")
+    st.write("Set Great Britain vote shares and run the full constituency model on them. Scotland and Wales move in line with the GB change. "
+             "The result assumes these shares are exactly right, so ranges show constituency uncertainty only.")
     c = st.columns(5)
     want = {p: c[i].number_input(nm(p), 0.0, 60.0, float(round(F["vote"][p]["mean"])), 0.5) for i, p in enumerate(MAIN)}
     if sum(want.values()) > 97:
@@ -242,7 +285,7 @@ if section == "Backtest":
     st.dataframe(av.rename(columns={"national": "National shares from", "correct": "Seats right, %", "seat_error": "Seats misallocated", "share_mae": "Vote error, pts",
                                     "brier": "Brier score", "covered": "Totals in 90% range", "of": "Out of"})
                  [["National shares from", "Method", "Seats right, %", "Seats misallocated", "Vote error, pts", "Brier score", "Totals in 90% range", "Out of"]], hide_index=True, width="stretch")
-    st.caption("'truth' feeds in the real national result, which tests the constituency model without polling error. Averages cover nine elections; the early-poll rows cover fewer.")
+    st.caption("'truth' feeds in the real national result, which tests the constituency model without polling error. Averages cover nine elections, and the early-poll rows cover fewer.")
     e = st.selectbox("Election", list(BT["seats"])[::-1])
     x = BT["seats"][e]
     st.dataframe(pd.DataFrame([{"Party": nm(p), "Low (5%)": int(x["lo"][p]), "Middle": int(x["median"][p]), "High (95%)": int(x["hi"][p]), "Uniform swing": int(x["uns"][p]), "Actual": x["actual"][p]}
@@ -252,3 +295,12 @@ if section == "Backtest":
                      go.Scatter(x=cal.p, y=cal.won, mode="markers", marker=dict(size=11, color=COL["Lab"]), text=cal.n, hovertemplate="Given %{x:.0%}, happened %{y:.0%} (%{text} cases)<extra></extra>", showlegend=False)])
     fig.update_layout(height=460, width=520, xaxis_title="Chance the model gave", yaxis_title="How often it happened", xaxis_tickformat=".0%", yaxis_tickformat=".0%")
     st.plotly_chart(fig, width="content")
+
+
+st.html(f"""<div class="sf-foot"><b>Six Fifty</b>, by <a href="https://github.com/drds1" target="_blank">drds1</a>.
+Reuse the forecasts, charts and maps freely under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>
+with the credit "Six Fifty forecast by drds1" and a link to <a href="{REPO}" target="_blank">github.com/drds1/uk-election-forecast</a>.
+Code under the <a href="{REPO}/blob/main/LICENSE" target="_blank">GNU AGPL v3.0</a>.<br>
+An independent model, not affiliated with any party or pollster, and not advice on how to vote or bet. Sources: UK Parliament
+and House of Commons Library results, PollBase, Wikipedia poll tables, census summaries and ONS boundaries, listed in full in
+<a href="{REPO}/blob/main/DATA_LICENCES.md" target="_blank">DATA_LICENCES.md</a>.</div>""")

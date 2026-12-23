@@ -133,7 +133,19 @@ the next visitor waits about a minute while it wakes. As well as the map it has
 regional breakdowns, a downloadable table of all 650 seats, and a scenario tab that reruns the full constituency model
 on vote shares you choose.
 
-<p align="center"><img src="docs/img/streamlit.png" alt="The Streamlit app showing the geographic map" width="760"></p>
+<table>
+  <tr>
+    <td width="50%"><a href="https://six-fifty.streamlit.app/"><picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/img/streamlit-dark.png">
+      <img src="docs/img/streamlit-light.png" alt="The Six Fifty app. A headline, a choice between the vote now and May 2029, a bar of sections to explore, and cards with each party's seats and range.">
+    </picture></a></td>
+    <td width="50%"><a href="https://six-fifty.streamlit.app/"><img src="docs/img/streamlit-scenario.png" alt="The app's Scenario section, with vote shares entered for five parties and the resulting seat ranges from the full constituency model."></a></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Pick the vote now or May 2029, then explore by section.</sub></td>
+    <td align="center"><sub>Scenario: set your own vote shares and rerun the full constituency model.</sub></td>
+  </tr>
+</table>
 
 ## How the model works
 

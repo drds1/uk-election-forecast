@@ -1,0 +1,48 @@
+# Look of the Streamlit app, matched to the static dashboard (site/index.html): Archivo type, ink on white,
+# outlined controls. Accents are neutral ink so the interface itself carries no party colour.
+
+[server]
+enableStaticServing = true          # serves app/static/ (the Archivo font and the icon)
+
+[client]
+toolbarMode = "minimal"             # hide developer options from visitors
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+font = "Archivo, Arial, sans-serif"
+headingFont = "Archivo, Arial, sans-serif"
+headingFontWeights = [800, 750, 700, 650, 600, 600]
+baseFontSize = 15
+metricValueFontWeight = 800
+baseRadius = "6px"
+buttonRadius = "6px"
+showWidgetBorder = true
+linkUnderline = true
+paddingTop = "1.5rem"
+
+[[theme.fontFaces]]
+family = "Archivo"
+url = "app/static/Archivo.ttf"
+weight = "100 900"
+
+[theme.light]
+primaryColor = "#111417"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f1f2f3"
+textColor = "#111417"
+linkColor = "#111417"
+borderColor = "#d5d9dc"
+dataframeBorderColor = "#e3e6e8"
+dataframeHeaderBackgroundColor = "#f1f2f3"
+
+[theme.dark]
+primaryColor = "#f1f3f4"
+backgroundColor = "#101214"
+secondaryBackgroundColor = "#1b1f22"
+textColor = "#f1f3f4"
+linkColor = "#f1f3f4"
+borderColor = "#33393e"
+dataframeBorderColor = "#2a2f33"
+dataframeHeaderBackgroundColor = "#1b1f22"
