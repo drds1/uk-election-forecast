@@ -13,7 +13,7 @@ UK general election forecast: polls + hierarchical constituency model -> `output
 - `national.py` poll average, error model, nation split · `features.py` seat inputs · `hier.py` Gibbs sampler
 - `simulate.py` train + simulate · `forecast.py` live run · `backtest.py` · `ni.py` · `site.py` JSON for the static page
 - `geo.py` map geometry: British National Grid projection, shared-border simplification, writes `site/map.json`
-- `MODEL.md` explains every equation step by step. Update it with any modelling change; its section 2 charts come from `python scripts/model_figures.py`
+- `MODEL.md` explains every equation step by step. Update it with any modelling change. Its charts come from `python scripts/model_figures.py`
 - `data/manual/` hand-entered polls: add new Scottish and Welsh polls here, with real published figures only
 
 ## Rules
@@ -25,9 +25,10 @@ UK general election forecast: polls + hierarchical constituency model -> `output
 - "Middle" seats are the median of simulations. Counting each seat's favourite gives a different, larger total for the leader. Do not mix them.
 - Judgements (Great Yarmouth, Speaker, assumed date) stay labelled as judgements in code, README and both dashboards.
 - Run `site` after `forecast` or `backtest`; a test checks they match. The README results tables are updated by hand.
-- Maps: simplify shared borders once (`geo.simplify`), never polygon by polygon, or gaps open between neighbours. GeoJSON for Plotly needs outer rings clockwise (a test checks). `boundaries_2024_map.geojson` (ONS) is for maps only; the model reads `boundaries_2024.geojson`, so do not swap them.
-- The static map is geographic by default with an "Equal seats" option; keep the note that big rural seats look more important than they are.
+- Maps: simplify shared borders once (`geo.simplify`), never polygon by polygon, or gaps open between neighbours. GeoJSON for Plotly needs outer rings clockwise (a test checks). `boundaries_2024_map.geojson` (ONS) is for maps only. The model reads `boundaries_2024.geojson`, so do not swap them.
+- The static map is geographic by default with an "Equal seats" option. Keep the note that big rural seats look more important than they are.
 - Stay neutral: describe parties identically, and make no recommendation on how to vote.
+- Credit: keep "Six Fifty, by drds1" and the CC BY 4.0 credit line on both dashboards and in the README. Code is AGPL-3.0-or-later. Forecasts, charts and docs are CC BY 4.0 (`LICENSE-CONTENT.md`).
 
 ## Ideas, in order of likely value
 1. Scottish and Welsh poll feed, so nothing is typed by hand

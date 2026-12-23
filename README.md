@@ -15,6 +15,7 @@
 
 <p align="center">
   <a href="https://drds1.github.io/uk-election-forecast/"><b>Open the live dashboard →</b></a>
+  &nbsp;·&nbsp; <a href="https://six-fifty.streamlit.app/"><b>Run your own scenarios in the app →</b></a>
   &nbsp;·&nbsp; <a href="MODEL.md">How the model works</a>
 </p>
 
@@ -28,7 +29,8 @@
 </p>
 
 Six Fifty forecasts the next UK general election in all 650 constituencies, with honest ranges and a backtest over nine
-past elections. It comes with two dashboards, a [static site on GitHub Pages](https://drds1.github.io/uk-election-forecast/) and a Streamlit app that can rerun the model on your own vote shares.
+past elections. It comes with two dashboards, a [static site on GitHub Pages](https://drds1.github.io/uk-election-forecast/) and a
+[Streamlit app](https://six-fifty.streamlit.app/) that can rerun the model on your own vote shares.
 
 **Latest run** (polls to 17 December 2026). Middle outcome, with the range holding 90% of simulations.
 
@@ -124,8 +126,10 @@ variables > Actions > Variables). Without the variable, the scheduled refresh st
 nothing. Pages on a private repo needs a paid GitHub plan, and the published site may be public even when the repo is
 private.
 
-**Streamlit app (Community Cloud).** At [share.streamlit.io](https://share.streamlit.io), choose the repo and
-`app/streamlit_app.py`. It redeploys on every push, including the workflow's commits. As well as the map it has
+**Streamlit app (Community Cloud).** This repo's app runs at **[six-fifty.streamlit.app](https://six-fifty.streamlit.app/)**.
+It redeploys on every push, including the workflow's commits. To run your own copy, choose the repo and
+`app/streamlit_app.py` at [share.streamlit.io](https://share.streamlit.io). After a quiet spell the app sleeps, and
+the next visitor waits about a minute while it wakes. As well as the map it has
 regional breakdowns, a downloadable table of all 650 seats, and a scenario tab that reruns the full constituency model
 on vote shares you choose.
 
@@ -176,4 +180,21 @@ elections; 2005 leaves out Scotland, redrawn that year; there is no 2020-23 poll
 - Current polls depend on one volunteer-run archive of Wikipedia's tables. If it stops, add rows to `data/processed/polls_current.csv` or point
   `SOURCES` elsewhere. Scottish and Welsh polls are typed into `data/manual/polls_nations.csv` and **need adding by hand**.
 
-Not affiliated with any party or pollster. Not betting advice. Code: MIT. Data: see [DATA_LICENCES.md](DATA_LICENCES.md).
+## Credit and licence
+
+Six Fifty is by **[drds1](https://github.com/drds1)**. You are welcome to use the forecasts, charts and maps, in news
+reports, articles, posts or research, as long as you credit them with this line.
+
+> Six Fifty forecast by drds1, https://github.com/drds1/uk-election-forecast
+
+- **Forecasts, charts, dashboards and writing** are licensed under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Anyone may reuse them, including commercially, but only
+  with that credit. Details in [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
+- **Code** is licensed under the [GNU AGPL v3.0 or later](LICENSE). Anyone who copies or adapts it, including to run
+  it as a website or service, must keep this copyright notice and publish their own source code under the same licence.
+- **Data** from other sources keeps its own terms. See [DATA_LICENCES.md](DATA_LICENCES.md).
+- **The Six Fifty name and logo** may be used only to credit this project.
+
+To cite it in academic work, use GitHub's "Cite this repository" button, which reads [CITATION.cff](CITATION.cff).
+
+Copyright © 2026 drds1. Not affiliated with any party or pollster. Not betting advice.

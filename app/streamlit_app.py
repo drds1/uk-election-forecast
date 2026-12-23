@@ -55,6 +55,9 @@ D["Favourite"], D["Held by"] = D.winner.map(nm), D.holder.map(nm)
 D["Chance"] = D.win_prob
 st.caption(f"{META['n_polls']} polls to {pd.Timestamp(META['polls_to']):%d %B %Y}. {F['draws']:,} simulated elections. "
            + ("A snapshot of opinion, not a prediction of the next election." if mode == "now" else "The date is an assumption and the uncertainty is large."))
+st.caption("**Six Fifty**, by [drds1](https://github.com/drds1/uk-election-forecast). Reuse the forecasts and charts freely under "
+           "[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with the credit \"Six Fifty forecast by drds1\". "
+           "Not affiliated with any party or pollster.")
 tabs = st.tabs(["Parliament", "Map", "Constituencies", "Regions", "Scenario", "Polls", "Backtest"])
 
 with tabs[0]:

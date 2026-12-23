@@ -1,6 +1,7 @@
 # Data sources and licences
 
-The MIT licence covers the code only. The data keeps its own terms.
+The code is licensed under the GNU AGPL v3.0 or later ([LICENSE](LICENSE)), and the project's own forecasts, charts
+and writing under CC BY 4.0 ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)). The data below keeps its own terms.
 
 | Data | Source | Terms |
 |---|---|---|

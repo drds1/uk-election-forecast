@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use these forecasts, charts or code, please credit them as below."
+title: "Six Fifty: a constituency-by-constituency forecast of the next UK general election"
+authors:
+  - name: "drds1"
+    website: "https://github.com/drds1"
+repository-code: "https://github.com/drds1/uk-election-forecast"
+url: "https://drds1.github.io/uk-election-forecast/"
+license: AGPL-3.0-or-later
+type: software
+keywords:
+  - UK general election
+  - election forecast
+  - polling
+  - Bayesian hierarchical model
+date-released: "2026-12-23"
