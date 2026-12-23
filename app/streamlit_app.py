@@ -10,7 +10,26 @@ import plotly.graph_objects as go
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
+
+
+def _fresh_package():
+    """Streamlit reloads this script when the repo changes, but not the ukge package it imports from src/. A long-running
+    server (Streamlit Community Cloud, after a push) would keep the old code and fail on anything new. When the package's
+    source changes, drop the old modules and the caches built from them."""
+    import hashlib
+    stamp = hashlib.sha256(b"".join(f.read_bytes() for f in sorted((ROOT / "src" / "ukge").glob("*.py")))).hexdigest()
+    loaded = [m for m in sys.modules if m == "ukge" or m.startswith("ukge.")]
+    if loaded and getattr(sys, "_ukge_stamp", None) != stamp:
+        for name in loaded:
+            del sys.modules[name]
+        st.cache_data.clear()
+        st.cache_resource.clear()
+    sys._ukge_stamp = stamp
+
+
+_fresh_package()
 from ukge.config import DATA, MAJORITY, NATIONS, OUT, PARTIES, SEEDS  # noqa: E402
 from ukge.forecast import ALL  # noqa: E402
 
