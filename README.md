@@ -14,15 +14,21 @@
 </p>
 
 <p align="center">
+  <a href="https://drds1.github.io/uk-election-forecast/"><b>Open the live dashboard →</b></a>
+  &nbsp;·&nbsp; <a href="MODEL.md">How the model works</a>
+</p>
+
+<p align="center">
+  <a href="https://drds1.github.io/uk-election-forecast/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/img/hero-dark.png">
-    <img src="docs/img/hero-light.png" alt="The static dashboard. A headline forecast and seat ranges beside a map of every constituency drawn to its 2024 boundary." width="900">
-  </picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/img/hero-dark.png">
+      <img src="docs/img/hero-light.png" alt="The static dashboard. A headline forecast and seat ranges beside a map of every constituency drawn to its 2024 boundary." width="900">
+    </picture>
+  </a>
 </p>
 
 Six Fifty forecasts the next UK general election in all 650 constituencies, with honest ranges and a backtest over nine
-past elections. It comes with two dashboards, a static site that GitHub Pages can host (publishing is off by default,
-see below) and a Streamlit app that can rerun the model on your own vote shares.
+past elections. It comes with two dashboards, a [static site on GitHub Pages](https://drds1.github.io/uk-election-forecast/) and a Streamlit app that can rerun the model on your own vote shares.
 
 **Latest run** (polls to 17 December 2026). Middle outcome, with the range holding 90% of simulations.
 
@@ -107,11 +113,16 @@ likely winner, with closer contests paler. Northern Ireland, Orkney and Shetland
 **Scheduled refresh.** The "update and publish" workflow refreshes polls every Monday and Thursday, reruns the model,
 runs the tests and commits the new `outputs/` and `site/`. This works on a private repo with no further set-up.
 
-**Static site (GitHub Pages), off by default.** Publishing is switched off so that nothing goes public by accident.
-Pages on a private repo needs a paid GitHub plan, and the published site may be public even when the repo is private.
-To turn it on, set Settings > Pages > Source to *GitHub Actions*, then add a repository variable `ENABLE_PAGES` with
-the value `true` (Settings > Secrets and variables > Actions > Variables). After that, each scheduled run and each push
-to `main` that changes `site/` republishes the page. Without the variable, pushes to `site/` do nothing.
+**Static site (GitHub Pages).** This repo publishes the static dashboard at
+**[drds1.github.io/uk-election-forecast](https://drds1.github.io/uk-election-forecast/)**. Each scheduled run and each
+push to `main` that changes `site/` republishes it. To republish without rerunning the forecast, run the "update and
+publish" workflow by hand with *refresh* unticked.
+
+In a fork, publishing is off until you switch it on, so that nothing goes public by accident. Set Settings > Pages >
+Source to *GitHub Actions*, then add a repository variable `ENABLE_PAGES` with the value `true` (Settings > Secrets and
+variables > Actions > Variables). Without the variable, the scheduled refresh still runs and pushes to `site/` do
+nothing. Pages on a private repo needs a paid GitHub plan, and the published site may be public even when the repo is
+private.
 
 **Streamlit app (Community Cloud).** At [share.streamlit.io](https://share.streamlit.io), choose the repo and
 `app/streamlit_app.py`. It redeploys on every push, including the workflow's commits. As well as the map it has

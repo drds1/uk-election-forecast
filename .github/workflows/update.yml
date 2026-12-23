@@ -5,10 +5,13 @@
 #      and the published site may be public even when the repo is private).
 #   2. Settings > Secrets and variables > Actions > Variables: add ENABLE_PAGES = true.
 # With ENABLE_PAGES unset, the scheduled refresh still runs and commits, and pushes to site/ do nothing.
+# A manual run with refresh = false republishes the committed site/ without rerunning the forecast.
 name: update and publish
 on:
   schedule: [{cron: "17 6 * * 1,4"}]   # Monday and Thursday mornings
   workflow_dispatch:
+    inputs:
+      refresh: {description: "Refresh polls and rerun the forecast before publishing", type: boolean, default: true}
   push: {branches: [main], paths: ["site/**"]}
 permissions: {contents: read}
 concurrency: {group: update-and-publish, cancel-in-progress: false}
@@ -23,7 +26,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
-      - if: github.event_name != 'push'
+      - if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh)
         run: |
           pip install -r requirements.txt pytest
           python -m ukge ingest --polls-only
