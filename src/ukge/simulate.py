@@ -60,6 +60,31 @@ def train(target, use_leave=True, seed=0, iters=1500):
             for i, p in enumerate(PARTIES)}
 
 
+def save_models(models, path):
+    """Store fitted models so the Streamlit app can simulate without refitting (a minute locally, far longer
+    on a small cloud machine)."""
+    import io
+    import zipfile
+    # Written by hand rather than with np.savez so the bytes depend only on the models (no timestamps). The file then
+    # changes in git only when the fitted models do, not on every scheduled forecast run.
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for p, m in sorted(models.items()):
+            for k, v in sorted(m.state().items()):
+                buf = io.BytesIO()
+                np.lib.format.write_array(buf, np.asarray(v), allow_pickle=False)
+                z.writestr(zipfile.ZipInfo(f"{p}__{k}.npy", date_time=(1980, 1, 1, 0, 0, 0)), buf.getvalue(),
+                           compress_type=zipfile.ZIP_DEFLATED)
+
+
+def load_models(path):
+    with np.load(path, allow_pickle=False) as z:
+        parts = {}
+        for key in z.files:
+            p, k = key.split("__", 1)
+            parts.setdefault(p, {})[k] = z[key]
+    return {p: PartyModel.from_state(s) for p, s in parts.items()}
+
+
 @dataclass
 class Simulation:
     seats: pd.DataFrame       # one row per seat (index seat_id)

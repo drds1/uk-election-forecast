@@ -78,3 +78,14 @@ def test_british_national_grid_projection():
     from ukge.geo import to_bng
     e, n = to_bng(-0.124625, 51.500729)                        # Big Ben, published grid reference TQ 30268 79640
     assert abs(e - 530268) < 15 and abs(n - 179640) < 15
+
+
+def test_saved_models_load_and_round_trip(tmp_path):
+    """The Streamlit app simulates scenarios from outputs/models.npz instead of refitting."""
+    from ukge.simulate import load_models, save_models
+    models = load_models(OUT / "models.npz")
+    assert sorted(models) == sorted(PARTIES)
+    for m in models.values():
+        assert m.d["sigma"].shape[0] > 500 and m.d["B"].shape[1] == m.K and m.d["fixed"].shape[1] == 5
+    save_models(models, tmp_path / "again.npz")
+    assert (tmp_path / "again.npz").read_bytes() == (OUT / "models.npz").read_bytes()

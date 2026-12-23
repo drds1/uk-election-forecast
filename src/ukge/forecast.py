@@ -10,7 +10,7 @@ from .features import by_election_signal, results, shares
 from .national import average_at, error_history, fit_error, load_national, load_polls
 from .ni import P as NI_P
 from .ni import simulate_ni
-from .simulate import simulate, train
+from .simulate import save_models, simulate, train
 
 ALL = ["Con", "Lab", "LD", "Ref", "Grn", "SNP", "PC", "RB", "Oth", "Spk"] + NI_P
 # Judgement, not estimated: Rupert Lowe's seat. His local party won every county division there in
@@ -207,6 +207,7 @@ def run(D=4000, history=True, verbose=True):
     cur = polls[polls.end > "2024-07-04"]
     asof = cur.end.max()
     models = train("next", seed=SEEDS["forecast"])
+    save_models(models, OUT / "models.npz")       # lets the Streamlit app's scenario tab skip refitting
     base = baseline_2024()
     lead = max((pd.Timestamp(ASSUMED_ELECTION) - asof).days, 1)
     summaries, frames = {}, []

@@ -36,10 +36,12 @@ def shapes(stamp):
     return to_geojson(json.loads(MAP_SOURCE.read_text())["features"], tol=100, coast_tol=250, min_island=1e6, digits=4)
 
 
-@st.cache_resource(show_spinner="Fitting the constituency model. This takes about a minute the first time, then a few seconds.")
+@st.cache_resource(show_spinner="Loading the constituency model")
 def models():
-    from ukge.simulate import train
-    return train("next", seed=SEEDS["forecast"])
+    """The models fitted by the latest forecast run. Refitting here would take minutes on a small cloud machine."""
+    from ukge.simulate import load_models, train
+    path = OUT / "models.npz"
+    return load_models(path) if path.exists() else train("next", seed=SEEDS["forecast"])
 
 
 S, SEATS, BT, TREND, HIST, HOUSE, XY = load((OUT / "summary.json").stat().st_mtime)

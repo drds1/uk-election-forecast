@@ -102,6 +102,20 @@ class PartyModel:
         self.n, self._X = n, None
         return self
 
+    def state(self):
+        """Everything a simulation needs from a fitted model, as plain arrays."""
+        out = {"K": np.array(self.K)} | {"d_" + k: v for k, v in self.d.items()}
+        return out | ({"resid": self.resid} if self.resid is not None else {})
+
+    @classmethod
+    def from_state(cls, s):
+        """Rebuild a fitted model from `state()` without refitting."""
+        m = cls()
+        m.K = int(s["K"])
+        m.d = {k[2:]: np.asarray(v) for k, v in s.items() if k.startswith("d_")}
+        m.resid = np.asarray(s["resid"]) if "resid" in s else None
+        return m
+
     def new_election(self, D, R, rng):
         """Posterior draws, with fresh election-specific effects for an election not yet held."""
         i = rng.integers(0, len(self.d["sigma"]), D)
