@@ -51,4 +51,7 @@ rerun.
 
 ## Changes to this plan
 
-None yet.
+1. **Before any backtest was run**, the simulated field was changed from "scaled to average variance 1" to "variance
+   exactly 1 in every seat" (a correlation matrix). A CAR field's variance differs between seats, so the first version
+   would have moved noise from seats with many neighbours to seats with few, not only correlated it. The fix keeps every
+   seat's noise exactly as the current model fits it, as the plan intends.

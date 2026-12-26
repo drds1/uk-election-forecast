@@ -98,7 +98,8 @@ class PartyModel:
         self.d = {k: np.array(v) for k, v in draws.items()}
         mean = self._sum / (self.iters - self.burn)
         # Standardised leftovers: resampled later so that simulated seats keep realistic fat tails.
-        res = np.concatenate([b["z"] - X @ mean for X, b in zip(self._X, blocks)]) if blocks else np.zeros(0)
+        self.block_resid = [b["z"] - X @ mean for X, b in zip(self._X, blocks)]   # per election, for diagnostics
+        res = np.concatenate(self.block_resid) if blocks else np.zeros(0)
         self.resid = res / res.std() if len(res) > 300 else None
         self.election_effects = [mean[nf + K + e * (K + R + 1):][:K] for e in range(nE)]
         self.n, self._X = n, None

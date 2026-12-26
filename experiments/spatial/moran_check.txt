@@ -1,0 +1,46 @@
+Moran's I of the current model's leftover errors (scaled units), by party and election.
+Positive = neighbouring seats miss together. p = share of 999 shuffles with at least as much clustering.
+
+party election  seats  morans_i     p
+  Con     2010    630     0.105 0.001
+  Con     2015    631     0.099 0.001
+  Con     2017    631     0.102 0.001
+  Con     2019    630     0.144 0.001
+  Con     2024    630     0.207 0.001
+  Lab     2010    630     0.021 0.179
+  Lab     2015    631     0.134 0.001
+  Lab     2017    631     0.115 0.001
+  Lab     2019    630     0.121 0.001
+  Lab     2024    631     0.094 0.001
+   LD     2010    631     0.011 0.298
+   LD     2015    631     0.080 0.001
+   LD     2017    629     0.122 0.001
+   LD     2019    610     0.102 0.001
+   LD     2024    630     0.108 0.001
+  Ref     2010    554     0.108 0.001
+  Ref     2015    613     0.186 0.001
+  Ref     2017    362     0.049 0.084
+  Ref     2019    272     0.335 0.001
+  Ref     2024    586     0.180 0.001
+  Grn     2010    315     0.037 0.130
+  Grn     2015    564     0.139 0.001
+  Grn     2017    454     0.012 0.290
+  Grn     2019    487     0.104 0.002
+  Grn     2024    615     0.164 0.001
+  SNP     2010     59     0.026 0.284
+  SNP     2015     59     0.066 0.154
+  SNP     2017     59    -0.046 0.628
+  SNP     2019     59     0.074 0.127
+  SNP     2024     57     0.117 0.067
+   PC     2010     40    -0.125 0.847
+   PC     2015     40    -0.015 0.444
+   PC     2017     40     0.021 0.295
+   PC     2019     36     0.065 0.170
+   PC     2024     31    -0.088 0.665
+  Oth     2010    344     0.017 0.340
+  Oth     2015    301     0.092 0.023
+  Oth     2017    151    -0.005 0.472
+  Oth     2019    126    -0.081 0.815
+  Oth     2024    259     0.003 0.438
+
+21 of 40 party-elections show clustering at the 5% level. Median Moran's I 0.093.

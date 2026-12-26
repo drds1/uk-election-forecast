@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 from .config import DEMOGRAPHICS, NATIONS, PAIRS, PARTIES
-from .features import by_election_signal, by_election_winners, nation_shares, results, seat_table, shares
+from .features import boundaries, by_election_signal, by_election_winners, nation_shares, results, seat_table, shares
 from .hier import PartyModel, design
 
 REGIONS = ["South East", "West Midlands", "North West", "East Midlands", "London", "Yorkshire and The Humber",
@@ -51,13 +51,21 @@ def training_blocks(party, target, use_leave):
         z = (Y1[party].to_numpy() - Y0[party].to_numpy() - delta) / s
         k = ok.to_numpy()
         out.append(dict(election=nxt, F=F[k], c=c[k], demo=d[DEMOGRAPHICS].to_numpy()[k],
-                        region=d.region.map(RCODE).to_numpy()[k], z=np.clip(z[k], -1.2, 1.2)))
+                        region=d.region.map(RCODE).to_numpy()[k], z=np.clip(z[k], -1.2, 1.2),
+                        ids=d.index.to_numpy()[k], boundaries=boundaries(nxt)))
     return out
 
 
-def train(target, use_leave=True, seed=0, iters=1500):
-    return {p: PartyModel(iters=iters, seed=seed + i).fit(training_blocks(p, target, use_leave))
-            for i, p in enumerate(PARTIES)}
+def train(target, use_leave=True, seed=0, iters=1500, spatial=False):
+    """spatial=True adds the experimental neighbour-correlation fit (ukge.spatial, branch model-spatial)."""
+    models = {}
+    for i, p in enumerate(PARTIES):
+        blocks = training_blocks(p, target, use_leave)
+        m = models[p] = PartyModel(iters=iters, seed=seed + i).fit(blocks)
+        if spatial:
+            from .spatial import fit_car
+            m.spatial = fit_car(blocks, m.block_resid)
+    return models
 
 
 def save_models(models, path):
@@ -128,7 +136,14 @@ def simulate(prev, nxt, models, nation_draws, gb_draws, standing=None, use_leave
             mu += f[:, [4]] * bye[p].to_numpy() / s
             mu += t["demo"] @ demo.T + t["region"][:, rc] + t["level"][:, None] * c
             if noise:
-                mu += t["sigma"][:, None] * models[p].noise((D, S), rng)
+                sp = getattr(models[p], "spatial", None)
+                eps = models[p].noise((D, S), rng)
+                if sp and boundaries(nxt) in ("2010", "2024"):
+                    # Rearrange the same noise so neighbouring seats miss together. Each seat's variance is unchanged.
+                    from .spatial import unit_field, weights
+                    L = unit_field(weights(boundaries(nxt), list(d.index)), sp["rho"])
+                    eps = np.sqrt(sp["share"]) * (rng.standard_normal((D, S)) @ L.T) + np.sqrt(1 - sp["share"]) * eps
+                mu += t["sigma"][:, None] * eps
             x = x + s * mu
         x = np.maximum(x, 0.002 if p != "Oth" else 0.004)
         out[:, :, j] = np.where(standing[p].to_numpy(), x, 0)
