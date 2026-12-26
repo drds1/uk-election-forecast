@@ -47,6 +47,7 @@ python -m pytest -q --cov=ukge --cov-report=term-missing      # with a coverage 
 | `tests/test_national.py` | The poll average, the nation split and the polling-error fit, on synthetic inputs with known answers |
 | `tests/test_geo.py` | Map geometry: shared borders, island dropping, winding and reproducible map files |
 | `tests/test_pipeline.py` | The forecast run, the site build, Northern Ireland, the command line, the backtest and ingest helpers |
+| `tests/test_status.py` | The status display, its lamp limits and one light per seat |
 | `tests/test_app.py` | Every section of the Streamlit app in both forecast modes, and a scenario run |
 | `tests/conftest.py` | Fails the whole run if any test changes a committed file in `outputs/`, `site/` or `data/` |
 

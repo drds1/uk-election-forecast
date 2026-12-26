@@ -82,6 +82,13 @@ beforehand. When it says 70%, it has been right about 70% of the time.
 
 <p align="center"><img src="docs/img/backtest.png" alt="Backtest table for nine elections and a calibration chart" width="820"></p>
 
+## The status display
+
+Both dashboards have a **live status display**. The background holds one light per constituency, and the closest contests
+blink. A strip near the top shows the age of the latest poll and forecast run, the backtest calibration and range coverage,
+and how much the poll average moves each week. A hollow, blinking lamp marks a check outside its limit. The animation can be
+paused, and it stays still for anyone whose device asks for reduced motion.
+
 ## The maps
 
 Both dashboards open on a **geographic map**. Every constituency is drawn to its 2024 boundary, coloured by the most
@@ -194,7 +201,7 @@ elections; 2005 leaves out Scotland, redrawn that year; there is no 2020-23 poll
 
 ## Tests and coverage
 
-81 tests run in about a minute with `python -m pytest -q`, and on every push and pull request in the "tests" workflow,
+88 tests run in about a minute with `python -m pytest -q`, and on every push and pull request in the "tests" workflow,
 whose run page shows a coverage table. Add `--cov=ukge` for a coverage report locally.
 
 | Module | What it does | Coverage |
@@ -203,6 +210,7 @@ whose run page shows a coverage table. Add `--cov=ukge` for a coverage report lo
 | `hier.py` | Hierarchical model and Gibbs sampler | 100% |
 | `geo.py` | Map projection, shared-border simplification, map files | 100% |
 | `site.py` | Static dashboard data | 100% |
+| `status.py` | Animated status display | 100% |
 | `ni.py` | Northern Ireland | 100% |
 | `simulate.py` | Training and seat simulation | 99% |
 | `features.py` | Seat inputs | 97% |

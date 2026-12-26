@@ -1,6 +1,7 @@
 """Interactive dashboard. Run: streamlit run app/streamlit_app.py"""
 import json
 import sys
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -34,6 +35,7 @@ def _fresh_package():
 
 _fresh_package()
 from ukge.config import ALL, DATA, MAJORITY, NATIONS, OUT, PARTIES, SEEDS  # noqa: E402
+from ukge import status  # noqa: E402
 
 COL = {"Con": "#0063BA", "Lab": "#E4003B", "LD": "#F29100", "Ref": "#12B6CF", "Grn": "#02964F", "SNP": "#D9B700",
        "PC": "#3F8F86", "RB": "#5A5FB0", "Oth": "#8B9197", "Spk": "#6B7278", "SF": "#3E7A72", "DUP": "#D46A4C",
@@ -60,6 +62,7 @@ STYLE = """<style>
   margin:18px 0 4px;text-wrap:balance}
 .sf-foot{border-top:2px solid currentColor;margin-top:28px;padding-top:14px;font-size:13.5px;line-height:1.6;color:inherit}
 .sf-foot a{color:inherit}
+[data-testid="stApp"]{isolation:isolate}  /* keeps the background lights in front of the page colour, behind the content */
 </style>""".replace("LOGO", LOGO_URL)
 
 
@@ -101,6 +104,9 @@ F = S["forecasts"][mode]
 D = SEATS[SEATS["mode"] == mode].copy()
 D["Favourite"], D["Held by"] = D.winner.map(nm), D.holder.map(nm)
 D["Chance"] = D.win_prob
+moving = st.session_state.get("motion", True)
+st.html(f'{status.CSS}<div class="{"" if moving else "st-still"}">{status.wall(D)}{status.strip(META, F, D, BT, TREND, date.today())}</div>')
+st.toggle("Animate the status display", value=True, key="motion")
 
 
 def headline(f, now):

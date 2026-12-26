@@ -40,6 +40,14 @@ def test_branding_and_credit_are_shown():
     assert "Six Fifty" in html and "by drds1" in html and "CC BY 4.0" in html
 
 
+def test_status_display_is_shown_and_can_be_paused():
+    body = lambda at: next(h.proto.body for h in at.get("html") if "st-strip" in h.proto.body)
+    at = run()
+    assert 'class="st-still"' not in body(at) and "Latest poll" in body(at)
+    at.toggle(key="motion").set_value(False).run()
+    assert 'class="st-still"' in body(at)
+
+
 def test_equal_seats_map_runs():
     at = run("Map", kind="Equal seats")
     assert not at.exception

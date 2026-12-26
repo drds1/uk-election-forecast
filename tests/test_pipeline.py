@@ -72,7 +72,7 @@ def test_static_site_build_reproduces_the_committed_files(tmp_path, monkeypatch)
         return {"seats": [[r["id"], ""] for r in out]}
     monkeypatch.setattr(site, "build_map", fake_map)
     site.build()
-    for f in ["seats.json", "summary.json"]:
+    for f in ["seats.json", "summary.json", "status.json"]:
         assert (tmp_path / "site" / f).read_bytes() == (ROOT / "site" / f).read_bytes(), f
 
 
