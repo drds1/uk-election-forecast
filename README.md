@@ -58,7 +58,7 @@ python -m ukge ingest --polls-only   # refresh polls and by-elections
 python -m ukge forecast              # about 1 minute
 python -m ukge backtest              # about 4 minutes
 python -m ukge site                  # rebuild the static dashboard's data and map
-python -m pytest -q                  # 81 tests, about a minute
+python -m pytest -q                  # 92 tests, about a minute
 python -m http.server -d site        # view the static dashboard at localhost:8000
 ```
 
@@ -84,10 +84,15 @@ beforehand. When it says 70%, it has been right about 70% of the time.
 
 ## The status display
 
-Both dashboards have a **live status display**. The background holds one light per constituency, and the closest contests
-blink. A strip near the top shows the age of the latest poll and forecast run, the backtest calibration and range coverage,
-and how much the poll average moves each week. A hollow, blinking lamp marks a check outside its limit. The animation can be
-paused, and it stays still for anyone whose device asks for reduced motion.
+Both dashboards have a **live status display**. A panel near the top shows the age of the latest poll and forecast run, the
+backtest calibration and range coverage, how much the polls and the projected seats have been moving, how wide the ranges
+are and how many seats are close. A hollow, blinking lamp marks a check outside its limit.
+
+Behind the page, faint moving charts show the forecast, the polls and the backtest, with one light per constituency.
+After a minute without use they fill the screen, with labels, until someone moves the mouse or presses a key. The "Full
+screen display" button opens the same view straight away. Everything that moves is drawn from the published figures.
+The accents are violet, pink and lime, because no party shown has those colours. The animation can be paused, and it
+stays still for anyone whose device asks for reduced motion.
 
 ## The maps
 
@@ -202,7 +207,7 @@ elections; 2005 leaves out Scotland, redrawn that year; there is no 2020-23 poll
 
 ## Tests and coverage
 
-88 tests run in about a minute with `python -m pytest -q`, and on every push and pull request in the "tests" workflow,
+92 tests run in about a minute with `python -m pytest -q`, and on every push and pull request in the "tests" workflow,
 whose run page shows a coverage table. Add `--cov=ukge` for a coverage report locally.
 
 | Module | What it does | Coverage |

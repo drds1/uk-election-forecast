@@ -5,7 +5,7 @@ import pandas as pd
 
 from .config import ALL, DATA, OUT, ROOT
 from .geo import build as build_map
-from .status import pack as status_pack
+from .status import SCRIPT, pack as status_pack
 
 
 def build():
@@ -37,5 +37,6 @@ def build():
                               scores=[r for r in bt["scores"] if r["national"] == "polls"]))
     (site / "summary.json").write_text(json.dumps(pack, separators=(",", ":"), ensure_ascii=False) + "\n")
     (site / "status.json").write_text(json.dumps(status_pack(summ, s, bt), separators=(",", ":"), ensure_ascii=False) + "\n")
+    (site / "display.js").write_text(SCRIPT)
     m = build_map(out)
     print("site:", len(out), "seats,", len(m["seats"]), "map shapes,", (site / "map.json").stat().st_size // 1024, "KB map")

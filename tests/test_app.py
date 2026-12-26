@@ -44,8 +44,10 @@ def test_status_display_is_shown_and_can_be_paused():
     body = lambda at: next(h.proto.body for h in at.get("html") if "st-strip" in h.proto.body)
     at = run()
     assert 'class="st-still"' not in body(at) and "Latest poll" in body(at)
+    script = lambda at: next(h.proto for h in at.get("html") if "sfDisplay(" in h.proto.body)
+    assert script(at).unsafe_allow_javascript and script(at).body.endswith("{moving:true})</script>")
     at.toggle(key="motion").set_value(False).run()
-    assert 'class="st-still"' in body(at)
+    assert 'class="st-still"' in body(at) and script(at).body.endswith("{moving:false})</script>")
 
 
 def test_equal_seats_map_runs():

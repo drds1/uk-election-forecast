@@ -36,7 +36,7 @@ python -m http.server -d site           # the static dashboard at localhost:8000
 Run the full suite before every commit, and add tests with every change.
 
 ```bash
-python -m pytest -q                                          # 81 tests, about a minute
+python -m pytest -q                                          # 92 tests, about a minute
 python -m pytest -q --cov=ukge --cov-report=term-missing      # with a coverage report (slower)
 ```
 
@@ -47,7 +47,7 @@ python -m pytest -q --cov=ukge --cov-report=term-missing      # with a coverage 
 | `tests/test_national.py` | The poll average, the nation split and the polling-error fit, on synthetic inputs with known answers |
 | `tests/test_geo.py` | Map geometry: shared borders, island dropping, winding and reproducible map files |
 | `tests/test_pipeline.py` | The forecast run, the site build, Northern Ireland, the command line, the backtest and ingest helpers |
-| `tests/test_status.py` | The status display, its lamp limits and one light per seat |
+| `tests/test_status.py` | The status display, its lamp limits, one light per seat and accents that match no party |
 | `tests/test_app.py` | Every section of the Streamlit app in both forecast modes, and a scenario run |
 | `tests/conftest.py` | Fails the whole run if any test changes a committed file in `outputs/`, `site/` or `data/` |
 

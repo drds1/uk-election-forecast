@@ -20,7 +20,7 @@ def _fresh_package():
     server (Streamlit Community Cloud, after a push) would keep the old code and fail on anything new. When the package's
     source changes, drop the old modules and the caches built from them."""
     import hashlib
-    stamp = hashlib.sha256(b"".join(f.read_bytes() for f in sorted((ROOT / "src" / "ukge").glob("*.py")))).hexdigest()
+    stamp = hashlib.sha256(b"".join(f.read_bytes() for f in sorted((ROOT / "src" / "ukge").glob("*.[pj][ys]")))).hexdigest()
     loaded = [m for m in sys.modules if m == "ukge" or m.startswith("ukge.")]
     previous = getattr(sys, "_ukge_stamp", None)
     # Only when this server has seen different source before. A first run keeps whatever is already imported, which
@@ -62,7 +62,7 @@ STYLE = """<style>
   margin:18px 0 4px;text-wrap:balance}
 .sf-foot{border-top:2px solid currentColor;margin-top:28px;padding-top:14px;font-size:13.5px;line-height:1.6;color:inherit}
 .sf-foot a{color:inherit}
-[data-testid="stApp"]{isolation:isolate}  /* keeps the background lights in front of the page colour, behind the content */
+[data-testid="stApp"]{isolation:isolate}  /* keeps the background display in front of the page colour, behind the content */
 </style>""".replace("LOGO", LOGO_URL)
 
 
@@ -105,7 +105,10 @@ D = SEATS[SEATS["mode"] == mode].copy()
 D["Favourite"], D["Held by"] = D.winner.map(nm), D.holder.map(nm)
 D["Chance"] = D.win_prob
 moving = st.session_state.get("motion", True)
-st.html(f'{status.CSS}<div class="{"" if moving else "st-still"}">{status.wall(D)}{status.strip(META, F, D, BT, TREND, date.today())}</div>')
+st.html(f'{status.CSS}<div class="{"" if moving else "st-still"}">{status.strip(META, F, D, BT, TREND, HIST, date.today())}'
+        '<button type="button" class="st-show" data-st-show>Full screen display</button></div>')
+# Only our own figures go into this script, never anything a visitor types.
+st.html(status.script(status.display(S, mode, D, BT, TREND, HIST, HOUSE), moving), unsafe_allow_javascript=True)
 st.toggle("Animate the status display", value=True, key="motion")
 
 

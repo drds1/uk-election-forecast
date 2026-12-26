@@ -1,12 +1,14 @@
 """The animated status display must show real figures, and its lamps must follow the stated limits."""
+import colorsys
 import json
+import re
 from datetime import date, timedelta
 
 import pandas as pd
 import pytest
 
 from ukge import status
-from ukge.config import OUT
+from ukge.config import OUT, ROOT
 
 S = json.loads((OUT / "summary.json").read_text())
 BT = json.loads((OUT / "backtest.json").read_text())
@@ -14,19 +16,42 @@ SEATS = pd.read_csv(OUT / "seats.csv", keep_default_na=False)
 TREND = pd.read_csv(OUT / "poll_trend.csv", parse_dates=["date"])
 
 
+HISTORY = pd.read_csv(OUT / "history.csv", parse_dates=["date"])
+HOUSE = pd.read_csv(OUT / "house_effects.csv")
+
+
 def strip(today, bt=BT, mode="now"):
-    return status.strip(S["meta"], S["forecasts"][mode], SEATS[SEATS["mode"] == mode], bt, TREND, today)
+    return status.strip(S["meta"], S["forecasts"][mode], SEATS[SEATS["mode"] == mode], bt, TREND, HISTORY, today)
+
+
+def display(mode="now"):
+    return status.display(S, mode, SEATS[SEATS["mode"] == mode], BT, TREND, HISTORY, HOUSE)
 
 
 @pytest.mark.parametrize("mode", ["now", "election"])
-def test_every_seat_has_one_light_and_close_seats_blink(mode):
-    g = SEATS[SEATS["mode"] == mode]
-    lights = status.groups(g)
-    assert sorted(i for places in lights.values() for i in places) == list(range(650))
-    close = sum(len(v) for (level, _), v in lights.items() if level == "close")
-    assert close == (g.win_prob < status.CLOSE).sum()
-    assert f"The {close} that blink" in strip(None, mode=mode)
-    assert status.COLS * status.ROWS >= 650
+def test_every_seat_has_one_light_with_its_own_forecast(mode):
+    g = SEATS[SEATS["mode"] == mode].set_index("seat")
+    lights = display(mode)["seats"]
+    assert len({(x, y) for _, x, y, _, _ in lights}) == 650 and {r[0] for r in lights} == set(g.index)
+    assert all(winner == g.winner[name] and chance == pytest.approx(g.win_prob[name], abs=6e-4) for name, _, _, winner, chance in lights)
+    assert f"<b>{(g.win_prob < status.CLOSE).sum()} close</b>" in strip(None, mode=mode)
+
+
+def test_the_script_tag_cannot_be_closed_by_the_data():
+    html = status.script(dict(name="</script><b>"), moving=False)
+    assert html.count("</script>") == 1 and "{moving:false}" in html
+    assert json.loads(html.rsplit("sfDisplay(", 1)[1].split(",{moving")[0]) == dict(name="</script><b>")
+
+
+def test_accents_are_not_party_colours():
+    app = (ROOT / "app" / "streamlit_app.py").read_text() + (ROOT / "site" / "index.html").read_text()
+    party = {c.lower() for c in re.findall(r'(?:"[A-Za-z]+": "|--[A-Z][A-Za-z]+:(?:light-dark\()?|#[0-9a-f]{6},)(#[0-9A-Fa-f]{6})', app)}
+    assert len(party) > 17
+    hue = lambda c: 360 * colorsys.rgb_to_hsv(*(int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)))[0]
+    vivid = [c for c in party if max(int(c[i:i + 2], 16) for i in (1, 3, 5)) - min(int(c[i:i + 2], 16) for i in (1, 3, 5)) > 60]
+    for accent in re.search(r"--v:(#\w+);--p:(#\w+);--l:(#\w+)", status.CSS).groups():
+        assert accent in status.SCRIPT                       # both files use the same three
+        assert min(abs((hue(accent) - hue(c) + 180) % 360 - 180) for c in vivid) > 15, accent
 
 
 @pytest.mark.parametrize("extra, state, word", [(0, "st-ok", "OK"), (1, "st-check", "Check")])
@@ -47,3 +72,14 @@ def test_scores_come_from_the_backtest():
 def test_poll_movement_counts_each_switch_once():
     t = pd.DataFrame(dict(Con=[20., 22], Lab=[30., 28], LD=[10., 10], Ref=[20., 20], Grn=[10., 10]))
     assert status.movement(t).tolist() == [2]
+
+
+def test_seat_movement_counts_each_switch_once():
+    h = pd.DataFrame([("a", "Con", 100), ("a", "Lab", 200), ("b", "Con", 110), ("b", "Lab", 185), ("b", "LD", 5)], columns=["date", "party", "median"])
+    assert status.seat_movement(h).tolist() == [15]
+
+
+def test_coverage_blocks_add_up_to_the_headline_figure():
+    row = next(r for r in BT["average"] if r["national"] == "polls" and r["method"] == "model")
+    html = strip(None)
+    assert (html.count("class=hit"), html.count("class=miss")) == (row["covered"], row["of"] - row["covered"])
