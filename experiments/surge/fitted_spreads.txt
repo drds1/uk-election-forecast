@@ -1,0 +1,11 @@
+Election-specific held and second effects, fitted to all past elections (scaled units).
+tau_s: their learned spread (posterior mean). Prior typical size 0.05. Last columns: the deviations at recent elections.
+
+Con  tau_s 0.031 (90% 0.024 to 0.040) | 2017 held -0.036 second +0.004, 2019 held -0.004 second -0.018, 2024 held +0.019 second +0.019
+Lab  tau_s 0.042 (90% 0.033 to 0.053) | 2017 held +0.023 second -0.002, 2019 held -0.013 second +0.012, 2024 held +0.005 second +0.115
+LD   tau_s 0.088 (90% 0.067 to 0.113) | 2017 held +0.079 second +0.038, 2019 held -0.136 second -0.063, 2024 held +0.129 second +0.207
+Ref  tau_s 0.064 (90% 0.036 to 0.109) | 2017 held -0.025 second +0.013, 2019 held +0.002 second -0.002, 2024 held +0.001 second -0.029
+Grn  tau_s 0.247 (90% 0.159 to 0.372) | 2017 held +0.653 second +0.042, 2019 held +0.136 second +0.018, 2024 held -0.231 second +0.246
+SNP  tau_s 0.080 (90% 0.058 to 0.108) | 2017 held +0.012 second -0.028, 2019 held +0.017 second -0.031, 2024 held +0.001 second +0.004
+PC   tau_s 0.101 (90% 0.070 to 0.137) | 2017 held +0.050 second -0.013, 2019 held +0.061 second -0.183, 2024 held +0.071 second -0.009
+Oth  tau_s 0.084 (90% 0.038 to 0.181) | 2017 held -0.002 second +0.067, 2019 held +0.006 second +0.099, 2024 held +0.000 second -0.030

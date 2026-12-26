@@ -55,8 +55,9 @@ def training_blocks(party, target, use_leave):
     return out
 
 
-def train(target, use_leave=True, seed=0, iters=1500):
-    return {p: PartyModel(iters=iters, seed=seed + i).fit(training_blocks(p, target, use_leave))
+def train(target, use_leave=True, seed=0, iters=1500, surge=False):
+    """surge=True lets incumbency and second-place effects vary by election (experiment, branch model-surge)."""
+    return {p: PartyModel(iters=iters, seed=seed + i, surge=surge).fit(training_blocks(p, target, use_leave))
             for i, p in enumerate(PARTIES)}
 
 
@@ -125,6 +126,8 @@ def simulate(prev, nxt, models, nation_draws, gb_draws, standing=None, use_leave
             mu = f[:, [0]] * np.maximum(np.minimum(delta, 0) / np.maximum(yb, .01), -1) * c
             mu += f[:, [1]] * np.minimum(np.maximum(delta, 0) / np.maximum(yb, .01), 1) * c
             mu += f[:, [2]] * (d.held == p).to_numpy(float) + f[:, [3]] * (d.second == p).to_numpy(float)
+            if "surge" in t:      # this simulated election's own swing in the party's held and second-place seats
+                mu += t["surge"][:, [0]] * (d.held == p).to_numpy(float) + t["surge"][:, [1]] * (d.second == p).to_numpy(float)
             mu += f[:, [4]] * bye[p].to_numpy() / s
             mu += t["demo"] @ demo.T + t["region"][:, rc] + t["level"][:, None] * c
             if noise:

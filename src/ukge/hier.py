@@ -26,6 +26,7 @@ PRIOR_SD = np.array([0.3, 0.3, 0.06, 0.06, 0.25])
 # prior standard deviation of each group of effects: (typical size, prior weight)
 SCALES = {"B": (0.020, 3.0), "b": (0.020, 3.0), "r": (0.040, 3.0), "g": (0.10, 3.0)}
 SIGMA0 = 0.075
+SURGE_SCALE = (0.05, 3.0)   # experiment model-surge: spread of election-specific held and second effects
 
 
 def design(y0, delta, ybar, demo, held, second, bye):
@@ -39,7 +40,8 @@ def design(y0, delta, ybar, demo, held, second, bye):
 
 
 class PartyModel:
-    def __init__(self, iters=1500, burn=400, seed=0):
+    def __init__(self, iters=1500, burn=400, seed=0, surge=False):
+        self.surge = surge
         if iters <= burn:
             raise ValueError(f"iters ({iters}) must exceed burn ({burn}), or no posterior draws are kept")
         self.iters, self.burn, self.rng = iters, burn, np.random.default_rng(seed)
@@ -49,30 +51,34 @@ class PartyModel:
         K, R = len(DEMOGRAPHICS), 1 + max([int(b["region"].max()) for b in blocks], default=0)
         self.K, nE = K, len(blocks)
         nf = len(FIXED)
-        p = nf + K + nE * (K + R + 1)
+        E = K + R + 1 + (2 if self.surge else 0)          # columns per training election
+        p = nf + K + nE * E
         XtX, Xty, yty, n = np.zeros((p, p)), np.zeros(p), 0.0, 0
         self._X = []
         for e, b in enumerate(blocks):
             X = np.zeros((len(b["z"]), p))
             X[:, :nf] = b["F"]
             X[:, nf:nf + K] = b["demo"]
-            o = nf + K + e * (K + R + 1)
+            o = nf + K + e * E
             X[:, o:o + K] = b["demo"]
             X[np.arange(len(X)), o + K + b["region"]] = 1
             X[:, o + K + R] = b["c"]
+            if self.surge:
+                X[:, o + K + R + 1:o + K + R + 3] = b["F"][:, 2:4]     # this election's own held and second effects
             XtX += X.T @ X
             Xty += X.T @ b["z"]
             yty += b["z"] @ b["z"]
             n += len(X)
             self._X.append(X)
-        grp = np.array(["f"] * nf + ["B"] * K + (["b"] * K + ["r"] * R + ["g"]) * nE)
+        grp = np.array(["f"] * nf + ["B"] * K + (["b"] * K + ["r"] * R + ["g"] + ["s"] * (2 if self.surge else 0)) * nE)
+        scales = SCALES | ({"s": SURGE_SCALE} if self.surge else {})   # unchanged, random draws included, when off
         # Demographic columns that are identically zero (pre-2005) must not feed the variances.
         live = np.diag(XtX) > 1e-9
         mu = np.zeros(p)
         mu[:nf] = PRIOR_MEAN
-        var = {k: v[0] ** 2 for k, v in SCALES.items()}
+        var = {k: v[0] ** 2 for k, v in scales.items()}
         s2 = SIGMA0 ** 2
-        draws = {k: [] for k in ["fixed", "B", "tau_b", "tau_r", "tau_g", "sigma"]}
+        draws = {k: [] for k in ["fixed", "B", "tau_b", "tau_r", "tau_g", "sigma"] + (["tau_s"] if self.surge else [])}
         for it in range(self.iters):
             prec0 = np.where(grp == "f", 0, 0.0)
             prec0[:nf] = 1 / PRIOR_SD ** 2
@@ -85,13 +91,13 @@ class PartyModel:
             beta = m + np.linalg.solve(L.T, self.rng.standard_normal(p))
             rss = yty - 2 * beta @ Xty + beta @ XtX @ beta
             s2 = (0.5 * rss + 10 * SIGMA0 ** 2) / self.rng.gamma(0.5 * n + 10)
-            for k, (s0, a0) in SCALES.items():
+            for k, (s0, a0) in scales.items():
                 v = beta[(grp == k) & live]
                 var[k] = (0.5 * v @ v + a0 * s0 ** 2) / self.rng.gamma(0.5 * len(v) + a0)
             if it >= self.burn:
                 draws["fixed"].append(beta[:nf])
                 draws["B"].append(np.where(live[nf:nf + K] | (n == 0), beta[nf:nf + K], 0))
-                for k in "brg":
+                for k in "brgs" if self.surge else "brg":
                     draws["tau_" + k].append(np.sqrt(var[k]))
                 draws["sigma"].append(np.sqrt(s2))
                 self._sum = getattr(self, "_sum", 0) + beta
@@ -100,7 +106,9 @@ class PartyModel:
         # Standardised leftovers: resampled later so that simulated seats keep realistic fat tails.
         res = np.concatenate([b["z"] - X @ mean for X, b in zip(self._X, blocks)]) if blocks else np.zeros(0)
         self.resid = res / res.std() if len(res) > 300 else None
-        self.election_effects = [mean[nf + K + e * (K + R + 1):][:K] for e in range(nE)]
+        self.election_effects = [mean[nf + K + e * E:][:K] for e in range(nE)]
+        if self.surge:
+            self.surge_effects = [mean[nf + K + e * E + K + R + 1:][:2] for e in range(nE)]
         self.n, self._X = n, None
         return self
 
@@ -125,6 +133,8 @@ class PartyModel:
         t["demo"] = t["B"] + rng.standard_normal((D, self.K)) * t["tau_b"][:, None]
         t["region"] = rng.standard_normal((D, R)) * t["tau_r"][:, None]
         t["level"] = rng.standard_normal(D) * t["tau_g"]
+        if "tau_s" in t:      # drawn last, so the other draws are unchanged
+            t["surge"] = rng.standard_normal((D, 2)) * t["tau_s"][:, None]
         return t
 
     def noise(self, shape, rng):
