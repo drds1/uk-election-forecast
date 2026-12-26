@@ -29,10 +29,11 @@ if __name__ == "__main__":
         (HERE / f"seats_{name}.json").write_text(json.dumps(seats, indent=1, default=float))
         runs[name] = model_rows(rows)
 
-    # Sanity check: without the spatial part, the backtest must reproduce the committed scores exactly.
+    # Sanity check: without the spatial part, the backtest must reproduce the committed scores. The committed file
+    # stores scores to 4 decimal places, so they must agree to within rounding.
     committed = pd.read_csv(OUT / "backtest_scores.csv", dtype={"election": str})
     ref = model_rows(committed[committed.election.isin(ELECTIONS)])
-    same = (runs["current"][COLS].round(6) == ref[COLS].round(6)).all().all()
+    same = ((runs["current"][COLS] - ref[COLS]).abs() <= 5e-5 + 1e-9).all().all()
 
     a, b = runs["current"], runs["spatial"]
     tot = lambda r: dict(correct=r.correct.mean(), brier=r.brier.mean(), share_mae=r.share_mae.mean(),
@@ -47,7 +48,7 @@ if __name__ == "__main__":
     by = pd.concat({"current": a, "spatial": b}, axis=1).swaplevel(axis=1).sort_index(axis=1)
     lines = ["# Results: correlated errors between neighbouring seats", "",
              "Produced by `experiments/spatial/compare.py` under the rules in [PLAN.md](PLAN.md). 2,000 simulations, same seeds.", "",
-             f"Sanity check, the current model reproduces the committed backtest scores exactly: **{'yes' if same else 'NO'}**.", "",
+             f"Sanity check, the current model reproduces the committed backtest scores (to their 4 decimal places): **{'yes' if same else 'NO'}**.", "",
              "## Decision", "", "| Rule | Met | Change |", "|---|---|---|"]
     lines += [f"| {r} | {'yes' if ok else 'no'} | {c} |" for r, ok, c in rules]
     lines += ["", f"**Verdict: {verdict}.**", "", "## By election", "",

@@ -55,3 +55,7 @@ rerun.
    exactly 1 in every seat" (a correlation matrix). A CAR field's variance differs between seats, so the first version
    would have moved noise from seats with many neighbours to seats with few, not only correlated it. The fix keeps every
    seat's noise exactly as the current model fits it, as the plan intends.
+2. **After the first comparison run**, its sanity check failed. The current model's rerun differed from the committed
+   backtest scores by at most 0.00005, because the committed file stores scores rounded to 4 decimal places while the
+   check compared 6. The check now allows for that rounding. Nothing in the model changed. As the plan requires, the
+   whole comparison was rerun after the fix.
