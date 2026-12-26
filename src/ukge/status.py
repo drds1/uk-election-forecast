@@ -158,21 +158,33 @@ def strip(meta, forecast, seats, bt, trend, history, today=None):
         _cell("Seat certainty", f"<b>{close} close</b>{_bars(spread[first:])}",
               f"Seats by the favourite's chance, up to 100%. Close means under {CLOSE:.0%}")]
     key = ("A hollow, blinking lamp marks a check outside its limit. The faint charts behind the page show the forecast, the polls and the "
-           "backtest, with one light per constituency. They fill the screen after a minute without use.")
+           "backtest, and a radar sweeping a map of every constituency. They fill the screen after a minute without use.")
     return f'<div class="st-strip" role="group" aria-label="Data and model status">{"".join(cells)}</div><p class="st-key">{key}</p>'
 
 
-def display(summary, mode, seats, bt, trend, history, house):
-    """Everything display.js draws, for one forecast."""
+def geography(order):
+    """The radar view's map: one coarse path and centre per seat, in the same order as the display's seats, or None
+    if the shapes have not been built. Shared by both forecasts, so the static page loads it once."""
+    from .geo import DISPLAY_SHAPES
+    if not DISPLAY_SHAPES.exists():
+        return None
+    g = json.loads(DISPLAY_SHAPES.read_text())
+    return dict(view=g["view"], shapes=[[g["paths"][i], *g["centres"][i]] for i in order])
+
+
+def display(summary, mode, seats, bt, trend, history, house, geo=True):
+    """Everything display.js draws, for one forecast. geo=False leaves out the map shapes, for a page that has them."""
     f, meta, move = summary["forecasts"][mode], summary["meta"], movement(trend)
     xy = pd.read_csv(DATA / "cartogram.csv").set_index("seat_id")
+    order = seats.sort_values("seat")
     election = date.fromisoformat(meta["assumed_election"])
     iso = lambda dates: [f"{d:%Y-%m-%d}" for d in dates]
     return dict(
         label="If the vote were now" if mode == "now" else f"Projected to {election:%B %Y}, an assumed date",
         names=meta["names"], short={p: SHORT.get(p, p) for p in meta["names"]}, close=CLOSE, hung=f["hung"], hist=f["hist"],
         seats=[[r.seat, round(float(xy.x[r.seat_id]), 1), round(float(xy.y[r.seat_id]), 1), r.winner, round(float(r.win_prob), 3)]
-               for r in seats.sort_values("seat").itertuples()],
+               for r in order.itertuples()],
+        geo=geography(order.seat_id) if geo else None,
         trend={p: trend[p].round(1).tolist() for p in TREND_PARTIES}, dates=iso(trend.date),
         move=move.round(2).tolist(), moveDates=iso(trend.date.iloc[1:]),
         cal=[[c["p"], c["won"]] for c in bt["calibration"]], cover=coverage(bt),
@@ -190,5 +202,7 @@ def pack(summary, seats, bt):
     trend, history = (pd.read_csv(OUT / f, parse_dates=["date"]) for f in ("poll_trend.csv", "history.csv"))
     house = pd.read_csv(OUT / "house_effects.csv")
     by = {m: seats[seats["mode"] == m] for m in summary["forecasts"]}
-    return dict(css=CSS, modes={m: dict(strip=strip(summary["meta"], summary["forecasts"][m], g, bt, trend, history),
-                                        display=display(summary, m, g, bt, trend, history, house)) for m, g in by.items()})
+    first = next(iter(by.values()))
+    return dict(css=CSS, geo=geography(first.sort_values("seat").seat_id),
+                modes={m: dict(strip=strip(summary["meta"], summary["forecasts"][m], g, bt, trend, history),
+                               display=display(summary, m, g, bt, trend, history, house, geo=False)) for m, g in by.items()})

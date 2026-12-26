@@ -69,7 +69,48 @@
     });
     rect(mid, y, 1, h, TEXT, .5);
   }
+  let GEO = null, geoFrom;                                   // Path2D shapes, built once per map
+  function shapes() {
+    if (D.geo !== geoFrom) { geoFrom = D.geo; GEO = D.geo ? D.geo.shapes.map(s => ({path: new Path2D(s[0]), x: s[1], y: s[2]})) : null; }
+    return GEO;
+  }
   function scan(x, y, w, h) {
+    const G = shapes();
+    if (!G) return dots(x, y, w, h);
+    // The geographic radar: every constituency in its 2024 shape (British National Grid, north up), lit as the beam passes.
+    const S = D.seats, [vx, vy, vw, vh] = D.geo.view, card = k > .3 ? 74 : 0, z = Math.min(w / vw, (h - card) / vh);
+    const ox = x + (w - z * vw) / 2 - z * vx, oy = y + (h - card - z * vh) / 2 - z * vy;
+    const mx = ox + z * (vx + vw / 2), my = oy + z * (vy + vh / 2), R = Math.hypot(z * vw, z * vh) / 2, beam = t * TAU / 9 % TAU;
+    c.save(); c.beginPath(); c.rect(x - 14, y - 14, w + 28, h + 14); c.clip();             // keep the rings inside the panel
+    c.strokeStyle = VIOLET; c.lineWidth = 1;
+    for (const q of [.33, .66, 1]) { c.beginPath(); c.arc(mx, my, R * q, 0, TAU); alpha(.28); c.stroke(); }
+    for (let i = 0; i < 26; i++) {
+      c.beginPath(); c.moveTo(mx, my); c.arc(mx, my, R, beam - (i + 1) * .025, beam - i * .025); c.closePath();
+      c.fillStyle = VIOLET; alpha(.22 * (1 - i / 26)); c.fill();
+    }
+    c.translate(ox, oy); c.scale(z, z);
+    const edge = .7 / z;                                     // hairline borders at any size
+    S.forEach((s, i) => {
+      const g = G[i], since = ((beam - Math.atan2(oy + z * g.y - my, ox + z * g.x - mx)) % TAU + TAU) % TAU, glow = Math.exp(-since * 1.1);
+      const close = s[4] < D.close, base = close ? .4 + .25 * Math.sin(t * 2 + i) : .34, colour = k > .3 ? party(s[3]) : close ? PINK : VIOLET;
+      c.fillStyle = colour; alpha(Math.min(1, base + glow * .66)); c.fill(g.path);
+      if (k > .05) { c.strokeStyle = DARK; c.lineWidth = edge; alpha(.9); c.stroke(g.path); }
+      if (glow > .45) { c.strokeStyle = colour; c.lineWidth = 2.2 / z; alpha(glow * .5); c.stroke(g.path); }
+    });
+    c.restore();
+    if (k < .3) return;
+    const n = Math.floor(t / 1.6) * 97 % S.length, s = S[n], g = G[n], a = ox + z * g.x, b = oy + z * g.y, q = 7 + 12 * Math.max(0, 1 - t % 1.6 * 3);
+    c.save(); c.translate(ox, oy); c.scale(z, z); c.strokeStyle = LIME; c.lineWidth = 2.5 / z; alpha(1); c.stroke(g.path); c.restore();
+    c.strokeStyle = LIME; c.lineWidth = 1.5; alpha(.8); c.strokeRect(a - q, b - q, 2 * q, 2 * q);
+    label(s, x, y, w, h);
+  }
+  function label(s, x, y, w, h) {
+    const yy = y + h - 46;
+    text(s[0], x + w / 2, yy, w < 420 ? 15 : 20, LIME, 'center');
+    text(`${name(s[3])} ${s[3] == 'Spk' ? 'assumed' : pct(s[4]) + ' to win'}`, x + w / 2, yy + 20, 13, TEXT, 'center');
+    rect(x + w / 2 - 110, yy + 32, 220, 5, VIOLET, .3); rect(x + w / 2 - 110, yy + 32, 220 * s[4] * Math.min(1, t % 1.6 * 2.5), 5, party(s[3]), 1);
+  }
+  function dots(x, y, w, h) {                               // the equal-seats radar, if no map shapes were supplied
     const S = D.seats, xs = S.map(s => s[1]), ys = S.map(s => s[2]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
     const card = k > .3 ? 74 : 0, z = Math.min(w / (x1 - x0 + 2), (h - card) / (y1 - y0 + 2)), ox = x + (w - z * (x1 - x0)) / 2, oy = y + z, r = Math.max(z * .62, 1.4);
     const px = s => ox + z * (s[1] - x0), py = s => oy + z * (y1 - s[2]), mx = ox + z * (x1 - x0) / 2, my = oy + z * (y1 - y0) / 2, R = Math.min(z * (y1 - y0) / 2 + z, w / 2);
@@ -87,11 +128,9 @@
       dot(a, b, r, colour, Math.min(1, base + glow * .7));
     });
     if (k < .3) return;
-    const s = S[Math.floor(t / 1.6) * 97 % S.length], a = px(s), b = py(s), q = 7 + 12 * Math.max(0, 1 - t % 1.6 * 3), yy = y + h - 46;
+    const s = S[Math.floor(t / 1.6) * 97 % S.length], a = px(s), b = py(s), q = 7 + 12 * Math.max(0, 1 - t % 1.6 * 3);
     c.strokeStyle = LIME; c.lineWidth = 2; alpha(1); c.strokeRect(a - q, b - q, 2 * q, 2 * q);
-    text(s[0], x + w / 2, yy, w < 420 ? 15 : 20, LIME, 'center');
-    text(`${name(s[3])} ${s[3] == 'Spk' ? 'assumed' : pct(s[4]) + ' to win'}`, x + w / 2, yy + 20, 13, TEXT, 'center');
-    rect(x + w / 2 - 110, yy + 32, 220, 5, VIOLET, .3); rect(x + w / 2 - 110, yy + 32, 220 * s[4] * Math.min(1, t % 1.6 * 2.5), 5, party(s[3]), 1);
+    label(s, x, y, w, h);
   }
   function hung(x, y, w, h) {
     const r = Math.min(w * .22, h / 2) - 5, mx = x + r + 6, my = y + h / 2, n = 60;
@@ -190,7 +229,8 @@
   }
 
   window.sfDisplay = function (data, options) {
-    if (data) D = data;
+    // An update without map shapes keeps the ones already loaded, so a page only has to send them once.
+    if (data) D = data.geo || !D || !D.geo ? data : Object.assign({}, data, {geo: D.geo});
     moving = options.moving; drawn = 0;
     if (!cv) {
       cv = document.createElement('canvas'); cv.id = 'st-display'; cv.setAttribute('aria-hidden', 'true');

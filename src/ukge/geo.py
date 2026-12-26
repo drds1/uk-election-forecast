@@ -8,6 +8,8 @@ Two products, both built without simplifying any polygon on its own:
   plus the placement of the London inset.
 * outputs/map_shapes.geojson, also written by `site`: coarser WGS84 shapes for the Streamlit app's Plotly map,
   so the app does no simplifying of its own.
+* outputs/display_shapes.json, also written by `site`: very coarse SVG paths, with a centre point per seat, for the
+  radar view of the animated status display (display.js). Small enough to send with the page.
 
 Each is made in three steps:
 
@@ -31,6 +33,8 @@ from .config import DATA, OUT, ROOT
 
 MAP_SOURCE = DATA / "boundaries_2024_map.geojson"
 APP_SHAPES = OUT / "map_shapes.geojson"   # for the Streamlit app
+DISPLAY_SHAPES = OUT / "display_shapes.json"   # for the status display's radar view
+DISPLAY_UNIT = 5        # path units of UNIT (100 m), so 500 m
 UNIT = 100              # metres per path unit in site/map.json, which holds integers
 TOLERANCE = 100         # Douglas-Peucker tolerance in metres for borders between seats
 COAST_TOLERANCE = 250   # and for coastline, which only one seat uses
@@ -271,6 +275,32 @@ def svg_path(rings, top):
     return "".join(parts)
 
 
+def display_shapes(features, tol=600, coast_tol=1200, min_island=10e6):
+    """Coarse paths for the status display, in units of 500 m with north up, and each seat's centre in the same units.
+    Simplified with shared borders like every other map product, so neighbours still meet."""
+    rings = build_paths(features, tol, coast_tol, min_island)
+    top = int(round(max(r[:, 1].max() for rs in rings.values() for r in rs) / DISPLAY_UNIT))
+    left = int(min(r[:, 0].min() for rs in rings.values() for r in rs) // DISPLAY_UNIT)
+    paths, centres, right = {}, {}, 0
+    for sid, rs in rings.items():
+        q = []
+        for r in rs:
+            r2 = np.rint(r / DISPLAY_UNIT).astype(int) - [left, 0]
+            r2 = r2[np.any(r2 != np.roll(r2, 1, 0), axis=1)]
+            if len(r2) >= 3:
+                q.append(r2)
+        q = q or [np.rint(r / DISPLAY_UNIT).astype(int) - [left, 0] for r in rs]   # never lose a seat to rounding
+        paths[sid] = svg_path(q, top)
+        big = max(q, key=lambda r: _area(r.astype(float)))                        # the centre of the largest part
+        x, y = big[:, 0].astype(float), (top - big[:, 1]).astype(float)
+        cross = x * np.roll(y, -1) - np.roll(x, -1) * y
+        a = cross.sum() / 2
+        centres[sid] = ([round(float(((x + np.roll(x, -1)) * cross).sum() / (6 * a)), 1),
+                         round(float(((y + np.roll(y, -1)) * cross).sum() / (6 * a)), 1)] if a else [float(x.mean()), float(y.mean())])
+        right = max(right, int(max(r[:, 0].max() for r in q)))
+    return dict(unit_m=UNIT * DISPLAY_UNIT, view=[0, 0, right, top], paths=paths, centres=centres)
+
+
 def build(seats, path=None):
     """Write site/map.json. `seats` is the list of records written to site/seats.json."""
     gj = json.loads(MAP_SOURCE.read_text())
@@ -298,4 +328,5 @@ def build(seats, path=None):
     path.write_text(json.dumps(out, separators=(",", ":")) + "\n")
     APP_SHAPES.write_text(json.dumps(to_geojson(gj["features"], tol=150, coast_tol=350, min_island=2e6, digits=3),
                                      separators=(",", ":"), ensure_ascii=False) + "\n")
+    DISPLAY_SHAPES.write_text(json.dumps(display_shapes(gj["features"]), separators=(",", ":")) + "\n")
     return out

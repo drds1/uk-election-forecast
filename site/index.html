@@ -218,7 +218,7 @@ function back(){const B=D.backtest,A=k=>B.average.find(r=>r.national=='polls'&&r
  $('cmpnote').textContent=`The Brier score measures how good the probabilities are; lower is better. The gain over uniform swing in seats called is small (${(m.correct-u.correct).toFixed(1)} points). The bigger gain is in knowing which seats are uncertain. Boosted trees give single answers, so their Brier score is at a disadvantage.`}
 function house(){$('house').innerHTML='<tr><th>Pollster</th><th>Polls</th>'+WP.map(p=>`<th>${E(short(p))}</th>`).join('')+'</tr>'+D.house.map(h=>`<tr><td>${E(h.pollster)}</td><td>${h.polls}</td>${WP.map(p=>`<td>${h[p]>0?'+':''}${h[p].toFixed(1).replace('-','−')}</td>`).join('')}</tr>`).join('')}
 // Status display, built by ukge.status. Ages are worked out here because the page may be read days after it was built.
-function status(){if(!H)return;const s=H.modes[mode];sfDisplay(s.display,{moving:!still});$('strip').innerHTML=s.strip;$('status').hidden=false;
+function status(){if(!H)return;const s=H.modes[mode];sfDisplay(H.geo?Object.assign({},s.display,{geo:H.geo}):s.display,{moving:!still});$('strip').innerHTML=s.strip;$('status').hidden=false;
  for(const c of $('strip').querySelectorAll('[data-date]')){const t=new Date(),n=Math.max(0,Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-day(c.dataset.date))/864e5)),ok=n<=+c.dataset.limit;
   c.querySelector('b').textContent=n?`${n} day${n>1?'s':''} ago`:'Today';c.classList.toggle('st-ok',ok);c.classList.toggle('st-check',!ok);c.querySelector('em').textContent=ok?'OK':'Check';c.querySelectorAll('.st-meter i').forEach((b,i)=>b.classList.toggle('on',i<n))}}
 let still=false;

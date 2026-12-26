@@ -36,7 +36,7 @@ def build():
                               seats={e: {k: v[k] for k in ("actual", "median", "lo", "hi")} for e, v in bt["seats"].items()},
                               scores=[r for r in bt["scores"] if r["national"] == "polls"]))
     (site / "summary.json").write_text(json.dumps(pack, separators=(",", ":"), ensure_ascii=False) + "\n")
+    m = build_map(out)                     # first, because the status display's radar uses the shapes it writes
     (site / "status.json").write_text(json.dumps(status_pack(summ, s, bt), separators=(",", ":"), ensure_ascii=False) + "\n")
     (site / "display.js").write_text(SCRIPT)
-    m = build_map(out)
     print("site:", len(out), "seats,", len(m["seats"]), "map shapes,", (site / "map.json").stat().st_size // 1024, "KB map")

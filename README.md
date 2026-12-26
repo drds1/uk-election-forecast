@@ -88,13 +88,14 @@ Both dashboards have a **live status display**. A panel near the top shows the a
 backtest calibration and range coverage, how much the polls and the projected seats have been moving, how wide the ranges
 are and how many seats are close. A hollow, blinking lamp marks a check outside its limit.
 
-Behind the page, faint moving charts show the forecast, the polls and the backtest, with one light per constituency.
+Behind the page, faint moving charts show the forecast, the polls and the backtest, and a radar sweeps a map of every
+constituency, each drawn to its 2024 boundary.
 After a minute without use they fill the screen, with labels, until someone moves the mouse or presses a key. The "Full
 screen display" button opens the same view straight away. Everything that moves is drawn from the published figures.
 The accents are violet, pink and lime, because no party shown has those colours. The animation can be paused, and it
 stays still for anyone whose device asks for reduced motion.
 
-<p align="center"><img src="docs/img/display.png" alt="The full screen display. A radar sweeps over a map of 650 lights, one per constituency, between charts of the polls, the simulated seats and the backtest, with a ticker of the closest seats below." width="820"></p>
+<p align="center"><img src="docs/img/display.png" alt="The full screen display. A radar sweeps over a map of all 650 constituencies, each in its real shape and coloured by its likely winner, between charts of the polls, the simulated seats and the backtest, with a ticker of the closest seats below." width="820"></p>
 
 ## The maps
 

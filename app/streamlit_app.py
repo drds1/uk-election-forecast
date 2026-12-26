@@ -108,7 +108,10 @@ moving = st.session_state.get("motion", True)
 st.html(f'{status.CSS}<div class="{"" if moving else "st-still"}">{status.strip(META, F, D, BT, TREND, HIST, date.today())}'
         '<button type="button" class="st-show" data-st-show>Full screen display</button></div>')
 # Only our own figures go into this script, never anything a visitor types.
-st.html(status.script(status.display(S, mode, D, BT, TREND, HIST, HOUSE), moving), unsafe_allow_javascript=True)
+# The radar's map shapes (about 100 KB) go with the first run only. The display keeps them for later updates.
+st.html(status.script(status.display(S, mode, D, BT, TREND, HIST, HOUSE, geo="geo_sent" not in st.session_state), moving),
+        unsafe_allow_javascript=True)
+st.session_state["geo_sent"] = True
 st.toggle("Animate the status display", value=True, key="motion")
 
 

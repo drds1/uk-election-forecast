@@ -82,9 +82,15 @@ def test_svg_path_is_compact_relative_and_closed():
 
 def test_build_writes_both_map_files(tmp_path, monkeypatch):
     monkeypatch.setattr(geo, "APP_SHAPES", tmp_path / "shapes.geojson")
+    monkeypatch.setattr(geo, "DISPLAY_SHAPES", tmp_path / "display.json")
     seats = [json.loads(line.rstrip(",")) for line in (geo.ROOT / "site/seats.json").read_text().splitlines()[1:-1]]
     out = geo.build(seats, tmp_path / "map.json")
     m = json.loads((tmp_path / "map.json").read_text())
     assert m == json.loads(json.dumps(out)) and len(m["seats"]) == 650
     assert (tmp_path / "map.json").read_bytes() == (geo.ROOT / "site/map.json").read_bytes()   # reproducible
     assert len(json.loads((tmp_path / "shapes.geojson").read_text())["features"]) == 650
+    d = json.loads((tmp_path / "display.json").read_text())
+    assert d == json.loads((geo.OUT / "display_shapes.json").read_text())                    # reproducible
+    assert len(d["paths"]) == len(d["centres"]) == 650 and all(p.startswith("M") for p in d["paths"].values())
+    w, h = d["view"][2:]
+    assert all(0 <= x <= w and 0 <= y <= h for x, y in d["centres"].values())               # every centre on the map

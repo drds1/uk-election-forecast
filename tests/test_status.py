@@ -83,3 +83,23 @@ def test_coverage_blocks_add_up_to_the_headline_figure():
     row = next(r for r in BT["average"] if r["national"] == "polls" and r["method"] == "model")
     html = strip(None)
     assert (html.count("class=hit"), html.count("class=miss")) == (row["covered"], row["of"] - row["covered"])
+
+
+def test_radar_map_has_one_shape_per_seat_in_the_display_order():
+    d, shapes = display(), json.loads((status.OUT / "display_shapes.json").read_text())
+    g = SEATS[SEATS["mode"] == "now"].sort_values("seat")
+    assert [s[0] for s in d["seats"]] == g.seat.tolist()
+    assert [s[0] for s in d["geo"]["shapes"]] == [shapes["paths"][i] for i in g.seat_id]   # aligned with the seat list
+    assert d["geo"]["view"] == shapes["view"] and len(set(s[0] for s in d["geo"]["shapes"])) == 650
+
+
+def test_radar_map_is_sent_once():
+    assert status.display(S, "now", SEATS[SEATS["mode"] == "now"], BT, TREND, HISTORY, HOUSE, geo=False)["geo"] is None
+    p = status.pack(S, SEATS, BT)
+    assert p["geo"] and len(p["geo"]["shapes"]) == 650
+    assert all(m["display"]["geo"] is None for m in p["modes"].values())                   # not repeated per forecast
+
+
+def test_display_keeps_the_map_when_an_update_leaves_it_out():
+    js = status.SCRIPT
+    assert "data.geo || !D || !D.geo ? data : Object.assign({}, data, {geo: D.geo})" in js
