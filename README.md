@@ -23,7 +23,7 @@
   <a href="https://drds1.github.io/uk-election-forecast/">
   <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/img/hero-dark.png">
-      <img src="docs/img/hero-light.png" alt="The static dashboard. A strip of data and model checks over a background of 650 lights, then a headline forecast and seat ranges beside a map of every constituency drawn to its 2024 boundary." width="900">
+      <img src="docs/img/hero-light.png" alt="The static dashboard. A dark panel of data and model checks with small moving charts, then a headline forecast and seat ranges beside a map of every constituency drawn to its 2024 boundary." width="900">
     </picture>
   </a>
 </p>
@@ -94,6 +94,8 @@ screen display" button opens the same view straight away. Everything that moves 
 The accents are violet, pink and lime, because no party shown has those colours. The animation can be paused, and it
 stays still for anyone whose device asks for reduced motion.
 
+<p align="center"><img src="docs/img/display.png" alt="The full screen display. A radar sweeps over a map of 650 lights, one per constituency, between charts of the polls, the simulated seats and the backtest, with a ticker of the closest seats below." width="820"></p>
+
 ## The maps
 
 Both dashboards open on a **geographic map**. Every constituency is drawn to its 2024 boundary, coloured by the most
@@ -149,7 +151,7 @@ on vote shares you choose.
   <tr>
     <td width="50%"><a href="https://six-fifty.streamlit.app/"><picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/img/streamlit-dark.png">
-      <img src="docs/img/streamlit-light.png" alt="The Six Fifty app. A strip of data and model checks over a background of 650 lights, a headline, a choice between the vote now and May 2029, a bar of sections to explore, and cards with each party's seats and range.">
+      <img src="docs/img/streamlit-light.png" alt="The Six Fifty app. A dark panel of data and model checks with small moving charts, a headline, a choice between the vote now and May 2029, a bar of sections to explore, and cards with each party's seats and range.">
     </picture></a></td>
     <td width="50%"><a href="https://six-fifty.streamlit.app/"><img src="docs/img/streamlit-scenario.png" alt="The app's Scenario section, with vote shares entered for five parties and the resulting seat ranges from the full constituency model."></a></td>
   </tr>
