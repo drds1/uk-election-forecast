@@ -115,6 +115,9 @@ st.session_state["geo_sent"] = True
 st.toggle("Animate the status display", value=True, key="motion")
 
 
+# The page's own colours (.streamlit/config.toml), for charts that draw their own background.
+DARK = st.context.theme.type == "dark"
+BACK, FAINT, EDGE = ("#101214", "#1b1f22", "#33393e") if DARK else ("#ffffff", "#f1f2f3", "#c5cacd")
 # The seating order on both dashboards' parliament charts (BENCH in site/index.html).
 BENCH = ["SF", "SDLP", "PC", "SNP", "Grn", "Lab", "LD", "APNI", "Spk", "Oth", "NIoth", "UUP", "Con", "DUP", "TUV", "Ref", "RB"]
 CHAMBER = """<style>
@@ -148,8 +151,8 @@ def chamber(seats):
                         f'<em class=hc-l>{"Lib Dem" if p == "LD" else nm(p)}</em><em class=hc-s>{status.SHORT.get(p, p)}</em> {n}</span>')
         at += n
     label = ", ".join(f"{nm(p)} {n}" for p, n in zip(BENCH, count) if n)
-    back = "#101214" if st.context.theme.type == "dark" else "#ffffff"   # hides the moving background, which could be misread as seats
-    return (f'{CHAMBER.replace("BACK", back)}<div class="hc"><div class="hc-in" role="img" aria-label="Parliament chart of average seats. {label}">{"".join(html)}'
+    # The solid background hides the moving one, which could be misread as seats.
+    return (f'{CHAMBER.replace("BACK", BACK)}<div class="hc"><div class="hc-in" role="img" aria-label="Parliament chart of average seats. {label}">{"".join(html)}'
             f'<span class="hc-n">650</span><span class="hc-t">seats, 326 to win</span></div></div>')
 
 
@@ -216,13 +219,13 @@ if section == "Map":
         pc = lambda x: "over 99%" if x >= .995 else "under 1%" if 0 < x < .01 else f"{x:.0%}"
         cd = np.c_[M.seat, M.Favourite, M.Chance.map(pc), M["Held by"]]
         tip = "<b>%{customdata[0]}</b><br>%{customdata[1]} %{customdata[2]}<br>Held by %{customdata[3]}<extra></extra>"
-        line = dict(width=.4, color="white")
+        line = dict(width=.4, color=BACK)
         if share is None:
             # One trace for all seats (one per party would send the boundaries once per party). Plotly ignores
-            # per-seat opacity on choropleths, so closer contests are drawn in a colour mixed towards white.
+            # per-seat opacity on choropleths, so closer contests are drawn in a colour mixed towards the background.
             def pale(hexc, a):
-                c = np.array([int(hexc[i:i + 2], 16) for i in (1, 3, 5)])
-                return "#%02x%02x%02x" % tuple(np.rint(a * c + (1 - a) * 255).astype(int))
+                c, back = (np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)]) for h in (hexc, BACK))
+                return "#%02x%02x%02x" % tuple(np.rint(a * c + (1 - a) * back).astype(int))
             level = np.where(M.win_prob >= .8, 1, np.where(M.win_prob >= .6, .68, .38))
             keys = sorted(set(zip(M.winner, level)), key=lambda k: (ALL.index(k[0]), -k[1]))
             code = np.array([keys.index(k) for k in zip(M.winner, level)])
@@ -235,23 +238,23 @@ if section == "Map":
                        for p in ALL if (M.winner == p).any()]
         else:
             traces = [go.Choropleth(geojson=shapes((OUT / "map_shapes.geojson").stat().st_mtime), locations=M.seat_id, featureidkey="id", z=M[f"v_{share}"],
-                                    colorscale=["#f1f2f3", COL[share]], zmin=0, colorbar=dict(title="Vote %", thickness=12, len=.5, y=.5),
-                                    marker=dict(line=dict(width=.4, color="#c5cacd")), customdata=cd, hovertemplate=tip)]
+                                    colorscale=[FAINT, COL[share]], zmin=0, colorbar=dict(title="Vote %", thickness=12, len=.5, y=.5),
+                                    marker=dict(line=dict(width=.4, color=EDGE)), customdata=cd, hovertemplate=tip)]
         fig = go.Figure(traces)
         # Transverse Mercator centred on 2 degrees west, the same family as the British National Grid. Plotly's
         # fitbounds does not work with this projection, so the UK's extent is given directly.
         fig.update_geos(projection=dict(type="transverse mercator", rotation=dict(lon=-2, lat=55)),
-                        lonaxis_range=[-8.8, 2], lataxis_range=[49.8, 61], visible=False)
+                        lonaxis_range=[-8.8, 2], lataxis_range=[49.8, 61], visible=False, bgcolor=BACK)
         fig.update_layout(legend=dict(title="Favourite", itemclick=False, itemdoubleclick=False, y=.92))
-        st.caption("Each seat drawn to its 2024 boundary. " + ("Paler seats are closer contests. " if share is None else "")
+        st.caption("Each seat drawn to its 2024 boundary. " + ("Fainter seats are closer contests. " if share is None else "")
                    + "Large rural seats look more important on this map than they are, since each elects one MP. "
                    "Equal seats gives every seat the same space. Scroll or pinch on the map to zoom.")
     else:
         kw = dict(hover_name="seat", hover_data={"Favourite": True, "Chance": ":.0%", "Held by": True, "x": False, "y": False, "seat_id": False})
         colour = dict(color="Favourite", color_discrete_map={nm(p): COL[p] for p in ALL}) if share is None else \
-            dict(color=f"v_{share}", color_continuous_scale=["#f1f2f3", COL[share]], labels={f"v_{share}": "Vote %"})
+            dict(color=f"v_{share}", color_continuous_scale=[FAINT, COL[share]], labels={f"v_{share}": "Vote %"})
         fig = px.scatter(M, x="x", y="y", **colour, **kw)
-        fig.update_traces(marker=dict(size=10, line=dict(width=.5, color="white")))
+        fig.update_traces(marker=dict(size=10, line=dict(width=.5, color=BACK)))
         fig.update_yaxes(scaleanchor="x", visible=False)
         fig.update_xaxes(visible=False)
     fig.update_layout(height=820, margin=dict(l=0, r=0, t=0, b=0))
