@@ -115,6 +115,44 @@ st.session_state["geo_sent"] = True
 st.toggle("Animate the status display", value=True, key="motion")
 
 
+# The seating order on both dashboards' parliament charts (BENCH in site/index.html).
+BENCH = ["SF", "SDLP", "PC", "SNP", "Grn", "Lab", "LD", "APNI", "Spk", "Oth", "NIoth", "UUP", "Con", "DUP", "TUV", "Ref", "RB"]
+CHAMBER = """<style>
+.hc{container-type:inline-size;max-width:1020px;margin:4px auto 10px}.hc-in{position:relative;aspect-ratio:35/14.8;background:BACK}
+.hc i{position:absolute;width:1.37%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}
+.hc span{position:absolute;font-weight:700;white-space:nowrap;line-height:1;font-size:max(1.5cqw,10px);transform:translate(var(--s,-50%),-50%)}
+.hc .hc-n{font-weight:800;font-size:4.9cqw;left:50%;top:87%}.hc .hc-t{font-weight:400;font-size:max(1.7cqw,9px);left:50%;top:98%}
+.hc em{font-style:normal}.hc .hc-s{display:none}
+@container (max-width:560px){.hc .hc-small,.hc .hc-l{display:none}.hc .hc-s{display:inline}}
+</style>"""
+
+
+def chamber(seats):
+    """The average chamber as 650 dots, one per seat, laid out exactly as on the static dashboard."""
+    mean = [seats[p]["mean"] for p in BENCH]
+    count = [int(m) for m in mean]
+    for i in sorted(range(len(BENCH)), key=lambda i: count[i] - mean[i])[:650 - sum(count)]:
+        count[i] += 1                                    # the largest remainders round up, so the dots add up to 650
+    radii = [5.2 + i * .62 for i in range(13)]
+    row = [int(650 * r / sum(radii) + .5) for r in radii]
+    row[-1] += 650 - sum(row)
+    dots = sorted(((np.pi * (1 - k / (n - 1)), r) for r, n in zip(radii, row) for k in range(n)), key=lambda d: -d[0])
+    spot = lambda angle, r: f"left:{50 + np.cos(angle) * r / .35:.2f}%;top:{(14.2 - np.sin(angle) * r) / .148:.2f}%"
+    html, at = [], 0
+    for p, n in zip(BENCH, count):
+        html += [f'<i style="{spot(*d)};background:{COL[p]}" title="{nm(p)}: {n} on average"></i>' for d in dots[at:at + n]]
+        if n >= 25:
+            angle = dots[at + n // 2][0]
+            side = "-50%" if abs(np.cos(angle)) < .25 else "-100%" if np.cos(angle) < 0 else "0%"
+            html.append(f'<span{"" if n >= 60 else " class=hc-small"} style="{spot(angle, 13.3)};--s:{side}">'
+                        f'<em class=hc-l>{"Lib Dem" if p == "LD" else nm(p)}</em><em class=hc-s>{status.SHORT.get(p, p)}</em> {n}</span>')
+        at += n
+    label = ", ".join(f"{nm(p)} {n}" for p, n in zip(BENCH, count) if n)
+    back = "#101214" if st.context.theme.type == "dark" else "#ffffff"   # hides the moving background, which could be misread as seats
+    return (f'{CHAMBER.replace("BACK", back)}<div class="hc"><div class="hc-in" role="img" aria-label="Parliament chart of average seats. {label}">{"".join(html)}'
+            f'<span class="hc-n">650</span><span class="hc-t">seats, 326 to win</span></div></div>')
+
+
 def headline(f, now):
     """The same wording rules as the static dashboard's headline."""
     big = max(f["largest"], key=f["largest"].get)
@@ -147,6 +185,10 @@ if section == "Parliament":
             # Changes are shown in grey: red and green would read as bad and good, which is not neutral.
             st.metric(f"{nm(p)} seats", q["median"], f"{q['median'] - META['seats2024'].get(p, 0):+d} on 2024", delta_color="off")
             st.caption(f"90% range {q['lo']} to {q['hi']}. Majority chance {F['majority'][p]:.0%}.")
+    st.subheader("What the Commons could look like")
+    st.caption(f"One dot per seat, averaging every simulation. No single simulation looks exactly like it, and {F['hung']:.0%} end with no party on 326.")
+    st.html(chamber(F["seats"]))
+    st.subheader("Middle outcome and range")
     show = [p for p in ALL if F["seats"][p]["hi"] > 0]
     t = pd.DataFrame([dict(Party=nm(p), code=p, **F["seats"][p], y24=META["seats2024"].get(p, 0), vote=F["vote"].get(p, {}).get("mean")) for p in show])
     big = t[t.hi >= 5].iloc[::-1]

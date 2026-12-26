@@ -58,7 +58,7 @@ python -m ukge ingest --polls-only   # refresh polls and by-elections
 python -m ukge forecast              # about 1 minute
 python -m ukge backtest              # about 4 minutes
 python -m ukge site                  # rebuild the static dashboard's data and map
-python -m pytest -q                  # 92 tests, about a minute
+python -m pytest -q                  # 97 tests, about a minute
 python -m http.server -d site        # view the static dashboard at localhost:8000
 ```
 
@@ -210,7 +210,7 @@ elections; 2005 leaves out Scotland, redrawn that year; there is no 2020-23 poll
 
 ## Tests and coverage
 
-92 tests run in about a minute with `python -m pytest -q`, and on every push and pull request in the "tests" workflow,
+97 tests run in about a minute with `python -m pytest -q`, and on every push and pull request in the "tests" workflow,
 whose run page shows a coverage table. Add `--cov=ukge` for a coverage report locally.
 
 | Module | What it does | Coverage |

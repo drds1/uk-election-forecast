@@ -1,5 +1,6 @@
 """Smoke tests for the Streamlit app, run headless with Streamlit's own test harness."""
 import json
+import re
 
 import pytest
 from streamlit.testing.v1 import AppTest
@@ -32,6 +33,17 @@ def test_headline_figures_match_the_forecast(mode):
     values = [m.value for m in at.metric]
     assert values[0] == f"{f['hung']:.0%}"
     assert str(f["seats"]["Lab"]["median"]) in values
+
+
+@pytest.mark.parametrize("mode", ["now", "election"])
+def test_parliament_chart_has_one_dot_per_seat(mode):
+    f = json.loads((OUT / "summary.json").read_text())["forecasts"][mode]
+    html = next(h.proto.body for h in run("Parliament", mode).get("html") if 'class="hc"' in h.proto.body)
+    assert html.count("<i ") == 650
+    for p, name in [("Con", "Conservative"), ("Lab", "Labour"), ("Ref", "Reform UK")]:
+        assert abs(html.count(f'title="{name}: ') - f["seats"][p]["mean"]) < 1
+    order = json.loads("[" + re.search(r"BENCH=\[(.*?)\]", (ROOT / "site" / "index.html").read_text())[1].replace("'", '"') + "]")
+    assert f"BENCH = {json.dumps(order)}" in (ROOT / "app" / "streamlit_app.py").read_text()
 
 
 def test_branding_and_credit_are_shown():
