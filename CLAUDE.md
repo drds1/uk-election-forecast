@@ -16,6 +16,7 @@ UK general election forecast: polls + hierarchical constituency model -> `output
 - `.streamlit/config.toml` the app's theme (Archivo, ink on white, light and dark). Header, footer and CSS are at the top of `app/streamlit_app.py`. Keep accents neutral, never a party colour
 - `geo.py` map geometry: British National Grid projection, shared-border simplification, writes `site/map.json`
 - `MODEL.md` explains every equation step by step. Update it with any modelling change. Its charts come from `python scripts/model_figures.py`
+- `STATS.md` the basic statistics behind `MODEL.md` (variance, where sqrt(m(1-m)) comes from) and the assumptions. Update it if the error model changes
 - `data/manual/` hand-entered polls: add new Scottish and Welsh polls here, with real published figures only
 
 ## Rules

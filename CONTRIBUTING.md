@@ -73,7 +73,8 @@ These are not style preferences. A change that breaks one will not be merged.
 5. **Label judgements.** Anything set by hand rather than estimated (the Great Yarmouth share, the Speaker, the assumed
    election date) stays labelled as a judgement in the code, the README and both dashboards.
 6. **Keep outputs in step.** After `forecast` or `backtest`, run `python -m ukge site`. A test checks they match.
-7. **Keep the maths guide in step.** If you change an equation or a constant, update [MODEL.md](MODEL.md), and run
+7. **Keep the maths guide in step.** If you change an equation or a constant, update [MODEL.md](MODEL.md) (and
+   [STATS.md](STATS.md) if the error model changes), and run
    `python scripts/model_figures.py` if a chart depends on it.
 8. **Keep the credit.** The "Six Fifty, by drds1" credit and licence lines stay on both dashboards and in the README.
 

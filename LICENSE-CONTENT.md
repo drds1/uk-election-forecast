@@ -8,7 +8,7 @@ The code in this repository is licensed under the GNU Affero General Public Lice
 
 - the forecasts and other model outputs in `outputs/` and `site/*.json`
 - the dashboards' text, charts, maps and design, including screenshots of them
-- the documentation, including `README.md` and `MODEL.md`, and the images in `docs/img/`
+- the documentation, including `README.md`, `MODEL.md` and `STATS.md`, and the images in `docs/img/`
 
 The Six Fifty name and logo are not covered by this licence. You may use them only to credit this project.
 

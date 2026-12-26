@@ -5,7 +5,8 @@ what comes out, why it is done that way and which function does it. Every symbol
 most steps end with a worked example using real numbers from the latest run. You need school algebra and a rough idea
 of what a normal distribution is. Anything beyond that is explained as it comes up.
 
-The short version is in the [README](README.md#how-the-model-works). This is the long version.
+The short version is in the [README](README.md#how-the-model-works). This is the long version. The basic statistics behind
+it, such as variance and where $\sqrt{m(1-m)}$ comes from, are in [STATS.md](STATS.md).
 
 ## The whole pipeline at a glance
 
@@ -308,7 +309,7 @@ product of two parts, a **shape** that depends on how big the party is and a **s
 
 | Symbol | What it is |
 |---|---|
-| $\sqrt{m(1-m)}$ | The **shape**. It depends only on the party's expected share $m$. It is largest for a party on 50% and shrinks towards zero for very small or very large parties. A party on 5% cannot miss by 10 points downwards, so its errors must be smaller. This is the same shape as the uncertainty in a share of coin tosses. |
+| $\sqrt{m(1-m)}$ | The **shape**. It depends only on the party's expected share $m$. It is largest for a party on 50% and shrinks towards zero for very small or very large parties. If a party averages 5%, big misses upwards must be rare, or its average would be higher. $\sqrt{m(1-m)}$ is the largest standard deviation a share averaging $m$ can have, and $\kappa$ is the fraction of it the model uses. [STATS.md](STATS.md) derives it and lists the assumptions. |
 | $\kappa(L)$ | The **size**, written with the Greek letter kappa. It is the same for every party and grows with lead time. |
 | $a$ | The error that remains **on the eve of the election**, when $L = 0$. The latest fit is $a = 0.064$. For a party on 50%, that gives an eve-of-poll standard deviation of $0.064 \times 0.5 = 3.2$ points. |
 | $b$ | How fast uncertainty **grows with time**. The latest fit is $b = 0.054$. Because $b^2 L$ is added to the variance, the variance grows in proportion to time, so the standard deviation grows like $\sqrt{L}$. Opinion behaves a little like a random walk, with each extra month adding a similar amount of uncertainty. |

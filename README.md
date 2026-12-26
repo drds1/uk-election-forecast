@@ -157,6 +157,7 @@ on vote shares you choose.
 ## How the model works
 
 For every equation, explained step by step with worked examples, see **[MODEL.md](MODEL.md)**.
+For the basic statistics and assumptions behind it, see **[STATS.md](STATS.md)**.
 
 1. **Poll average.** Newer and larger polls count more; prolific pollsters are damped. Scottish and Welsh polls set those nations' shares.
 2. **Polling error.** Fitted on elections from 1951: how far averages missed, how that grows with time to go, and how far opinion
