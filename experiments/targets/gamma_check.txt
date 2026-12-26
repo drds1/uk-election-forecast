@@ -1,0 +1,11 @@
+Does the leftover error grow with local strength? r ~ N(0, sigma^2 exp(gamma * l)), fitted to all training elections.
+gamma > 0: less predictable where the party is strong. p: likelihood-ratio test of gamma = 0. Search range -10 to 10.
+
+Con  gamma -0.666  p 2.4e-55  rows  6868  error spread, strongest tenth of seats vs weakest tenth: x0.77
+Lab  gamma -0.180  p 1.1e-08  rows  6870  error spread, strongest tenth of seats vs weakest tenth: x0.91
+LD   gamma +0.399  p 2.5e-20  rows  6692  error spread, strongest tenth of seats vs weakest tenth: x1.14
+Ref  gamma +2.647  p 8.9e-30  rows  2436  error spread, strongest tenth of seats vs weakest tenth: x1.38
+Grn  gamma +5.917  p 1.5e-103  rows  2467  error spread, strongest tenth of seats vs weakest tenth: x1.64
+SNP  gamma +0.471  p 2.2e-03  rows   648  error spread, strongest tenth of seats vs weakest tenth: x1.12
+PC   gamma +1.480  p 2.5e-11  rows   415  error spread, strongest tenth of seats vs weakest tenth: x1.92
+Oth  gamma +1.082  p 8.2e-05  rows  1340  error spread, strongest tenth of seats vs weakest tenth: x1.18

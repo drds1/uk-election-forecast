@@ -130,13 +130,13 @@ def as_point(d, x):
     return Simulation(d, x, win, None, None, PARTIES + ["Spk"])
 
 
-def run(elections=BACKTESTS, D=2000, verbose=True):
+def run(elections=BACKTESTS, D=2000, verbose=True, targets=False):
     polls, nat = load_polls(), load_national()
     rows, seats, cal = [], {}, []
     for e in elections:
         prev = previous_of(e)
         use_leave = e not in ("1987", "1992", "2001", "2005", "2010", "2015")   # the referendum was in 2016
-        models = train(e, use_leave, seed=SEEDS["backtest"])
+        models = train(e, use_leave, seed=SEEDS["backtest"], targets=targets)
         d, _ = seat_table(prev, e, use_leave)
         st = standing_at(e, d.index)
         rng = np.random.default_rng(SEEDS["backtest"])

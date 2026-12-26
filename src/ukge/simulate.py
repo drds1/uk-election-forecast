@@ -55,9 +55,16 @@ def training_blocks(party, target, use_leave):
     return out
 
 
-def train(target, use_leave=True, seed=0, iters=1500):
-    return {p: PartyModel(iters=iters, seed=seed + i).fit(training_blocks(p, target, use_leave))
-            for i, p in enumerate(PARTIES)}
+def train(target, use_leave=True, seed=0, iters=1500, targets=False):
+    """targets=True adds the experimental strong-seat error scaling (ukge.targets, branch model-targets)."""
+    models = {}
+    for i, p in enumerate(PARTIES):
+        blocks = training_blocks(p, target, use_leave)
+        m = models[p] = PartyModel(iters=iters, seed=seed + i).fit(blocks)
+        if targets:
+            from .targets import fit_gamma
+            m.targets = fit_gamma(blocks, m.block_resid)
+    return models
 
 
 def save_models(models, path):
@@ -128,7 +135,12 @@ def simulate(prev, nxt, models, nation_draws, gb_draws, standing=None, use_leave
             mu += f[:, [4]] * bye[p].to_numpy() / s
             mu += t["demo"] @ demo.T + t["region"][:, rc] + t["level"][:, None] * c
             if noise:
-                mu += t["sigma"][:, None] * models[p].noise((D, S), rng)
+                eps = models[p].noise((D, S), rng)
+                fit = getattr(models[p], "targets", None)
+                if fit:
+                    from .targets import scale
+                    eps = eps * scale(fit, c)        # larger where the party is strong if gamma > 0, average unchanged
+                mu += t["sigma"][:, None] * eps
             x = x + s * mu
         x = np.maximum(x, 0.002 if p != "Oth" else 0.004)
         out[:, :, j] = np.where(standing[p].to_numpy(), x, 0)

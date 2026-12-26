@@ -45,4 +45,5 @@ rerun.
 
 ## Changes to this plan
 
-None yet.
+1. **Before any backtest was run**, the search range for $\gamma$ was widened from $-3$ to $3$ to $-10$ to $10$. In the
+   first check the Greens' estimate sat exactly on the edge at $+3$, so the true maximum was being cut off.
