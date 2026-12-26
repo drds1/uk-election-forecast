@@ -23,7 +23,7 @@
   <a href="https://drds1.github.io/uk-election-forecast/">
   <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/img/hero-dark.png">
-      <img src="docs/img/hero-light.png" alt="The static dashboard. A headline forecast and seat ranges beside a map of every constituency drawn to its 2024 boundary." width="900">
+      <img src="docs/img/hero-light.png" alt="The static dashboard. A strip of data and model checks over a background of 650 lights, then a headline forecast and seat ranges beside a map of every constituency drawn to its 2024 boundary." width="900">
     </picture>
   </a>
 </p>
@@ -144,7 +144,7 @@ on vote shares you choose.
   <tr>
     <td width="50%"><a href="https://six-fifty.streamlit.app/"><picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/img/streamlit-dark.png">
-      <img src="docs/img/streamlit-light.png" alt="The Six Fifty app. A headline, a choice between the vote now and May 2029, a bar of sections to explore, and cards with each party's seats and range.">
+      <img src="docs/img/streamlit-light.png" alt="The Six Fifty app. A strip of data and model checks over a background of 650 lights, a headline, a choice between the vote now and May 2029, a bar of sections to explore, and cards with each party's seats and range.">
     </picture></a></td>
     <td width="50%"><a href="https://six-fifty.streamlit.app/"><img src="docs/img/streamlit-scenario.png" alt="The app's Scenario section, with vote shares entered for five parties and the resulting seat ranges from the full constituency model."></a></td>
   </tr>
