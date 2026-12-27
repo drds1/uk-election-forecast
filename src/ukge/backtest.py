@@ -25,7 +25,7 @@ def previous_of(e):
     return {b: a for a, b in PAIRS}[e]
 
 
-def national_inputs(prev, nxt, date, polls, nat, D, rng, lead_days=0, before=None):
+def national_inputs(prev, nxt, date, polls, nat, D, rng, lead_days=0):
     """Simulated national and nation-level shares from polls available `lead_days` before `date`."""
     asof = pd.Timestamp(date) - pd.Timedelta(days=lead_days)
     avail = polls[polls.end < asof + pd.Timedelta(days=1 if lead_days else 0)]
@@ -40,7 +40,7 @@ def national_inputs(prev, nxt, date, polls, nat, D, rng, lead_days=0, before=Non
     for n, p in natp.items():
         gb[p] = weights[n] * (pn[n][p] if pn[n] is not None else prev_nat.loc[n, p])
     gb = gb / gb.sum()
-    err = fit_error(error_history(polls, nat, before=before or date))
+    err = fit_error(error_history(polls, nat))
     pv = {n: prev_nat.loc[n] for n in NATIONS}
     draws, G = simulate_nations(gb, prev_gb, pv, weights, err, max(lead_days, 1) / 365.25, D, rng, pn)
     return draws, G, gb, err
