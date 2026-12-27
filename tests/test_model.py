@@ -1,8 +1,9 @@
 import numpy as np
 import pandas as pd
+import pytest
 
-from ukge.backtest import truth_inputs
-from ukge.config import NATIONS, PAIRS, PARTIES
+from ukge.backtest import national_inputs, previous_of, truth_inputs
+from ukge.config import ELECTION_DATES, NATIONS, PAIRS, PARTIES
 from ukge.features import nation_shares
 from ukge.hier import PartyModel
 from ukge.national import average_at, draw_shares, error_history, load_national, load_polls
@@ -33,6 +34,28 @@ def test_poll_average_ignores_later_polls():
     p = load_polls()
     d = pd.Timestamp("2019-11-01")
     pd.testing.assert_series_equal(average_at(p, d), average_at(p[p.end <= d], d))
+
+
+@pytest.mark.parametrize("election", ["2010", "2019"])
+def test_backtest_inputs_ignore_results_and_polls_from_polling_day_on(election):
+    """Scramble everything dated on or after the election: nothing the backtest is given may change."""
+    polls, nat = load_polls(), load_national()
+    day = pd.Timestamp(ELECTION_DATES[election])
+    polls2, nat2 = polls.copy(), nat.copy()
+    late_polls, late_results = polls2.end >= day, nat2.date >= day
+    assert late_polls.any() and late_results.any()
+    polls2.loc[late_polls, ["Con", "Lab"]] = [5.0, 80.0]
+    nat2.loc[late_results, ["Con", "Lab"]] = [.05, .80]
+
+    def inputs(p, n):
+        return national_inputs(previous_of(election), election, day, p, n, 50, np.random.default_rng(0))
+    draws, G, gb, err = inputs(polls, nat)
+    draws2, G2, gb2, err2 = inputs(polls2, nat2)
+    assert err == err2
+    pd.testing.assert_series_equal(gb, gb2)
+    np.testing.assert_array_equal(G, G2)
+    for n in NATIONS:
+        np.testing.assert_array_equal(draws[n], draws2[n])
 
 
 def test_sampler_recovers_a_known_effect():

@@ -36,7 +36,7 @@ python -m http.server -d site           # the static dashboard at localhost:8000
 Run the full suite before every commit, and add tests with every change.
 
 ```bash
-python -m pytest -q                                          # 97 tests, about a minute
+python -m pytest -q                                          # 99 tests, about a minute
 python -m pytest -q --cov=ukge --cov-report=term-missing      # with a coverage report (slower)
 ```
 
